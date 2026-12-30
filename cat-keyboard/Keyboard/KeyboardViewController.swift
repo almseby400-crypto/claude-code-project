@@ -10,12 +10,19 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        board.use(Settings.load())
+        CatLink.listen(Settings.allSignals) { [weak self] n in
+            guard let self = self else { return }
+            var s = self.board.settings; s.cat = self.board.mini.brain.kind; s.apply(n); s.save(); self.board.use(s)
+        }
         board.delegate = self; board.translatesAutoresizingMaskIntoConstraints = false; view.addSubview(board)
         NSLayoutConstraint.activate([board.leftAnchor.constraint(equalTo: view.leftAnchor), board.rightAnchor.constraint(equalTo: view.rightAnchor),
                                      board.topAnchor.constraint(equalTo: view.topAnchor), board.bottomAnchor.constraint(equalTo: view.bottomAnchor)])
         let h = view.heightAnchor.constraint(equalToConstant: BoardView.height(landscape: false)); h.priority = UILayoutPriority(999); h.isActive = true; height = h
     }
-    override func viewWillAppear(_ a: Bool) { super.viewWillAppear(a); refresh(); board.autoShift(); board.refreshSuggestions() }
+    override func viewWillAppear(_ a: Bool) { super.viewWillAppear(a); refresh(); board.autoShift(); board.refreshSuggestions(); board.mini.start(); CatLink.post(Settings.hello) }
+    override func viewDidDisappear(_ a: Bool) { super.viewDidDisappear(a); board.mini.stop() }
+    override func didReceiveMemoryWarning() { super.didReceiveMemoryWarning(); board.mini.brain.forgetPictures() }
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
         let want = BoardView.height(landscape: view.bounds.width > 500)

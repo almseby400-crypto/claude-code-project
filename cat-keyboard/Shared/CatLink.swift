@@ -23,14 +23,28 @@ enum CatLink {
     }()
     static func code(_ s: String) -> String { s.unicodeScalars.map { String($0.value, radix: 16) }.joined(separator: "_") }
 
-    private static func post(_ n: String) {
+    static func post(_ n: String) {
         CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), CFNotificationName((prefix + n) as CFString), nil, nil, true)
     }
-    static func pressed(_ s: String) {
+    /// The table entry for something typed.
+    static func name(for s: String) -> String {
         let n = ["⌫": "del", "↵": "ret", " ": "space"][s] ?? code(s.lowercased())
-        post(table[n] == nil ? "other" : n)
+        return table[n] == nil ? "other" : n
     }
+    static func pressed(_ s: String) { post(name(for: s)) }
     /// Finger cell on a 5 x 3 grid over the keyboard.
     static func finger(_ cell: Int) { post("m\(cell)") }
+    /// Calls `heard` on the main thread with the suffix of every signal in `names`. Observers live as long as the program.
+    static func listen(_ names: [String], _ heard: @escaping (String) -> Void) {
+        handlers.append(heard); let i = handlers.count - 1
+        for n in names {
+            CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), UnsafeRawPointer(bitPattern: i + 1), { _, who, name, _, _ in
+                guard let raw = name?.rawValue as String? else { return }
+                let i = Int(bitPattern: who) - 1, n = String(raw.dropFirst(CatLink.prefix.count))
+                DispatchQueue.main.async { if CatLink.handlers.indices.contains(i) { CatLink.handlers[i](n) } }
+            }, (prefix + n) as CFString, nil, .deliverImmediately)
+        }
+    }
+    private static var handlers: [(String) -> Void] = []
     static var allNames: [String] { Array(table.keys) + (0..<15).map { "m\($0)" } }
 }

@@ -1,3 +1,4 @@
+import ImageIO
 import UIKit
 
 extension UIColor {
@@ -20,7 +21,10 @@ final class CatBrain {
     private(set) var shown = "", dirty = true
     var asleep: Bool { sleepFrom > 0 }
 
-    init() { cache.countLimit = 48 }
+    private let pixels: CGFloat
+    /// `pixels` is the longest side pictures are decoded at; the keyboard has little memory, so it asks for small ones.
+    init(pixels: CGFloat = 660, cached: Int = 48) { self.pixels = pixels; cache.countLimit = cached }
+    func forgetPictures() { cache.removeAllObjects(); dirty = true }
 
     // MARK: what happens to it
     private func play(_ n: String, _ frames: Int, _ fps: Double = 6.5) { clip = Clip(name: n, frames: frames, fps: fps, from: CACurrentMediaTime()) }
@@ -74,15 +78,17 @@ final class CatBrain {
     private func picture(_ n: String) -> UIImage? {
         let id = "\(CatBrain.files[kind])_\(n)"
         if let i = cache.object(forKey: id as NSString) { return i }
-        guard let p = Bundle.main.path(forResource: id, ofType: "webp"), let i = UIImage(contentsOfFile: p) else { return nil }
+        let how = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceShouldCacheImmediately: true, kCGImageSourceThumbnailMaxPixelSize: pixels] as CFDictionary
+        guard let u = Bundle.main.url(forResource: id, withExtension: "webp"), let src = CGImageSourceCreateWithURL(u as CFURL, nil), let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, how) else { return nil }
+        let i = UIImage(cgImage: cg)
         cache.setObject(i, forKey: id as NSString); return i
     }
 
     // MARK: drawing, in a UIKit context (origin top left)
-    func draw(in size: CGSize) {
+    func draw(in size: CGSize, panel: Bool = true) {
         guard let c = UIGraphicsGetCurrentContext() else { return }
         let cols = [UIColor(hex: 0xfde7d6).cgColor, UIColor(hex: 0xdfeaf4).cgColor] as CFArray
-        if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: cols, locations: [0, 1]) { c.drawLinearGradient(g, start: .zero, end: CGPoint(x: 0, y: size.height), options: []) }
+        if panel, let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: cols, locations: [0, 1]) { c.drawLinearGradient(g, start: .zero, end: CGPoint(x: 0, y: size.height), options: []) }
         let s = min(size.width / 660, size.height / 592), box = CGRect(x: (size.width - 660 * s) / 2, y: size.height - 592 * s, width: 660 * s, height: 592 * s)
         picture(shown.isEmpty ? "idle0" : shown)?.draw(in: box)
         let ink = UIColor(hex: 0x1d1a20), u = box.height / 100

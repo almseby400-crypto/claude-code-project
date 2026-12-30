@@ -5,7 +5,13 @@ import UIKit
 /// Shows the cat in the app and, through Picture in Picture, in a window that floats over every other app.
 final class FloatingCat: NSObject, ObservableObject, AVPictureInPictureControllerDelegate, AVPictureInPictureSampleBufferPlaybackDelegate {
     static let shared = FloatingCat()
-    @Published var kind = 0 { didSet { if kind != brain.kind { brain.setKind(kind) } } }
+    @Published var settings = Settings.load() { didSet { guard settings != oldValue else { return }; settings.save(); apply(); tellKeyboard() } }
+    var kind: Int { get { settings.cat } set { settings.cat = newValue } }
+    private func apply() {
+        if brain.kind != settings.cat { brain.setKind(settings.cat) }
+        pip?.canStartPictureInPictureAutomaticallyFromInline = settings.style == .floating
+        if settings.style == .small, let p = pip, p.isPictureInPictureActive { p.stopPictureInPicture() }
+    }
     @Published var floating = false
     @Published var problem = ""
 
@@ -15,7 +21,6 @@ final class FloatingCat: NSObject, ObservableObject, AVPictureInPictureControlle
 
     private override init() {
         super.init()
-        kind = brain.kind
         layer.videoGravity = .resizeAspect
         CVPixelBufferPoolCreate(nil, nil, [kCVPixelBufferPixelFormatTypeKey: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey: Int(size.width), kCVPixelBufferHeightKey: Int(size.height),
                                            kCVPixelBufferIOSurfacePropertiesKey: [:] as CFDictionary, kCVPixelBufferCGBitmapContextCompatibilityKey: true] as CFDictionary, &pool)
@@ -29,7 +34,7 @@ final class FloatingCat: NSObject, ObservableObject, AVPictureInPictureControlle
         guard pip == nil else { return }
         guard AVPictureInPictureController.isPictureInPictureSupported() else { problem = "هالجهاز ما يدعم النافذة العائمة"; return }
         let p = AVPictureInPictureController(contentSource: .init(sampleBufferDisplayLayer: layer, playbackDelegate: self))
-        p.delegate = self; p.canStartPictureInPictureAutomaticallyFromInline = true; pip = p
+        p.delegate = self; p.canStartPictureInPictureAutomaticallyFromInline = settings.style == .floating; pip = p
     }
     func toggle() {
         guard let p = pip else { prepare(); return }
@@ -71,15 +76,10 @@ final class FloatingCat: NSObject, ObservableObject, AVPictureInPictureControlle
 
     // MARK: signals from the keyboard
     private func listen() {
-        let me = Unmanaged.passUnretained(self).toOpaque()
-        for n in CatLink.allNames {
-            CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), me, { _, me, name, _, _ in
-                guard let me = me, let raw = name?.rawValue as String? else { return }
-                let cat = Unmanaged<FloatingCat>.fromOpaque(me).takeUnretainedValue(), n = String(raw.dropFirst(CatLink.prefix.count))
-                DispatchQueue.main.async { cat.heard(n) }
-            }, (CatLink.prefix + n) as CFString, nil, .deliverImmediately)
-        }
+        CatLink.listen(CatLink.allNames) { [weak self] n in self?.heard(n) }
+        CatLink.listen([Settings.hello]) { [weak self] _ in self?.tellKeyboard() }
     }
+    func tellKeyboard() { settings.signals.forEach(CatLink.post) }
     private func heard(_ n: String) {
         if let k = CatLink.table[n] { brain.press(slot: k.slot, label: k.label) }
         else if n.hasPrefix("m"), let c = Int(n.dropFirst()) { brain.finger(c) }

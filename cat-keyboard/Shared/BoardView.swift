@@ -45,7 +45,10 @@ final class KeyCap: UIView {
 final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDelegate {
     enum Page { case letters, numbers, symbols, emoji }
     weak var delegate: BoardDelegate?
+    let mini = MiniCat()
     private let bubble = UIView(), bar = SuggestionBar()
+    private(set) var settings = Settings()
+    private var theme: Theme { Theme.all[settings.color] }
     private var caps: [[KeyCap]] = [], arabic = UserDefaults.standard.object(forKey: "arabic") as? Bool ?? true
     private var page = Page.letters, shift = 0, lastShift = 0.0, lastSpace = 0.0, dark = false, builtWide = false, cell = -1
     private var emojiGrid: UICollectionView?
@@ -57,12 +60,17 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     override init(frame: CGRect) {
         super.init(frame: frame)
         isMultipleTouchEnabled = true; backgroundColor = .clear; semanticContentAttribute = .forceLeftToRight
-        bar.choose = { [weak self] w in self?.complete(w) }; addSubview(bar)
+        bar.choose = { [weak self] w in self?.complete(w) }; addSubview(bar); addSubview(mini); mini.moved = { [weak self] in self?.setNeedsLayout() }
         bubble.isHidden = true; bubble.isUserInteractionEnabled = false; bubble.layer.cornerRadius = 11; bubble.layer.cornerCurve = .continuous
         bubble.layer.shadowOpacity = 0.3; bubble.layer.shadowRadius = 5; bubble.layer.shadowOffset = CGSize(width: 0, height: 2)
         rebuild()
     }
     required init?(coder: NSCoder) { fatalError() }
+
+    func use(_ s: Settings) {
+        settings = s; if mini.brain.kind != s.cat { mini.brain.setKind(s.cat) }
+        mini.isHidden = s.style != .small; paint(); setNeedsLayout()
+    }
 
     static func height(landscape: Bool) -> CGFloat { landscape ? 38 + 4 * 39 : 52 + 4 * 54 - 6 }
     private var wide: Bool { bounds.width > 500 }
@@ -106,13 +114,16 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         caps.flatMap { $0 }.forEach(addSubview)
         if page == .emoji { showEmoji() } else { emojiGrid?.removeFromSuperview(); emojiGrid = nil }
         bar.isHidden = page == .emoji
-        addSubview(bubble); paint(); setNeedsLayout()
+        bringSubviewToFront(mini); addSubview(bubble); paint(); setNeedsLayout()
     }
     override func layoutSubviews() {
         super.layoutSubviews()
         if wide != builtWide { rebuild() }
         let W = bounds.width, m: CGFloat = 3.6, k = wide ? 1.35 : W / 390, gap: CGFloat = 6.1, pitch: CGFloat = wide ? 39 : 54, h: CGFloat = wide ? 32 : 42.7
-        bar.frame = CGRect(x: 0, y: 0, width: W, height: top)
+        if !mini.isHidden { mini.settle(in: bounds) }
+        // on the suggestion row the cat takes one end and the words share the rest
+        let docked = !mini.isHidden && mini.frame.minY < top * 0.6, room: CGFloat = docked ? mini.frame.width + 9 : 0, leftSide = mini.center.x < W / 2
+        bar.frame = CGRect(x: leftSide ? room : 0, y: 0, width: W - room, height: top); bar.count = docked ? 2 : 3
         let columns = CGFloat(arabic && page == .letters ? 11 : 10), P = (W - 2 * m) / columns
         for (i, row) in caps.enumerated() {
             let y = top + CGFloat(i + 4 - caps.count) * pitch, left = m + gap / 2, right = W - m - gap / 2
@@ -132,17 +143,19 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     }
     func setDark(_ d: Bool) { if d != dark { dark = d; paint() } }
     private func paint() {
-        let ink: UIColor = dark ? .white : .black
+        let ink: UIColor = theme.ink ?? (dark ? .white : .black), night = dark && theme.back == nil
+        backgroundColor = theme.back ?? .clear; mini.dark = night
         for c in caps.flatMap({ $0 }) {
             color(c, on: false); c.label.textColor = ink; c.icon.tintColor = ink; c.corner.textColor = ink.withAlphaComponent(0.4)
-            c.layer.shadowOpacity = dark ? 0 : 0.22; c.layer.shadowRadius = 0; c.layer.shadowOffset = CGSize(width: 0, height: 1)
+            c.layer.shadowOpacity = night ? 0 : 0.22; c.layer.shadowRadius = 0; c.layer.shadowOffset = CGSize(width: 0, height: 1)
             if c.key.kind == .shift { c.icon.image = UIImage(systemName: shift == 2 ? "capslock.fill" : shift == 1 ? "shift.fill" : "shift", withConfiguration: UIImage.SymbolConfiguration(pointSize: 19)) }
         }
-        bubble.backgroundColor = dark ? UIColor(white: 0.42, alpha: 1) : .white; bar.setInk(ink)
+        bubble.backgroundColor = theme.key ?? (dark ? UIColor(white: 0.42, alpha: 1) : .white); bar.setInk(ink)
     }
     private func color(_ c: KeyCap, on: Bool) {
         var letter = false; if case .char = c.key.kind { letter = true }
         let down = on && !letter      // letters answer with their bubble, the rest by changing shade
+        if let k = theme.key { c.backgroundColor = down || c.key.kind == .ret ? theme.accent : k; return }
         c.backgroundColor = dark ? UIColor(white: 1, alpha: down ? 0.36 : 0.18) : UIColor(white: down ? 0.78 : 1, alpha: 1)
     }
 
@@ -157,10 +170,11 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     private func tellCat(_ p: CGPoint) {
         guard bounds.width > 0, bounds.height > 0 else { return }
         let n = min(2, max(0, Int(p.y / bounds.height * 3))) * 5 + min(4, max(0, Int(p.x / bounds.width * 5)))
-        if n != cell { cell = n; CatLink.finger(n) }
+        if n != cell { cell = n; CatLink.finger(n); mini.brain.finger(n) }
     }
-    private func put(_ s: String) { delegate?.insert(s); CatLink.pressed(s) }
-    private func erase() { delegate?.deleteBackward(); CatLink.pressed("⌫") }
+    private func show(_ s: String) { CatLink.pressed(s); if let k = CatLink.table[CatLink.name(for: s)] { mini.brain.press(slot: k.slot, label: k.label) } }
+    private func put(_ s: String) { delegate?.insert(s); show(s) }
+    private func erase() { delegate?.deleteBackward(); show("⌫") }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         for t in touches {
@@ -225,11 +239,11 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
             if shift == 1 { shift = 0; if page == .letters && !arabic { rebuild() } }
         case .space:
             let now = CACurrentMediaTime(), b = delegate?.textBefore ?? ""
-            if now - lastSpace < 0.4, b.hasSuffix(" "), let l = b.dropLast().last, l.isLetter || l.isNumber { delegate?.deleteBackward(); delegate?.insert(". "); CatLink.pressed(" "); lastSpace = 0 }
+            if now - lastSpace < 0.4, b.hasSuffix(" "), let l = b.dropLast().last, l.isLetter || l.isNumber { delegate?.deleteBackward(); delegate?.insert(". "); show(" "); lastSpace = 0 }
             else { put(" "); lastSpace = now }
             if page == .numbers || page == .symbols { page = .letters; rebuild() }
             autoShift()
-        case .ret: delegate?.insert("\n"); CatLink.pressed("↵"); autoShift()
+        case .ret: delegate?.insert("\n"); show("↵"); autoShift()
         case .shift:
             let now = CACurrentMediaTime(); shift = shift == 0 ? 1 : (shift == 1 && now - lastShift < 0.35 ? 2 : 0); lastShift = now; rebuild()
         case .letters: page = .letters; rebuild()
@@ -257,14 +271,14 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         for (i, s) in items.enumerated() {
             let l = UILabel(frame: CGRect(x: CGFloat(i) * w / CGFloat(items.count), y: 0, width: w / CGFloat(items.count), height: h).insetBy(dx: 2, dy: 4))
             var mark = false; if let u = s.unicodeScalars.first?.value, s.unicodeScalars.count == 1, (0x64B...0x652).contains(u) { mark = true }
-            l.text = mark ? "\u{25CC}" + s : s; l.accessibilityLabel = s; l.textAlignment = .center; l.font = .systemFont(ofSize: 31); l.textColor = dark ? .white : .black
+            l.text = mark ? "\u{25CC}" + s : s; l.accessibilityLabel = s; l.textAlignment = .center; l.font = .systemFont(ofSize: 31); l.textColor = theme.ink ?? (dark ? .white : .black)
             l.layer.cornerRadius = 8; l.clipsToBounds = true; bubble.addSubview(l); p.alts.append(l)
         }
         bubble.isHidden = false; bringSubviewToFront(bubble)
     }
     private func highlight(_ p: Press, _ i: Int) {
         p.pick = i
-        for (k, l) in p.alts.enumerated() { l.backgroundColor = k == i ? .systemBlue : .clear; l.textColor = k == i || dark ? .white : .black }
+        for (k, l) in p.alts.enumerated() { l.backgroundColor = k == i ? (theme.accent ?? .systemBlue) : .clear; l.textColor = theme.ink ?? (k == i || dark ? .white : .black) }
     }
 
     // MARK: emoji
@@ -299,6 +313,8 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
 /// Three word suggestions above the keys, from the phone's own dictionary. Nothing typed is kept.
 final class SuggestionBar: UIView {
     var choose: ((String) -> Void)?
+    var count = 3 { didSet { if count != oldValue { setNeedsLayout() } } }
+    private var arabic = true
     private let buttons = (0..<3).map { _ in UIButton(type: .system) }, lines = (0..<2).map { _ in UIView() }, checker = UITextChecker()
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -309,17 +325,18 @@ final class SuggestionBar: UIView {
     @objc private func tap(_ b: UIButton) { if let t = b.title(for: .normal), !t.isEmpty { choose?(t) } }
     func setInk(_ c: UIColor) { buttons.forEach { $0.setTitleColor(c.withAlphaComponent(0.72), for: .normal) }; lines.forEach { $0.backgroundColor = c.withAlphaComponent(0.18) } }
     override func layoutSubviews() {
-        super.layoutSubviews(); let w = bounds.width / 3
-        for (i, b) in buttons.enumerated() { b.frame = CGRect(x: CGFloat(i) * w, y: 0, width: w, height: bounds.height - 4).insetBy(dx: 6, dy: 0) }
-        for (i, l) in lines.enumerated() { l.frame = CGRect(x: CGFloat(i + 1) * w, y: bounds.height * 0.26, width: 1, height: bounds.height * 0.44) }
+        super.layoutSubviews(); let w = bounds.width / CGFloat(count)
+        for (i, b) in buttons.enumerated() { b.isHidden = i >= count; b.frame = CGRect(x: CGFloat(arabic ? count - 1 - i : i) * w, y: 0, width: w, height: bounds.height - 4).insetBy(dx: 6, dy: 0) }
+        for (i, l) in lines.enumerated() { l.isHidden = i >= count - 1; l.frame = CGRect(x: CGFloat(i + 1) * w, y: bounds.height * 0.26, width: 1, height: bounds.height * 0.44) }
     }
     func update(word: String, arabic: Bool) {
+        if arabic != self.arabic { self.arabic = arabic; setNeedsLayout() }
         var list: [String] = []
         if let lang = UITextChecker.availableLanguages.first(where: { $0.hasPrefix(arabic ? "ar" : "en") }), word.count > 1 {
             let r = NSRange(location: 0, length: (word as NSString).length)
             list = (checker.completions(forPartialWordRange: r, in: word, language: lang) ?? []) + (checker.guesses(forWordRange: r, in: word, language: lang) ?? [])
             var seen = Set<String>([word]); list = list.filter { seen.insert($0).inserted }
         }
-        for i in 0..<3 { buttons[arabic ? 2 - i : i].setTitle(i < list.count ? list[i] : "", for: .normal) }     // reading order: Arabic starts on the right
+        for i in 0..<3 { buttons[i].setTitle(i < list.count ? list[i] : "", for: .normal) }     // laid out in reading order: Arabic starts on the right
     }
 }
