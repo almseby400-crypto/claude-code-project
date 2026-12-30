@@ -145,7 +145,8 @@ final class BoardView: UIView {
     private func tellCat(_ p: CGPoint, down: Bool) { cat.finger(CGPoint(x: p.x / max(1, bounds.width), y: p.y / max(1, bounds.height)), down: down) }
     private func tap(_ c: KeyCap) {
         guard let row = caps.firstIndex(where: { $0.contains { $0 === c } }) else { return }
-        cat.press(row: row, x: c.frame.midX / max(1, bounds.width)); UIDevice.current.playInputClick()
+        let names: [KeyKind: String] = [.delete: "⌫", .ret: "↵", .shift: "⇧", .space: arabic ? "مسافة" : "space", .globe: "◍"]
+        cat.press(row: row, x: c.frame.midX / max(1, bounds.width), label: names[c.key.kind] ?? c.key.label); UIDevice.current.playInputClick()
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {

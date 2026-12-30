@@ -31,7 +31,7 @@ struct HomeScreen: View {
                 Button { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) } } label: {
                     Text("افتح الإعدادات").bold().frame(maxWidth: .infinity).padding(14).background(ink).foregroundColor(.white).cornerRadius(14)
                 }
-                Text("المس كرفتة القط لتغيير لونها، وامسح على راسه يفرح.").font(.subheadline)
+                Text("اضغط مطوّل على القط يتغير نوعه (أسود، أبيض، برتقالي). المس كرفتته يتغير لونها، وامسح على راسه يفرح.").font(.subheadline)
             }.foregroundColor(ink).padding(20)
         }
         .background(LinearGradient(colors: [Color(red: 0.99, green: 0.91, blue: 0.84), Color(red: 0.87, green: 0.92, blue: 0.96)], startPoint: .top, endPoint: .bottom).ignoresSafeArea())
@@ -55,7 +55,8 @@ struct Demo: UIViewRepresentable {
     }
     func makeCoordinator() -> Sink { Sink() }
     func makeUIView(context: Context) -> BoardView {
-        let b = BoardView(); b.delegate = context.coordinator; b.setDark(CommandLine.arguments.contains("-dark")); b.cat.start()
+        let b = BoardView(); b.delegate = context.coordinator; b.setDark(CommandLine.arguments.contains("-dark")); if let i = CommandLine.arguments.firstIndex(of: "-kind"), let k = Int(CommandLine.arguments[i + 1]) { b.cat.setKind(k) }
+        b.cat.start()
         let word = Array("السلام عليكم "); var i = 0
         Timer.scheduledTimer(withTimeInterval: 0.16, repeats: true) { _ in b.simulate(String(word[i % word.count])); i += 1 }
         return b

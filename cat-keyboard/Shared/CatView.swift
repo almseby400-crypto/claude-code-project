@@ -47,7 +47,13 @@ extension UIColor {
 /// The cat with its own little keyboard and mouse. Drawn in a 400 x 452 space.
 final class CatView: UIView {
     static let ties: [UInt32] = [0x2f78b7, 0xc93a35, 0xe98a1f, 0x2f8a5b]
-    private static let tieKey = "tie"
+    private static let tieKey = "tie", kindKey = "kind"
+    private struct Coat { let fur, soft, line, eye, inner, nose, rim: UIColor; let striped: Bool
+        init(_ c: [UInt32], striped: Bool = false) { fur = UIColor(hex: c[0]); soft = UIColor(hex: c[1]); line = UIColor(hex: c[2]); eye = UIColor(hex: c[3]); inner = UIColor(hex: c[4]); nose = UIColor(hex: c[5]); rim = UIColor(hex: c[6]); self.striped = striped } }
+    /// Black, white, orange. Long-press the cat to change.
+    private static let coats = [Coat([0x17151a, 0x25222a, 0x77717f, 0xcbd77f, 0x6b5350, 0x5d5562, 0x17151a]),
+                                Coat([0xfbf8f2, 0xefe8dc, 0x8d8693, 0x4aa3d8, 0xf0aaa0, 0xe08a85, 0xa49cab]),
+                                Coat([0xee9444, 0xfbe3c4, 0x9a4a17, 0x8fbf5a, 0xf7b9a0, 0xb5523c, 0xb5561b], striped: true)]
 
     private struct Art {
         let tail = svgPath("M278 366C330 376 340 330 366 326C382 324 388 336 384 346")
@@ -61,10 +67,17 @@ final class CatView: UIView {
         let muzzle = svgPath("M164 200C164 178 184 172 200 172S236 178 236 200S220 228 200 228S164 222 164 200Z")
         let nose = svgPath("M186 176Q200 170 214 176Q212 190 200 193Q188 190 186 176Z")
         let mouth = svgPath("M200 193V203M200 203Q190 214 177 208M200 203Q210 214 223 208")
+        let stripes = svgPath("M200 74V100M176 78L181 98M224 78L219 98M92 160Q106 166 118 163M94 182Q108 186 120 181M308 160Q294 166 282 163M306 182Q292 186 280 181")
         let whiskers = svgPath("M150 190L62 176M150 200L58 204M152 210L70 230M250 190L338 176M250 200L342 204M248 210L330 230")
     }
     private let art = Art()
-    private let fur = UIColor(hex: 0x17151a), line = UIColor(hex: 0x77717f), eye = UIColor(hex: 0xcbd77f)
+    private var kind = UserDefaults.standard.integer(forKey: CatView.kindKey)
+    private var coat: Coat { CatView.coats[min(max(kind, 0), CatView.coats.count - 1)] }
+    private var fur: UIColor { coat.fur }
+    private var line: UIColor { coat.line }
+    private var eye: UIColor { coat.eye }
+    private struct Pop { var text: String, p: CGPoint, born: Double, dx: CGFloat, turn: CGFloat }
+    private var pops: [Pop] = []
     private let cream = UIColor(hex: 0xfffdf8), hot = UIColor(hex: 0xf7a83e)
 
     private struct Paw { var p = CGPoint.zero, target = CGPoint.zero, until = 0.0, ready = false }
@@ -84,6 +97,7 @@ final class CatView: UIView {
         for r in 0..<3 { for c in 0..<11 { miniKeys.append(CGRect(x: 127 + CGFloat(c) * 23.4, y: 382 + CGFloat(r) * 15, width: 20.5, height: 12.5)) } }
         for (x, w) in [(127, 43.9), (173.8, 137.5), (314.2, 20.5), (337.6, 43.9)] as [(CGFloat, CGFloat)] { miniKeys.append(CGRect(x: x, y: 427, width: w, height: 12.5)) }
         addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(_:))))
+        addGestureRecognizer(UILongPressGestureRecognizer(target: self, action: #selector(held(_:))))
     }
     required init?(coder: NSCoder) { fatalError() }
 
@@ -102,7 +116,7 @@ final class CatView: UIView {
     private func wake() { last = CACurrentMediaTime(); asleep = false; link?.preferredFramesPerSecond = 30 }
 
     /// Taps the mini key at the same spot as the real one. `row` 0-3, `x` 0-1.
-    func press(row: Int, x: CGFloat) {
+    func press(row: Int, x: CGFloat, label: String) {
         wake()
         var i = 34
         if row < 3 { i = row * 11 + min(10, max(0, Int(x * 11))) }
@@ -111,6 +125,8 @@ final class CatView: UIView {
         var a = r.midX < 235 ? 0 : 1
         if i == 34 { turn ^= 1; a = turn }
         paws[a].target = CGPoint(x: r.midX, y: r.midY - 4); paws[a].until = t + 0.15
+        pops.append(Pop(text: label, p: CGPoint(x: r.midX, y: r.minY), born: t, dx: .random(in: -45...45), turn: .random(in: -0.3...0.3)))
+        if pops.count > 8 { pops.removeFirst() }
         lit[i] = t + 0.15; look = nil; lookUntil = t + 0.7
     }
     /// Finger position over the whole keyboard, both axes 0-1.
@@ -126,6 +142,8 @@ final class CatView: UIView {
         if toArt(g.location(in: self)).y > 235 { tie = (tie + 1) % CatView.ties.count; UserDefaults.standard.set(tie, forKey: CatView.tieKey) }
         else { cheer(at: toArt(g.location(in: self))) }
     }
+    @objc private func held(_ g: UILongPressGestureRecognizer) { if g.state == .began { setKind((kind + 1) % CatView.coats.count) } }
+    func setKind(_ k: Int) { wake(); kind = k; UserDefaults.standard.set(k, forKey: CatView.kindKey); happyUntil = CACurrentMediaTime() + 1; setNeedsDisplay() }
     private func cheer(at p: CGPoint) {
         happyUntil = CACurrentMediaTime() + 1.6
         flies.append(Fly(text: "♥", p: p, born: CACurrentMediaTime(), dx: .random(in: -40...40)))
@@ -155,7 +173,7 @@ final class CatView: UIView {
         ease(&e, g, 0.36); ease(&h, CGPoint(x: g.x, y: asleep ? 2.6 : g.y), 0.15); ease(&m, mt, 0.5)
         if now > nextBlink { blinkUntil = now + 0.13; nextBlink = now + .random(in: 2.2...5.7) }
         if asleep && now > nextZ { nextZ = now + 1.7; flies.append(Fly(text: "z", p: CGPoint(x: 300, y: 90), born: now, dx: 30)) }
-        flies.removeAll { now - $0.born > 1.5 }; lit = lit.filter { $0.value > now }
+        flies.removeAll { now - $0.born > 1.5 }; pops.removeAll { now - $0.born > 1 }; lit = lit.filter { $0.value > now }
         for i in 0..<2 {
             let go = now < paws[i].until
             let rest = i == 1 ? CGPoint(x: 292, y: 378) : CGPoint(x: mouse.x + 1, y: mouse.y - 13)
@@ -185,17 +203,18 @@ final class CatView: UIView {
         c.translateBy(x: f.x, y: f.y); c.scaleBy(x: f.s, y: f.s)
 
         // tail
-        c.saveGState(); c.translateBy(x: 290, y: 360); c.rotate(by: CGFloat(sin(now * 1.96)) * 0.06); c.translateBy(x: -290, y: -360); stroke(art.tail, fur, 25); c.restoreGState()
+        c.saveGState(); c.translateBy(x: 290, y: 360); c.rotate(by: CGFloat(sin(now * 1.96)) * 0.06); c.translateBy(x: -290, y: -360); stroke(art.tail, coat.rim, 30); stroke(art.tail, fur, 25); c.restoreGState()
         // body and tie, breathing
         c.saveGState(); c.translateBy(x: 0, y: 400); c.scaleBy(x: 1, y: 1 + 0.009 * CGFloat(sin(now * 1.75) + 1)); c.translateBy(x: 0, y: -400)
-        fill(art.body, fur); fill(art.tie, UIColor(hex: 0xf6f2ea))
+        stroke(art.body, coat.rim, 4); fill(art.body, fur); fill(art.tie, UIColor(hex: 0xf6f2ea))
         c.saveGState(); c.addPath(art.tie); c.clip(); c.rotate(by: -52 * .pi / 180); c.setFillColor(UIColor(hex: CatView.ties[min(max(tie, 0), 3)]).cgColor)
         for i in -30..<30 { c.fill(CGRect(x: CGFloat(i) * 20, y: -700, width: 11, height: 1400)) }
         c.restoreGState()
         fill(art.collar, UIColor(hex: 0xfffdf6)); fill(art.collarShade, UIColor(hex: 0xd9d3c6)); c.restoreGState()
         // head
         c.saveGState(); c.translateBy(x: h.x * 9 + 200, y: h.y * 8 + 220); c.rotate(by: (h.x * 5 + (asleep ? 6 : 0)) * .pi / 180); c.translateBy(x: -200, y: -220)
-        fill(art.ears, fur); fill(art.innerEars, UIColor(hex: 0x6b5350)); fill(art.head, fur); fill(art.muzzle, UIColor(hex: 0x25222a))
+        stroke(art.ears, coat.rim, 4); fill(art.ears, fur); fill(art.innerEars, coat.inner); stroke(art.head, coat.rim, 4); fill(art.head, fur); fill(art.muzzle, coat.soft)
+        if coat.striped { stroke(art.stripes, coat.rim, 9) }
         let glad = now < happyUntil
         for x in [150, 250] as [CGFloat] {
             if asleep || glad || now < blinkUntil {
@@ -205,7 +224,7 @@ final class CatView: UIView {
                 fill(circle(x + dx, 140 + dy, 16), UIColor(hex: 0x0b0a0d)); fill(circle(x - 6 + dx, 133 + dy, 5), .white)
             }
         }
-        fill(art.nose, UIColor(hex: 0x5d5562)); stroke(art.mouth, line, 4); stroke(art.whiskers, line, 2.6); c.restoreGState()
+        fill(art.nose, coat.nose); stroke(art.mouth, line, 4); stroke(art.whiskers, line, 2.6); c.restoreGState()
         // mouse
         fill(round(CGRect(x: 8, y: 374, width: 104, height: 72), 14), UIColor(hex: 0x1d1a20, alpha: 0.12))
         let mp = mouse, ink = UIColor(hex: 0x1d1a20)
@@ -232,6 +251,16 @@ final class CatView: UIView {
             let toes = CGMutablePath()
             for d in [-7, 7] as [CGFloat] { toes.move(to: CGPoint(x: p.x + d, y: p.y + 4)); toes.addLine(to: CGPoint(x: p.x + d, y: p.y + 13)) }
             stroke(toes, line, 2.5)
+        }
+        // letters popping off the little keyboard
+        for v in pops {
+            let k = CGFloat(now - v.born), up = 1 - (1 - k) * (1 - k), big = min(1, 0.5 + k * 4), fade = min(1, (1 - k) * 2.5)
+            let text = v.text as NSString, attr: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 46, weight: .bold), .foregroundColor: ink]
+            let size = text.size(withAttributes: attr), w = max(70, size.width + 26), x = min(max(v.p.x + v.dx * up, w / 2), 400 - w / 2)
+            c.saveGState(); c.setAlpha(fade); c.translateBy(x: x, y: v.p.y - 30 - 210 * up); c.rotate(by: v.turn * up); c.scaleBy(x: big, y: big)
+            fill(round(CGRect(x: -w / 2, y: -26, width: w, height: 64), 16), ink)
+            let face = round(CGRect(x: -w / 2, y: -33, width: w, height: 64), 16); fill(face, cream); stroke(face, ink, 4)
+            text.draw(at: CGPoint(x: -size.width / 2, y: -size.height / 2 - 1), withAttributes: attr); c.restoreGState()
         }
         // hearts and z
         for v in flies {
