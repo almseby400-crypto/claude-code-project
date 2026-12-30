@@ -26,7 +26,7 @@ final class KeyCap: UIView {
         label.textAlignment = .center; label.adjustsFontSizeToFitWidth = true; label.minimumScaleFactor = 0.5; label.text = k.label
         label.font = .systemFont(ofSize: small ? 17 : landscape ? 21 : 25)
         icon.contentMode = .center
-        let names: [KeyKind: [String]] = [.delete: ["delete.left"], .shift: ["shift"], .ret: [arabic ? "arrow.turn.down.right" : "return"], .globe: ["globe"], .emoji: ["face.smiling.inverse", "face.smiling"]]
+        let names: [KeyKind: [String]] = [.delete: [arabic ? "delete.right" : "delete.left"], .shift: ["shift"], .ret: arabic ? ["return.right", "arrow.turn.down.right"] : ["return"], .globe: ["globe"], .emoji: ["face.smiling.inverse", "face.smiling"]]
         if let list = names[k.kind] {
             let conf = UIImage.SymbolConfiguration(pointSize: 19, weight: .regular)
             icon.image = list.compactMap { UIImage(systemName: $0, withConfiguration: conf) }.first; label.text = nil
