@@ -21,6 +21,8 @@ final class CatBrain {
     private(set) var shown = "", dirty = true
     var asleep: Bool { sleepFrom > 0 }
 
+    /// Colour of the cat's little keyboard, an index into Theme.all.
+    var board = min(4, max(0, UserDefaults.standard.integer(forKey: "color"))) { didSet { if board != oldValue { cache.removeAllObjects(); dirty = true } } }
     private let pixels: CGFloat
     /// `pixels` is the longest side pictures are decoded at; the keyboard has little memory, so it asks for small ones.
     init(pixels: CGFloat = 660, cached: Int = 48) { self.pixels = pixels; cache.countLimit = cached }
@@ -47,7 +49,7 @@ final class CatBrain {
     func finger(_ cell: Int) { wake(); mouse = min(14, max(0, cell)); mouseUntil = CACurrentMediaTime() + 0.8 }
     /// Stroke, or a tap away from the nose.
     func pet() { let busy = clip?.name == "happy"; if sleepFrom == 0 { last = CACurrentMediaTime() } else { wake() }; if !busy { play("happy", 10, 5) } }
-    func boop() { wake(); play("boop", 8, 8) }
+    func boop() { wake(); play("boop", 8, 5) }
     func sleepNow() { clip = nil; last = -100 }
 
     // MARK: choosing the picture
@@ -63,10 +65,10 @@ final class CatBrain {
         }
         if now > nextIdleAct {
             nextIdleAct = now + .random(in: 9...16)
-            play(now - last > 20 ? "yawn" : ["stretch", "groom", "knead"].randomElement()!, 12)
+            play(now - last > 20 ? "yawn" : ["stretch", "groom", "knead"].randomElement()!, 12, 5)
         }
         if now > nextBlink { blinkFrom = now; nextBlink = now + .random(in: 3...6.5) }
-        if now - blinkFrom < 0.18 { return "blink2" }
+        if now - blinkFrom < 0.18 { return "blink4" }
         let k = Int(now * 5) % 30; return "idle\(k < 16 ? k : 30 - k)"
     }
     /// Advances time; true when the picture changed.
@@ -79,8 +81,18 @@ final class CatBrain {
         let id = "\(CatBrain.files[kind])_\(n)"
         if let i = cache.object(forKey: id as NSString) { return i }
         let how = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceShouldCacheImmediately: true, kCGImageSourceThumbnailMaxPixelSize: pixels] as CFDictionary
-        guard let u = Bundle.main.url(forResource: id, withExtension: "webp"), let src = CGImageSourceCreateWithURL(u as CFURL, nil), let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, how) else { return nil }
-        let i = UIImage(cgImage: cg)
+        func load(_ n: String) -> CGImage? {
+            guard let u = Bundle.main.url(forResource: n, withExtension: "webp"), let src = CGImageSourceCreateWithURL(u as CFURL, nil) else { return nil }
+            return CGImageSourceCreateThumbnailAtIndex(src, 0, how)
+        }
+        guard let cg = load(id) else { return nil }
+        var i = UIImage(cgImage: cg)
+        // the coloured keyboard is a patch rendered from the very same moment; it replaces that part of the picture
+        if board > 0, let patch = load("\(id)_c\(board)") {
+            let s = i.size, f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = false
+            let base = i, at = CGRect(x: s.width * 100 / 660, y: s.height * 432 / 592, width: s.width * 540 / 660, height: s.height * 152 / 592)
+            i = UIGraphicsImageRenderer(size: s, format: f).image { _ in base.draw(at: .zero); UIImage(cgImage: patch).draw(in: at, blendMode: .copy, alpha: 1) }
+        }
         cache.setObject(i, forKey: id as NSString); return i
     }
 

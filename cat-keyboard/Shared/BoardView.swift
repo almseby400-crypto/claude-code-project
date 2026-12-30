@@ -48,7 +48,6 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     let mini = MiniCat()
     private let bubble = UIView(), bar = SuggestionBar()
     private(set) var settings = Settings()
-    private var theme: Theme { Theme.all[settings.color] }
     private var caps: [[KeyCap]] = [], arabic = UserDefaults.standard.object(forKey: "arabic") as? Bool ?? true
     private var page = Page.letters, shift = 0, lastShift = 0.0, lastSpace = 0.0, dark = false, builtWide = false, cell = -1
     private var emojiGrid: UICollectionView?
@@ -69,7 +68,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
 
     func use(_ s: Settings) {
         settings = s; if mini.brain.kind != s.cat { mini.brain.setKind(s.cat) }
-        mini.isHidden = s.style != .small; paint(); setNeedsLayout()
+        mini.brain.board = s.color; mini.isHidden = s.style != .small; paint(); setNeedsLayout()
     }
 
     static func height(landscape: Bool) -> CGFloat { landscape ? 38 + 4 * 39 : 52 + 4 * 54 - 6 }
@@ -143,19 +142,18 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     }
     func setDark(_ d: Bool) { if d != dark { dark = d; paint() } }
     private func paint() {
-        let ink: UIColor = theme.ink ?? (dark ? .white : .black), night = dark && theme.back == nil
-        backgroundColor = theme.back ?? .clear; mini.dark = night
+        let ink: UIColor = dark ? .white : .black
+        mini.dark = dark
         for c in caps.flatMap({ $0 }) {
             color(c, on: false); c.label.textColor = ink; c.icon.tintColor = ink; c.corner.textColor = ink.withAlphaComponent(0.4)
-            c.layer.shadowOpacity = night ? 0 : 0.22; c.layer.shadowRadius = 0; c.layer.shadowOffset = CGSize(width: 0, height: 1)
+            c.layer.shadowOpacity = dark ? 0 : 0.22; c.layer.shadowRadius = 0; c.layer.shadowOffset = CGSize(width: 0, height: 1)
             if c.key.kind == .shift { c.icon.image = UIImage(systemName: shift == 2 ? "capslock.fill" : shift == 1 ? "shift.fill" : "shift", withConfiguration: UIImage.SymbolConfiguration(pointSize: 19)) }
         }
-        bubble.backgroundColor = theme.key ?? (dark ? UIColor(white: 0.42, alpha: 1) : .white); bar.setInk(ink)
+        bubble.backgroundColor = dark ? UIColor(white: 0.42, alpha: 1) : .white; bar.setInk(ink)
     }
     private func color(_ c: KeyCap, on: Bool) {
         var letter = false; if case .char = c.key.kind { letter = true }
         let down = on && !letter      // letters answer with their bubble, the rest by changing shade
-        if let k = theme.key { c.backgroundColor = down || c.key.kind == .ret ? theme.accent : k; return }
         c.backgroundColor = dark ? UIColor(white: 1, alpha: down ? 0.36 : 0.18) : UIColor(white: down ? 0.78 : 1, alpha: 1)
     }
 
@@ -271,14 +269,14 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         for (i, s) in items.enumerated() {
             let l = UILabel(frame: CGRect(x: CGFloat(i) * w / CGFloat(items.count), y: 0, width: w / CGFloat(items.count), height: h).insetBy(dx: 2, dy: 4))
             var mark = false; if let u = s.unicodeScalars.first?.value, s.unicodeScalars.count == 1, (0x64B...0x652).contains(u) { mark = true }
-            l.text = mark ? "\u{25CC}" + s : s; l.accessibilityLabel = s; l.textAlignment = .center; l.font = .systemFont(ofSize: 31); l.textColor = theme.ink ?? (dark ? .white : .black)
+            l.text = mark ? "\u{25CC}" + s : s; l.accessibilityLabel = s; l.textAlignment = .center; l.font = .systemFont(ofSize: 31); l.textColor = dark ? .white : .black
             l.layer.cornerRadius = 8; l.clipsToBounds = true; bubble.addSubview(l); p.alts.append(l)
         }
         bubble.isHidden = false; bringSubviewToFront(bubble)
     }
     private func highlight(_ p: Press, _ i: Int) {
         p.pick = i
-        for (k, l) in p.alts.enumerated() { l.backgroundColor = k == i ? (theme.accent ?? .systemBlue) : .clear; l.textColor = theme.ink ?? (k == i || dark ? .white : .black) }
+        for (k, l) in p.alts.enumerated() { l.backgroundColor = k == i ? .systemBlue : .clear; l.textColor = k == i || dark ? .white : .black }
     }
 
     // MARK: emoji

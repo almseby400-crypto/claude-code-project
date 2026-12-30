@@ -21,14 +21,8 @@ struct Settings: Equatable {
     }
 }
 
-/// `nil` colours mean the iPhone's own look, dark or light.
+/// Colours of the little keyboard in front of the cat. The iPhone keyboard itself always keeps Apple's look.
 struct Theme {
-    var name: String, back: UIColor?, key: UIColor?, ink: UIColor?, accent: UIColor?
-    static let all = [
-        Theme(name: "الأصلي", back: nil, key: nil, ink: nil, accent: nil),
-        Theme(name: "وردي", back: UIColor(hex: 0xf8cfdc), key: UIColor(hex: 0xfff4f8), ink: UIColor(hex: 0x5a1f35), accent: UIColor(hex: 0xf08fb0)),
-        Theme(name: "سماوي", back: UIColor(hex: 0xc9e0f6), key: UIColor(hex: 0xf4faff), ink: UIColor(hex: 0x173a5c), accent: UIColor(hex: 0x86bdee)),
-        Theme(name: "بنفسجي", back: UIColor(hex: 0xd9cdf2), key: UIColor(hex: 0xfaf7ff), ink: UIColor(hex: 0x3a2a63), accent: UIColor(hex: 0xb49ae6)),
-        Theme(name: "نعناعي", back: UIColor(hex: 0xc6e9d9), key: UIColor(hex: 0xf4fdf9), ink: UIColor(hex: 0x164a35), accent: UIColor(hex: 0x7fcfae)),
-    ]
+    var name: String, swatch: UIColor
+    static let all = [Theme(name: "الأصلي", swatch: UIColor(hex: 0x2c2f38)), Theme(name: "وردي", swatch: UIColor(hex: 0xf3a3bf)), Theme(name: "سماوي", swatch: UIColor(hex: 0x8cc0ec)), Theme(name: "بنفسجي", swatch: UIColor(hex: 0xb69fe8)), Theme(name: "نعناعي", swatch: UIColor(hex: 0x8ad2b2))]
 }

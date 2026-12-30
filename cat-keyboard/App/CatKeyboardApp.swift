@@ -35,12 +35,12 @@ struct HomeScreen: View {
                 }
                 }
                 Group {
-                title("لون الكيبورد")
+                title("لون كيبورد القط")
                 HStack(spacing: 0) {
                     ForEach(Theme.all.indices, id: \.self) { i in
                         Button { cat.settings.color = i } label: {
                             VStack(spacing: 5) {
-                                Circle().fill(Color(Theme.all[i].back ?? UIColor(hex: 0x434345))).frame(width: 42, height: 42)
+                                Circle().fill(Color(Theme.all[i].swatch)).frame(width: 42, height: 42)
                                     .overlay(Circle().stroke(ink, lineWidth: cat.settings.color == i ? 3 : 0).padding(-4))
                                 Text(Theme.all[i].name).font(.footnote)
                             }.frame(maxWidth: .infinity)
