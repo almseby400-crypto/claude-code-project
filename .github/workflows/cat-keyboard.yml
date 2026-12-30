@@ -5,10 +5,10 @@ on:
     paths: ['cat-keyboard/**', '.github/workflows/cat-keyboard.yml', '!cat-keyboard/dist/**']
 permissions:
   contents: write
-concurrency: cat-keyboard
+concurrency: {group: cat-keyboard, cancel-in-progress: true}
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 40
     defaults: {run: {working-directory: cat-keyboard}}
     steps:
