@@ -15,8 +15,7 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
                                      board.topAnchor.constraint(equalTo: view.topAnchor), board.bottomAnchor.constraint(equalTo: view.bottomAnchor)])
         let h = view.heightAnchor.constraint(equalToConstant: BoardView.height(landscape: false)); h.priority = UILayoutPriority(999); h.isActive = true; height = h
     }
-    override func viewWillAppear(_ a: Bool) { super.viewWillAppear(a); refresh(); board.cat.start(); board.autoShift() }
-    override func viewDidDisappear(_ a: Bool) { super.viewDidDisappear(a); board.cat.stop() }
+    override func viewWillAppear(_ a: Bool) { super.viewWillAppear(a); refresh(); board.autoShift(); board.refreshSuggestions() }
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
         let want = BoardView.height(landscape: view.bounds.width > 500)
@@ -24,7 +23,7 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
         board.showsGlobe = needsInputModeSwitchKey
     }
     override func traitCollectionDidChange(_ p: UITraitCollection?) { super.traitCollectionDidChange(p); refresh() }
-    override func textDidChange(_ t: UITextInput?) { refresh() }
+    override func textDidChange(_ t: UITextInput?) { refresh(); board.refreshSuggestions() }
     private func refresh() { board.setDark(textDocumentProxy.keyboardAppearance == .dark || traitCollection.userInterfaceStyle == .dark) }
 
     func insert(_ s: String) { textDocumentProxy.insertText(s) }

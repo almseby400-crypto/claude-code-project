@@ -8,169 +8,177 @@ protocol BoardDelegate: AnyObject {
     var textBefore: String { get }
 }
 
-enum KeyKind: Equatable { case char(String), delete, shift, space, ret, letters, numbers, symbols, lang, globe }
+enum KeyKind: Hashable { case char(String), delete, shift, space, ret, letters, numbers, symbols, emoji, globe }
 
+/// `fixed` is a width in points on a 390 pt wide phone; without it a letter takes one column.
 struct Key {
-    var kind: KeyKind, label: String, weight: CGFloat, alts: [String]
-    init(_ k: KeyKind, _ l: String, _ w: CGFloat = 1, _ a: [String] = []) { kind = k; label = l; weight = w; alts = a }
-    static func ch(_ s: String, _ alts: [String] = []) -> Key { Key(.char(s), s, 1, alts) }
+    var kind: KeyKind, label: String, fixed: CGFloat?, alts: [String]
+    init(_ k: KeyKind, _ l: String, fixed: CGFloat? = nil, alts: [String] = []) { kind = k; label = l; self.fixed = fixed; self.alts = alts }
+    static func ch(_ s: String, _ alts: [String] = []) -> Key { Key(.char(s), s, alts: alts) }
 }
 
 final class KeyCap: UIView {
-    let key: Key, label = UILabel(), icon = UIImageView()
-    var isMod: Bool { if case .char = key.kind { return false }; return key.kind != .space }
-    init(_ k: Key, landscape: Bool) {
+    let key: Key, label = UILabel(), icon = UIImageView(), corner = UILabel()
+    init(_ k: Key, arabic: Bool, landscape: Bool) {
         key = k; super.init(frame: .zero)
-        isUserInteractionEnabled = false; layer.cornerRadius = 8; layer.cornerCurve = .continuous
-        layer.shadowOffset = CGSize(width: 0, height: 1); layer.shadowRadius = 0; layer.shadowOpacity = 0.3
-        label.textAlignment = .center; label.adjustsFontSizeToFitWidth = true; label.minimumScaleFactor = 0.5
-        label.text = k.label; label.font = .systemFont(ofSize: isMod || k.kind == .space ? 16 : landscape ? 20 : 24)
+        isUserInteractionEnabled = false; layer.cornerRadius = 8.5; layer.cornerCurve = .continuous
+        var small = true; if case .char = k.kind { small = false }
+        label.textAlignment = .center; label.adjustsFontSizeToFitWidth = true; label.minimumScaleFactor = 0.5; label.text = k.label
+        label.font = .systemFont(ofSize: small ? 17 : landscape ? 21 : 25)
         icon.contentMode = .center
-        let names: [KeyKind: String] = [.delete: "delete.left", .shift: "shift", .ret: "return", .globe: "globe"]
-        if let n = names[k.kind] { icon.image = UIImage(systemName: n, withConfiguration: UIImage.SymbolConfiguration(pointSize: 18)); label.text = nil }
-        addSubview(label); addSubview(icon)
+        let names: [KeyKind: [String]] = [.delete: ["delete.left"], .shift: ["shift"], .ret: [arabic ? "arrow.turn.down.right" : "return"], .globe: ["globe"], .emoji: ["face.smiling.inverse", "face.smiling"]]
+        if let list = names[k.kind] {
+            let conf = UIImage.SymbolConfiguration(pointSize: 19, weight: .regular)
+            icon.image = list.compactMap { UIImage(systemName: $0, withConfiguration: conf) }.first; label.text = nil
+        }
+        if k.kind == .space { label.text = nil; corner.text = arabic ? "ع" : "EN"; corner.font = .systemFont(ofSize: 13); corner.textAlignment = .right }
+        addSubview(label); addSubview(icon); addSubview(corner)
         isAccessibilityElement = true; accessibilityTraits = .keyboardKey
-        let spoken: [KeyKind: String] = [.delete: "حذف", .shift: "شفت", .ret: "سطر جديد", .globe: "الكيبورد التالي", .space: "مسافة"]
+        let spoken: [KeyKind: String] = [.delete: "حذف", .shift: "شفت", .ret: "سطر جديد", .globe: "الكيبورد التالي", .space: "مسافة", .emoji: "إيموجي"]
         accessibilityLabel = spoken[k.kind] ?? k.label
     }
     required init?(coder: NSCoder) { fatalError() }
-    override func layoutSubviews() { super.layoutSubviews(); label.frame = bounds.insetBy(dx: 2, dy: 0); icon.frame = bounds }
+    override func layoutSubviews() { super.layoutSubviews(); label.frame = bounds.insetBy(dx: 1, dy: 0); icon.frame = bounds; corner.frame = CGRect(x: 0, y: bounds.height - 19, width: bounds.width - 6, height: 17) }
 }
-extension KeyKind: Hashable {}
 
-/// The whole keyboard: a strip with the cat on the left and a cursor pad, then the keys.
-final class BoardView: UIView {
-    enum Page { case letters, numbers, symbols }
+/// A keyboard laid out like the iPhone's own. Measurements come from a screenshot of it at 390 pt.
+final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDelegate {
+    enum Page { case letters, numbers, symbols, emoji }
     weak var delegate: BoardDelegate?
-    let cat = CatView()
-    private let who = UIButton(type: .system)
-    private let pad = UIView(), padLabel = UILabel(), bubble = UIView()
-    private var caps: [[KeyCap]] = [], units: [CGFloat] = []
-    private var arabic = UserDefaults.standard.object(forKey: "arabic") as? Bool ?? true
-    private var page = Page.letters, shift = 0, lastShift = 0.0, lastSpace = 0.0, dark = false, builtWide = false
+    private let bubble = UIView(), bar = SuggestionBar()
+    private var caps: [[KeyCap]] = [], arabic = UserDefaults.standard.object(forKey: "arabic") as? Bool ?? true
+    private var page = Page.letters, shift = 0, lastShift = 0.0, lastSpace = 0.0, dark = false, builtWide = false, cell = -1
+    private var emojiGrid: UICollectionView?
     var showsGlobe = false { didSet { if oldValue != showsGlobe { rebuild() } } }
 
-    private final class Press { var cap: KeyCap?; var timer: Timer?; var alts: [UILabel] = []; var pick = 0; var padX: CGFloat? = nil; var done = false }
+    private final class Press { var cap: KeyCap?; var timer: Timer?; var alts: [UILabel] = []; var pick = 0; var choosing = false; var startX: CGFloat = 0; var cursorX: CGFloat?; var done = false }
     private var presses: [UITouch: Press] = [:]
 
     override init(frame: CGRect) {
         super.init(frame: frame)
         isMultipleTouchEnabled = true; backgroundColor = .clear; semanticContentAttribute = .forceLeftToRight
-        pad.isUserInteractionEnabled = false; pad.layer.cornerRadius = 16; pad.layer.cornerCurve = .continuous
-        padLabel.textAlignment = .center; padLabel.font = .systemFont(ofSize: 14); padLabel.numberOfLines = 2
-        padLabel.text = "اسحب هنا لتحريك مؤشر الكتابة"
-        pad.addSubview(padLabel); addSubview(pad); addSubview(cat); addSubview(who)
-        who.titleLabel?.font = .systemFont(ofSize: 15, weight: .bold); who.layer.cornerRadius = 16; who.layer.cornerCurve = .continuous
-        who.addTarget(self, action: #selector(switchCat), for: .touchUpInside)
-        cat.onSwitch = { [weak self] in self?.nameCat() }; nameCat()
-        bubble.isHidden = true; bubble.isUserInteractionEnabled = false; bubble.layer.cornerRadius = 10
-        bubble.layer.shadowOpacity = 0.3; bubble.layer.shadowRadius = 4; bubble.layer.shadowOffset = CGSize(width: 0, height: 1)
+        bar.choose = { [weak self] w in self?.complete(w) }; addSubview(bar)
+        bubble.isHidden = true; bubble.isUserInteractionEnabled = false; bubble.layer.cornerRadius = 11; bubble.layer.cornerCurve = .continuous
+        bubble.layer.shadowOpacity = 0.3; bubble.layer.shadowRadius = 5; bubble.layer.shadowOffset = CGSize(width: 0, height: 2)
         rebuild()
     }
     required init?(coder: NSCoder) { fatalError() }
 
-    static func height(landscape: Bool) -> CGFloat { landscape ? 60 + 4 * 38 + 4 : 94 + 4 * 54 + 4 }
+    static func height(landscape: Bool) -> CGFloat { landscape ? 38 + 4 * 39 : 52 + 4 * 54 - 6 }
     private var wide: Bool { bounds.width > 500 }
-    private var strip: CGFloat { wide ? 60 : 94 }
+    private var top: CGFloat { wide ? 38 : 52 }
 
-    @objc private func switchCat() { cat.toggleKind() }
-    private func nameCat() { who.setTitle(CatView.names[1 - cat.kind], for: .normal); who.accessibilityLabel = "التبديل إلى " + CatView.names[1 - cat.kind] }
-
-    // MARK: layout of the keys
-    private func rows() -> ([[Key]], CGFloat) {
-        var out: [[Key]], u: CGFloat = 10
+    // MARK: keys
+    private func rows() -> [[Key]] {
         func plain(_ s: String) -> [Key] { s.map { Key.ch(String($0)) } }
+        let marks = ["\u{64B}", "\u{64C}", "\u{64D}", "\u{64E}", "\u{64F}", "\u{650}", "\u{651}", "\u{652}"]
+        var out: [[Key]]
         switch page {
+        case .emoji: out = []
         case .letters where arabic:
-            u = 11
             let alt: [String: [String]] = ["ا": ["أ", "إ", "آ", "ٱ"], "ي": ["ئ", "ى"], "و": ["ؤ"], "ه": ["ة"], "ل": ["لا", "لأ", "لإ", "لآ"], "ء": ["ئ", "ؤ", "أ"], "ى": ["ئ"], "ف": ["ڤ"], "ك": ["گ"], "ج": ["چ"], "ب": ["پ"]]
             func ar(_ s: String) -> [Key] { s.map { Key.ch(String($0), alt[String($0)] ?? []) } }
-            out = [ar("ضصثقفغعهخحج"), ar("شسيبلاتنمكة"), ar("ءظطذدزروى") + [Key(.delete, "", 2)]]
+            out = [ar("ضصثقفغعهخحج"), ar("شسيبلاتنمكة"), ar("ءظطذدزروى") + [Key(.delete, "", fixed: 42.7)]]
         case .letters:
             func en(_ s: String) -> [Key] { plain(shift > 0 ? s.uppercased() : s) }
-            out = [en("qwertyuiop"), en("asdfghjkl"), [Key(.shift, "", 1.5)] + en("zxcvbnm") + [Key(.delete, "", 1.5)]]
+            out = [en("qwertyuiop"), en("asdfghjkl"), [Key(.shift, "", fixed: 42.7)] + en("zxcvbnm") + [Key(.delete, "", fixed: 42.7)]]
         case .numbers:
-            let pairs = Array(zip(arabic ? "١٢٣٤٥٦٧٨٩٠" : "1234567890", arabic ? "1234567890" : "١٢٣٤٥٦٧٨٩٠"))
+            let pairs = zip(arabic ? "١٢٣٤٥٦٧٨٩٠" : "1234567890", arabic ? "1234567890" : "١٢٣٤٥٦٧٨٩٠")
             out = [pairs.map { Key.ch(String($0.0), [String($0.1)]) }, plain(arabic ? "-/:؛()﷼&@\"" : "-/:;()$&@\""),
-                   [Key(.symbols, "#+=", 1.5)] + plain(arabic ? ".،؟!'" : ".,?!'").map { var k = $0; k.weight = 1.4; return k } + [Key(.delete, "", 1.5)]]
+                   [Key(.symbols, "#+=", fixed: 42.7)] + plain(arabic ? ".،؟!'" : ".,?!'") + [Key(.delete, "", fixed: 42.7)]]
         case .symbols:
-            let marks = ["\u{64B}", "\u{64C}", "\u{64D}", "\u{64E}", "\u{64F}", "\u{650}", "\u{651}"].map { Key(.char($0), "ـ" + $0) }
-            out = [plain("[]{}#%^*+="), plain("_\\|~<>€£¥•"), [Key(.numbers, arabic ? "١٢٣" : "123", 1.5)] + marks + [Key(.delete, "", 1.5)]]
+            out = [plain("[]{}#%^*+="), plain("_\\|~<>€£¥•"), [Key(.numbers, arabic ? "١٢٣" : "123", fixed: 42.7)] + plain(arabic ? ".،؟!'" : ".,?!'") + [Key(.delete, "", fixed: 42.7)]]
         }
-        var bottom = [Key(page == .letters ? .numbers : .letters, page == .letters ? (arabic ? "١٢٣" : "123") : (arabic ? "أ ب ت" : "ABC"), 1.4)]
-        if showsGlobe { bottom.append(Key(.globe, "", 1.1)) }
-        bottom.append(Key(.lang, arabic ? "EN" : "ع", 1.2))
-        bottom.append(Key(.space, arabic ? "مسافة" : "space", 0))
-        bottom.append(Key.ch(".", arabic ? ["،", "؟", "!", "؛"] : [",", "?", "!", "'"]))
-        bottom.append(Key(.ret, "", 2))
-        let used = bottom.reduce(0) { $0 + $1.weight }
-        for i in bottom.indices where bottom[i].kind == .space { bottom[i].weight = u - used }
-        out.append(bottom); return (out, u)
+        var last = [Key(page == .letters ? .numbers : .letters, page == .letters ? (arabic ? "١٢٣" : "123") : (arabic ? "أ ب ت" : "ABC"), fixed: 41.7)]
+        if showsGlobe { last.append(Key(.globe, "", fixed: 41.7)) }
+        if page == .emoji { last += [Key(.space, ""), Key(.delete, "", fixed: 42.7)] }
+        else {
+            last += [Key(.emoji, "", fixed: 42), Key(.space, "")]
+            if arabic && page == .letters { last.append(Key(.char("\u{64B}"), "\u{25CC}\u{64B}", fixed: 41.7, alts: marks)) }
+            last.append(Key(.ret, "", fixed: 90))
+        }
+        return out + [last]
     }
     private func rebuild() {
-        cancelAll(); caps.flatMap { $0 }.forEach { $0.removeFromSuperview() }
-        let (r, u) = rows(); builtWide = wide
-        caps = r.map { $0.map { KeyCap($0, landscape: wide) } }; units = r.map { _ in u }
+        for p in presses.values { p.timer?.invalidate(); p.done = true }; bubble.isHidden = true
+        caps.flatMap { $0 }.forEach { $0.removeFromSuperview() }; builtWide = wide
+        caps = rows().map { $0.map { KeyCap($0, arabic: arabic, landscape: wide) } }
         caps.flatMap { $0 }.forEach(addSubview)
+        if page == .emoji { showEmoji() } else { emojiGrid?.removeFromSuperview(); emojiGrid = nil }
+        bar.isHidden = page == .emoji
         addSubview(bubble); paint(); setNeedsLayout()
     }
     override func layoutSubviews() {
         super.layoutSubviews()
         if wide != builtWide { rebuild() }
-        let W = bounds.width, side: CGFloat = 3
-        cat.frame = CGRect(x: 6, y: 4, width: (strip - 6) * 1.12, height: strip - 6)
-        who.frame = CGRect(x: W - 70, y: 4, width: 64, height: strip - 6)
-        pad.frame = CGRect(x: cat.frame.maxX + 8, y: 4, width: max(0, who.frame.minX - cat.frame.maxX - 16), height: strip - 6)
-        padLabel.frame = pad.bounds.insetBy(dx: 12, dy: 4)
-        let rh = (bounds.height - strip - 4) / CGFloat(max(1, caps.count)), gy: CGFloat = wide ? 6 : 11, gx: CGFloat = 6
+        let W = bounds.width, m: CGFloat = 3.6, k = wide ? 1.35 : W / 390, gap: CGFloat = 6.1, pitch: CGFloat = wide ? 39 : 54, h: CGFloat = wide ? 32 : 42.7
+        bar.frame = CGRect(x: 0, y: 0, width: W, height: top)
+        let columns = CGFloat(arabic && page == .letters ? 11 : 10), P = (W - 2 * m) / columns
         for (i, row) in caps.enumerated() {
-            let unit = (W - side * 2) / units[i], sum = row.reduce(0) { $0 + $1.key.weight }
-            var x = side + (units[i] - sum) / 2 * unit
-            for c in row { let w = c.key.weight * unit; c.frame = CGRect(x: x + gx / 2, y: strip + CGFloat(i) * rh + gy / 2, width: w - gx, height: rh - gy); x += w }
+            let y = top + CGFloat(i + 4 - caps.count) * pitch, left = m + gap / 2, right = W - m - gap / 2
+            if row.contains(where: { $0.key.kind == .space }) {
+                let fixed = row.reduce(0) { $0 + ($1.key.fixed ?? 0) * k }, free = right - left - fixed - gap * CGFloat(row.count - 1); var x = left
+                for c in row { let w = c.key.fixed.map { $0 * k } ?? free; c.frame = CGRect(x: x, y: y, width: w, height: h); x += w + gap }
+                continue
+            }
+            let first = row.first?.key.fixed != nil, end = row.last?.key.fixed != nil, mid = row.filter { $0.key.fixed == nil }
+            if first, let c = row.first { c.frame = CGRect(x: left, y: y, width: (c.key.fixed ?? 0) * k, height: h) }
+            if end, let c = row.last { let w = (c.key.fixed ?? 0) * k; c.frame = CGRect(x: right - w, y: y, width: w, height: h) }
+            let stretch: CGFloat = first && mid.count == 5 ? 1.4 : 1, u = P * stretch
+            var x = end && !first ? m : (W - u * CGFloat(mid.count)) / 2
+            for c in mid { c.frame = CGRect(x: x + gap / 2, y: y, width: u - gap, height: h); x += u }
         }
+        emojiGrid?.frame = CGRect(x: 0, y: 6, width: W, height: top + 3 * pitch - 12)
     }
     func setDark(_ d: Bool) { if d != dark { dark = d; paint() } }
     private func paint() {
         let ink: UIColor = dark ? .white : .black
-        for c in caps.flatMap({ $0 }) { color(c, on: false); c.label.textColor = ink; c.icon.tintColor = ink; c.layer.shadowColor = UIColor.black.cgColor
-            if c.key.kind == .shift { c.icon.image = UIImage(systemName: shift == 2 ? "capslock.fill" : shift == 1 ? "shift.fill" : "shift", withConfiguration: UIImage.SymbolConfiguration(pointSize: 18)) } }
-        pad.backgroundColor = dark ? UIColor(white: 1, alpha: 0.1) : UIColor(white: 0, alpha: 0.06)
-        who.backgroundColor = UIColor(hex: 0xf7a83e); who.setTitleColor(.black, for: .normal)
-        padLabel.textColor = ink.withAlphaComponent(0.7)
-        bubble.backgroundColor = dark ? UIColor(white: 0.36, alpha: 1) : .white
+        for c in caps.flatMap({ $0 }) {
+            color(c, on: false); c.label.textColor = ink; c.icon.tintColor = ink; c.corner.textColor = ink.withAlphaComponent(0.4)
+            c.layer.shadowOpacity = dark ? 0 : 0.22; c.layer.shadowRadius = 0; c.layer.shadowOffset = CGSize(width: 0, height: 1)
+            if c.key.kind == .shift { c.icon.image = UIImage(systemName: shift == 2 ? "capslock.fill" : shift == 1 ? "shift.fill" : "shift", withConfiguration: UIImage.SymbolConfiguration(pointSize: 19)) }
+        }
+        bubble.backgroundColor = dark ? UIColor(white: 0.42, alpha: 1) : .white; bar.setInk(ink)
     }
     private func color(_ c: KeyCap, on: Bool) {
-        let light = c.isMod != on
-        c.backgroundColor = dark ? UIColor(white: 1, alpha: light ? 0.14 : 0.3) : light ? UIColor(red: 0.67, green: 0.69, blue: 0.73, alpha: 1) : .white
-        if c.key.kind == .ret && !on { c.backgroundColor = UIColor(hex: 0xf7a83e); c.icon.tintColor = .black }
+        var letter = false; if case .char = c.key.kind { letter = true }
+        let down = on && !letter      // letters answer with their bubble, the rest by changing shade
+        c.backgroundColor = dark ? UIColor(white: 1, alpha: down ? 0.36 : 0.18) : UIColor(white: down ? 0.78 : 1, alpha: 1)
     }
 
+    // MARK: suggestions
+    private func lastWord() -> String { let b = delegate?.textBefore ?? ""; return String(b.reversed().prefix { $0.isLetter || $0 == "'" }.reversed()) }
+    func refreshSuggestions() { bar.update(word: lastWord(), arabic: arabic) }
+    private func complete(_ w: String) { for _ in lastWord() { delegate?.deleteBackward() }; delegate?.insert(w + " "); refreshSuggestions(); autoShift() }
+
     // MARK: touches
-    private func cap(at p: CGPoint) -> KeyCap? {
-        guard p.y > strip - 2 else { return nil }
-        return caps.flatMap { $0 }.min { d($0.frame, p) < d($1.frame, p) }
-    }
     private func d(_ r: CGRect, _ p: CGPoint) -> CGFloat { hypot(max(r.minX - p.x, 0, p.x - r.maxX), max(r.minY - p.y, 0, p.y - r.maxY) * 1.4) }
-    private func tellCat(_ p: CGPoint, down: Bool) { cat.finger(CGPoint(x: p.x / max(1, bounds.width), y: p.y / max(1, bounds.height)), down: down) }
-    private func tap(_ c: KeyCap) {
-        guard let row = caps.firstIndex(where: { $0.contains { $0 === c } }) else { return }
-        let names: [KeyKind: String] = [.delete: "⌫", .ret: "↵", .shift: "⇧", .space: arabic ? "مسافة" : "space", .globe: "◍"]
-        cat.press(row: row, x: c.frame.midX / max(1, bounds.width), label: names[c.key.kind] ?? c.key.label); UIDevice.current.playInputClick()
+    private func cap(at p: CGPoint) -> KeyCap? { caps.flatMap { $0 }.min { d($0.frame, p) < d($1.frame, p) } }
+    private func tellCat(_ p: CGPoint) {
+        guard bounds.width > 0, bounds.height > 0 else { return }
+        let n = min(2, max(0, Int(p.y / bounds.height * 3))) * 5 + min(4, max(0, Int(p.x / bounds.width * 5)))
+        if n != cell { cell = n; CatLink.finger(n) }
     }
+    private func put(_ s: String) { delegate?.insert(s); CatLink.pressed(s) }
+    private func erase() { delegate?.deleteBackward(); CatLink.pressed("⌫") }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         for t in touches {
             for (o, p) in presses where o !== t { finish(p) }          // fast typing: commit the finger still down
-            let p = Press(), at = t.location(in: self); presses[t] = p; tellCat(at, down: true)
-            guard let c = cap(at: at) else { p.padX = at.x; continue }
-            p.cap = c; color(c, on: true); tap(c)
+            let at = t.location(in: self); cell = -1
+            guard let c = cap(at: at) else { continue }
+            let p = Press(); p.cap = c; p.startX = at.x; presses[t] = p; color(c, on: true); UIDevice.current.playInputClick()
             switch c.key.kind {
             case .delete:
-                delegate?.deleteBackward(); p.done = true; var n = 0
-                p.timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self, weak c] _ in
+                erase(); p.done = true; var n = 0
+                p.timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
                     n += 1; guard n > 4, let self = self else { return }
-                    self.delegate?.deleteBackward(); if n > 25 { self.delegate?.deleteBackward(); self.delegate?.deleteBackward() }
-                    if n % 2 == 0, let c = c { self.tap(c) }
+                    self.erase(); if n > 25 { self.delegate?.deleteBackward(); self.delegate?.deleteBackward() }
+                }
+            case .space:                                                // hold, then slide to move the cursor
+                p.timer = Timer.scheduledTimer(withTimeInterval: 0.4, repeats: false) { [weak self, weak p] _ in
+                    guard let self = self, let p = p, !p.done else { return }
+                    p.done = true; p.cursorX = .nan; self.caps.flatMap { $0 }.forEach { $0.label.alpha = 0.15; $0.icon.alpha = 0.15 }
                 }
             case .char: showBubble(p, [c.key.label]); hold(p)
             default: break
@@ -182,59 +190,61 @@ final class BoardView: UIView {
         guard let c = p.cap, !c.key.alts.isEmpty else { return }
         p.timer = Timer.scheduledTimer(withTimeInterval: 0.35, repeats: false) { [weak self, weak p] _ in
             guard let self = self, let p = p, !p.done else { return }
-            self.showBubble(p, c.key.alts); self.highlight(p, 0)
+            self.showBubble(p, c.key.alts); p.choosing = true; self.highlight(p, 0)
         }
     }
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        for t in touches { guard let p = presses[t] else { continue }
-            let at = t.location(in: self); tellCat(at, down: true)
-            if let x = p.padX {
-                let n = Int((at.x - x) / 9)
-                if n != 0 { p.padX = x + CGFloat(n) * 9; delegate?.moveCursor(arabic ? -n : n) }
+        for t in touches {
+            let at = t.location(in: self); tellCat(at)
+            guard let p = presses[t] else { continue }
+            if let x = p.cursorX {
+                if x.isNaN { p.cursorX = at.x; continue }
+                let n = Int((at.x - x) / 9); if n != 0 { p.cursorX = x + CGFloat(n) * 9; delegate?.moveCursor(arabic ? -n : n) }
                 continue
             }
-            guard !p.done, let c = p.cap, case .char = c.key.kind else { continue }
-            if p.alts.count > 1 || (p.alts.count == 1 && p.alts[0].text != c.key.label) {
-                let x = at.x - bubble.frame.minX
-                highlight(p, min(p.alts.count - 1, max(0, Int(x / 42))))
-            } else if let n = cap(at: at), n !== c, case .char = n.key.kind { color(c, on: false); p.cap = n; color(n, on: true); showBubble(p, [n.key.label]); hold(p) }
+            guard !p.done, let c = p.cap else { continue }
+            if c.key.kind == .space, abs(at.x - p.startX) > 45 { p.done = true; p.timer?.invalidate(); setArabic(!arabic); continue }   // quick slide on space: language
+            guard case .char = c.key.kind else { continue }
+            if p.choosing { highlight(p, min(p.alts.count - 1, max(0, Int((at.x - bubble.frame.minX) / 42)))) }
+            else if let n = cap(at: at), n !== c, case .char = n.key.kind { color(c, on: false); p.cap = n; color(n, on: true); showBubble(p, [n.key.label]); hold(p) }
         }
     }
-    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { finish(p) }; presses[t] = nil }; if presses.isEmpty { cat.lift() } }
-    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { p.done = true; finish(p) }; presses[t] = nil }; cat.lift() }
-    private func cancelAll() { for p in presses.values { p.timer?.invalidate(); p.done = true }; bubble.isHidden = true }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { finish(p); endCursor(p) }; presses[t] = nil } }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { p.done = true; finish(p); endCursor(p); bubble.isHidden = true }; presses[t] = nil } }
+    private func endCursor(_ p: Press) { if p.cursorX != nil { p.cursorX = nil; caps.flatMap { $0 }.forEach { $0.label.alpha = 1; $0.icon.alpha = 1 } } }
+    private func setArabic(_ a: Bool) { arabic = a; UserDefaults.standard.set(a, forKey: "arabic"); page = .letters; shift = 0; rebuild(); autoShift(); refreshSuggestions() }
 
     private func finish(_ p: Press) {
         p.timer?.invalidate(); p.timer = nil
         guard let c = p.cap else { return }
         color(c, on: false)
-        if case .char = c.key.kind, !p.done { bubble.isHidden = true }
         if p.done { return }; p.done = true
         switch c.key.kind {
         case .char(let s):
-            let isAlt = p.alts.count > 1 || (p.alts.count == 1 && p.alts[0].text != c.key.label)
-            delegate?.insert(isAlt ? (p.alts[p.pick].text ?? s) : s)
+            bubble.isHidden = true; put(p.choosing ? (p.alts[p.pick].accessibilityLabel ?? s) : s)
             if shift == 1 { shift = 0; if page == .letters && !arabic { rebuild() } }
         case .space:
-            let now = CACurrentMediaTime(), before = delegate?.textBefore ?? ""
-            if now - lastSpace < 0.4, before.hasSuffix(" "), let l = before.dropLast().last, l.isLetter || l.isNumber { delegate?.deleteBackward(); delegate?.insert(". "); lastSpace = 0 }
-            else { delegate?.insert(" "); lastSpace = now }
-            if page != .letters { page = .letters; rebuild() } else { autoShift() }
-        case .ret: delegate?.insert("\n"); autoShift()
+            let now = CACurrentMediaTime(), b = delegate?.textBefore ?? ""
+            if now - lastSpace < 0.4, b.hasSuffix(" "), let l = b.dropLast().last, l.isLetter || l.isNumber { delegate?.deleteBackward(); delegate?.insert(". "); CatLink.pressed(" "); lastSpace = 0 }
+            else { put(" "); lastSpace = now }
+            if page == .numbers || page == .symbols { page = .letters; rebuild() }
+            autoShift()
+        case .ret: delegate?.insert("\n"); CatLink.pressed("↵"); autoShift()
         case .shift:
             let now = CACurrentMediaTime(); shift = shift == 0 ? 1 : (shift == 1 && now - lastShift < 0.35 ? 2 : 0); lastShift = now; rebuild()
         case .letters: page = .letters; rebuild()
         case .numbers: page = .numbers; rebuild()
         case .symbols: page = .symbols; rebuild()
-        case .lang: arabic.toggle(); UserDefaults.standard.set(arabic, forKey: "arabic"); page = .letters; shift = 0; rebuild(); autoShift()
+        case .emoji: page = .emoji; rebuild()
         case .globe: delegate?.nextKeyboard()
         case .delete: break
         }
+        refreshSuggestions()
     }
     func autoShift() {
         guard !arabic, page == .letters, shift != 2 else { return }
-        let b = (delegate?.textBefore ?? ""), t = b.trimmingCharacters(in: .whitespaces)
-        let want = t.isEmpty || b.hasSuffix("\n") || (b.hasSuffix(" ") && ".?!".contains(t.last!)) ? 1 : 0
+        let b = delegate?.textBefore ?? "", t = b.trimmingCharacters(in: .whitespaces)
+        let want = t.isEmpty || b.hasSuffix("\n") || (b.hasSuffix(" ") && (t.last.map { ".?!".contains($0) } ?? false)) ? 1 : 0
         if want != shift { shift = want; rebuild() }
     }
 
@@ -242,26 +252,74 @@ final class BoardView: UIView {
     private func showBubble(_ p: Press, _ items: [String]) {
         guard let c = p.cap else { return }
         bubble.subviews.forEach { $0.removeFromSuperview() }; p.alts = []; p.pick = 0
-        let w = max(CGFloat(items.count) * 42, 42), h: CGFloat = 48
-        let x = min(max(4, c.frame.midX - w / 2), bounds.width - w - 4)
-        bubble.frame = CGRect(x: x, y: max(2, c.frame.minY - h - 6), width: w, height: h)
+        let w = max(CGFloat(items.count) * 42, 46), h: CGFloat = 52, x = min(max(3, c.frame.midX - w / 2), max(3, bounds.width - w - 3))
+        bubble.frame = CGRect(x: x, y: max(0, c.frame.minY - h - 5), width: w, height: h)
         for (i, s) in items.enumerated() {
-            let l = UILabel(frame: CGRect(x: CGFloat(i) * w / CGFloat(items.count), y: 0, width: w / CGFloat(items.count), height: h).insetBy(dx: 2, dy: 3))
-            l.text = s; l.textAlignment = .center; l.font = .systemFont(ofSize: 28); l.textColor = dark ? .white : .black
+            let l = UILabel(frame: CGRect(x: CGFloat(i) * w / CGFloat(items.count), y: 0, width: w / CGFloat(items.count), height: h).insetBy(dx: 2, dy: 4))
+            var mark = false; if let u = s.unicodeScalars.first?.value, s.unicodeScalars.count == 1, (0x64B...0x652).contains(u) { mark = true }
+            l.text = mark ? "\u{25CC}" + s : s; l.accessibilityLabel = s; l.textAlignment = .center; l.font = .systemFont(ofSize: 31); l.textColor = dark ? .white : .black
             l.layer.cornerRadius = 8; l.clipsToBounds = true; bubble.addSubview(l); p.alts.append(l)
         }
         bubble.isHidden = false; bringSubviewToFront(bubble)
     }
     private func highlight(_ p: Press, _ i: Int) {
         p.pick = i
-        for (k, l) in p.alts.enumerated() { l.backgroundColor = k == i ? UIColor(hex: 0x2f78b7) : .clear; l.textColor = k == i || dark ? .white : .black }
+        for (k, l) in p.alts.enumerated() { l.backgroundColor = k == i ? .systemBlue : .clear; l.textColor = k == i || dark ? .white : .black }
     }
 
-    /// Used by the app's preview: presses a key the way a finger would.
+    // MARK: emoji
+    private static let emojis: [String] = {
+        let ranges: [ClosedRange<UInt32>] = [0x1F600...0x1F64F, 0x1F910...0x1F93A, 0x1F970...0x1F97A, 0x1F440...0x1F4FF, 0x1F980...0x1F9FF, 0x1F300...0x1F393, 0x1F3A0...0x1F3FA, 0x1F400...0x1F43F, 0x1F500...0x1F53D, 0x1F680...0x1F6C5]
+        let first = ["❤️", "😂", "😭", "🥺", "😍", "🙏", "🔥", "🌹", "👍", "✨"]
+        return first + ranges.flatMap { $0 }.compactMap { UnicodeScalar($0) }.filter { $0.properties.isEmojiPresentation && !$0.properties.isEmojiModifier }.map { String($0) }.filter { !first.contains($0) }
+    }()
+    private func showEmoji() {
+        guard emojiGrid == nil else { return }
+        let f = UICollectionViewFlowLayout(); f.itemSize = CGSize(width: 44, height: 44); f.minimumInteritemSpacing = 2; f.minimumLineSpacing = 2; f.scrollDirection = .horizontal
+        let g = UICollectionView(frame: bounds, collectionViewLayout: f); g.backgroundColor = .clear; g.dataSource = self; g.delegate = self; g.showsHorizontalScrollIndicator = false
+        g.contentInset = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 8); g.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "e"); addSubview(g); emojiGrid = g
+    }
+    func collectionView(_ v: UICollectionView, numberOfItemsInSection s: Int) -> Int { BoardView.emojis.count }
+    func collectionView(_ v: UICollectionView, cellForItemAt i: IndexPath) -> UICollectionViewCell {
+        let c = v.dequeueReusableCell(withReuseIdentifier: "e", for: i)
+        let l = c.contentView.subviews.first as? UILabel ?? { let l = UILabel(frame: c.contentView.bounds); l.font = .systemFont(ofSize: 32); l.textAlignment = .center; c.contentView.addSubview(l); return l }()
+        l.text = BoardView.emojis[i.item]; return c
+    }
+    func collectionView(_ v: UICollectionView, didSelectItemAt i: IndexPath) { put(BoardView.emojis[i.item]) }
+
+    /// Used by the build-time preview: presses a key the way a finger would.
     func simulate(_ s: String) {
         let k: KeyKind = s == " " ? .space : .char(s)
         guard let c = caps.flatMap({ $0 }).first(where: { $0.key.kind == k }) else { return }
-        let p = Press(); p.cap = c; color(c, on: true); tellCat(c.center, down: true); tap(c); if k != .space { showBubble(p, [s]) }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.09) { self.finish(p); self.cat.lift() }
+        let p = Press(); p.cap = c; color(c, on: true); if k != .space { showBubble(p, [s]) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.16) { self.finish(p) }
+    }
+}
+
+/// Three word suggestions above the keys, from the phone's own dictionary. Nothing typed is kept.
+final class SuggestionBar: UIView {
+    var choose: ((String) -> Void)?
+    private let buttons = (0..<3).map { _ in UIButton(type: .system) }, lines = (0..<2).map { _ in UIView() }, checker = UITextChecker()
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        for b in buttons { b.titleLabel?.font = .systemFont(ofSize: 17); b.titleLabel?.lineBreakMode = .byTruncatingTail; b.addTarget(self, action: #selector(tap(_:)), for: .touchUpInside); addSubview(b) }
+        lines.forEach(addSubview)
+    }
+    required init?(coder: NSCoder) { fatalError() }
+    @objc private func tap(_ b: UIButton) { if let t = b.title(for: .normal), !t.isEmpty { choose?(t) } }
+    func setInk(_ c: UIColor) { buttons.forEach { $0.setTitleColor(c.withAlphaComponent(0.72), for: .normal) }; lines.forEach { $0.backgroundColor = c.withAlphaComponent(0.18) } }
+    override func layoutSubviews() {
+        super.layoutSubviews(); let w = bounds.width / 3
+        for (i, b) in buttons.enumerated() { b.frame = CGRect(x: CGFloat(i) * w, y: 0, width: w, height: bounds.height - 4).insetBy(dx: 6, dy: 0) }
+        for (i, l) in lines.enumerated() { l.frame = CGRect(x: CGFloat(i + 1) * w, y: bounds.height * 0.26, width: 1, height: bounds.height * 0.44) }
+    }
+    func update(word: String, arabic: Bool) {
+        var list: [String] = []
+        if let lang = UITextChecker.availableLanguages.first(where: { $0.hasPrefix(arabic ? "ar" : "en") }), word.count > 1 {
+            let r = NSRange(location: 0, length: (word as NSString).length)
+            list = (checker.completions(forPartialWordRange: r, in: word, language: lang) ?? []) + (checker.guesses(forWordRange: r, in: word, language: lang) ?? [])
+            var seen = Set<String>([word]); list = list.filter { seen.insert($0).inserted }
+        }
+        for i in 0..<3 { buttons[arabic ? 2 - i : i].setTitle(i < list.count ? list[i] : "", for: .normal) }     // reading order: Arabic starts on the right
     }
 }

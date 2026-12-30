@@ -1,0 +1,103 @@
+import UIKit
+
+extension UIColor {
+    convenience init(hex: UInt32, alpha: CGFloat = 1) {
+        self.init(red: CGFloat((hex >> 16) & 255) / 255, green: CGFloat((hex >> 8) & 255) / 255, blue: CGFloat(hex & 255) / 255, alpha: alpha)
+    }
+}
+
+/// Decides what the cat is doing and draws it. Poses are pictures rendered from the KuroCat 3D engine (LICENSE-KuroCat.txt).
+final class CatBrain {
+    static let names = ["مرهف", "توته"]
+    private static let files = ["murhaf", "tota"]
+    private struct Pop { var text: String, x: CGFloat, born: Double, dx: CGFloat, turn: CGFloat }
+    private struct Clip { var name: String, frames: Int, fps: Double, from: Double }
+
+    private(set) var kind = min(1, max(0, UserDefaults.standard.integer(forKey: "cat")))
+    private let cache = NSCache<NSString, UIImage>()
+    private var pops: [Pop] = [], hits: [Double] = [], clip: Clip?, now = CACurrentMediaTime(), last = CACurrentMediaTime()
+    private var key = 0, keyUntil = 0.0, mouse = 7, mouseUntil = 0.0, blinkFrom = -100.0, nextBlink = 0.0, nextIdleAct = CACurrentMediaTime() + 12, sleepFrom = 0.0
+    private(set) var shown = "", dirty = true
+    var asleep: Bool { sleepFrom > 0 }
+
+    init() { cache.countLimit = 48 }
+
+    // MARK: what happens to it
+    private func play(_ n: String, _ frames: Int, _ fps: Double = 6.5) { clip = Clip(name: n, frames: frames, fps: fps, from: CACurrentMediaTime()) }
+    private func wake() {
+        last = CACurrentMediaTime(); nextIdleAct = last + .random(in: 10...18)
+        if sleepFrom > 0 { sleepFrom = 0; play("wake", 8, 8) }
+        else if let c = clip, ["yawn", "stretch", "groom", "knead"].contains(c.name) { clip = nil }
+    }
+    func setKind(_ k: Int) { kind = min(1, max(0, k)); UserDefaults.standard.set(kind, forKey: "cat"); cache.removeAllObjects(); dirty = true; wake() }
+
+    func press(slot: Int, label: String) {
+        wake(); let t = CACurrentMediaTime()
+        key = min(35, max(0, slot)); keyUntil = t + 0.17
+        hits.append(t); hits.removeAll { t - $0 > 1 }
+        if hits.count > 10 { hits = []; play("mad", 10, 4.5) }
+        guard !label.isEmpty else { return }
+        pops.append(Pop(text: label, x: key >= 33 ? 0.5 : 0.86 - 0.62 * CGFloat(key % 11) / 10, born: t, dx: .random(in: -0.12...0.12), turn: .random(in: -0.3...0.3)))
+        if pops.count > 6 { pops.removeFirst() }
+    }
+    func finger(_ cell: Int) { wake(); mouse = min(14, max(0, cell)); mouseUntil = CACurrentMediaTime() + 0.8 }
+    /// Stroke, or a tap away from the nose.
+    func pet() { let busy = clip?.name == "happy"; if sleepFrom == 0 { last = CACurrentMediaTime() } else { wake() }; if !busy { play("happy", 10, 5) } }
+    func boop() { wake(); play("boop", 8, 8) }
+    func sleepNow() { clip = nil; last = -100 }
+
+    // MARK: choosing the picture
+    private func pick() -> String {
+        if let c = clip, c.name != "mad" || now >= keyUntil {
+            let k = Int((now - c.from) * c.fps); if k < c.frames { return "\(c.name)\(max(0, k))" }; clip = nil
+        }
+        if now < keyUntil { return "key\(key)" }
+        if now < mouseUntil { return "mouse\(mouse)" }
+        if now - last > 30 {
+            if sleepFrom == 0 { sleepFrom = now }
+            let k = Int((now - sleepFrom) * 3) % 22; return "sleep\(k < 12 ? k : 22 - k)"
+        }
+        if now > nextIdleAct {
+            nextIdleAct = now + .random(in: 9...16)
+            play(now - last > 20 ? "yawn" : ["stretch", "groom", "knead"].randomElement()!, 12)
+        }
+        if now > nextBlink { blinkFrom = now; nextBlink = now + .random(in: 3...6.5) }
+        if now - blinkFrom < 0.18 { return "blink2" }
+        let k = Int(now * 5) % 30; return "idle\(k < 16 ? k : 30 - k)"
+    }
+    /// Advances time; true when the picture changed.
+    func step() -> Bool {
+        now = CACurrentMediaTime()
+        let had = !pops.isEmpty; pops.removeAll { now - $0.born > 0.95 }
+        let n = pick(), changed = n != shown || had || dirty; shown = n; dirty = false; return changed
+    }
+    private func picture(_ n: String) -> UIImage? {
+        let id = "\(CatBrain.files[kind])_\(n)"
+        if let i = cache.object(forKey: id as NSString) { return i }
+        guard let p = Bundle.main.path(forResource: id, ofType: "webp"), let i = UIImage(contentsOfFile: p) else { return nil }
+        cache.setObject(i, forKey: id as NSString); return i
+    }
+
+    // MARK: drawing, in a UIKit context (origin top left)
+    func draw(in size: CGSize) {
+        guard let c = UIGraphicsGetCurrentContext() else { return }
+        let cols = [UIColor(hex: 0xfde7d6).cgColor, UIColor(hex: 0xdfeaf4).cgColor] as CFArray
+        if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: cols, locations: [0, 1]) { c.drawLinearGradient(g, start: .zero, end: CGPoint(x: 0, y: size.height), options: []) }
+        let s = min(size.width / 660, size.height / 592), box = CGRect(x: (size.width - 660 * s) / 2, y: size.height - 592 * s, width: 660 * s, height: 592 * s)
+        picture(shown.isEmpty ? "idle0" : shown)?.draw(in: box)
+        let ink = UIColor(hex: 0x1d1a20), u = box.height / 100
+        for p in pops {
+            let k = CGFloat(max(0, now - p.born) / 0.95), up = 1 - (1 - k) * (1 - k)
+            let attr: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 10 * u, weight: .bold), .foregroundColor: ink]
+            let t = p.text as NSString, ts = t.size(withAttributes: attr), w = max(15 * u, ts.width + 6 * u), h = 14.5 * u
+            c.saveGState(); c.setAlpha(min(1, (1 - k) * 2.6))
+            c.translateBy(x: min(max(box.minX + (p.x + p.dx * up) * box.width, w / 2 + 2), size.width - w / 2 - 2), y: box.minY + (0.72 - 0.5 * up) * box.height); c.rotate(by: p.turn * up)
+            let grow = min(1, 0.5 + k * 5); c.scaleBy(x: grow, y: grow)
+            func plate(_ dy: CGFloat) -> CGPath { CGPath(roundedRect: CGRect(x: -w / 2, y: -h / 2 + dy, width: w, height: h), cornerWidth: 4 * u, cornerHeight: 4 * u, transform: nil) }
+            c.setFillColor(ink.cgColor); c.addPath(plate(1.5 * u)); c.fillPath()
+            c.setFillColor(UIColor(hex: 0xfffdf8).cgColor); c.addPath(plate(0)); c.fillPath()
+            c.setStrokeColor(ink.cgColor); c.setLineWidth(0.8 * u); c.addPath(plate(0)); c.strokePath()
+            t.draw(at: CGPoint(x: -ts.width / 2, y: -ts.height / 2), withAttributes: attr); c.restoreGState()
+        }
+    }
+}
