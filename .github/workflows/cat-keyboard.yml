@@ -1,0 +1,42 @@
+name: Cat keyboard
+on:
+  push:
+    branches: [cat-keyboard]
+    paths: ['cat-keyboard/**', '.github/workflows/cat-keyboard.yml', '!cat-keyboard/dist/**']
+permissions:
+  contents: write
+concurrency: cat-keyboard
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    defaults: {run: {working-directory: cat-keyboard}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate && mkdir -p dist && rm -rf dist/*
+      - name: Build for iPhone
+        run: |
+          set -o pipefail
+          xcodebuild -project CatKeyboard.xcodeproj -scheme CatKeyboard -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > full.log 2>&1 || { grep -E 'error:|FAILED' full.log | sort -u | head -60 > dist/errors.txt; exit 1; }
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/CatKeyboard.app Payload/
+          zip -qry dist/CatKeyboard.ipa Payload
+      - name: Screenshots in the simulator
+        continue-on-error: true
+        run: |
+          xcodebuild -project CatKeyboard.xcodeproj -scheme CatKeyboard -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build > sim.log 2>&1 || { grep -E 'error:' sim.log | head -30 > dist/sim-errors.txt; exit 1; }
+          ID=$(xcrun simctl list devices available | grep -E 'iPhone' | head -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
+          B=com.almseby.catkeyboard
+          xcrun simctl install $ID build/Build/Products/Debug-iphonesimulator/CatKeyboard.app
+          xcrun simctl launch $ID $B -demo; sleep 6; xcrun simctl io $ID screenshot --type=jpeg dist/demo-light.jpg; xcrun simctl terminate $ID $B
+          xcrun simctl launch $ID $B -demo -dark; sleep 4; xcrun simctl io $ID screenshot --type=jpeg dist/demo-dark.jpg; xcrun simctl terminate $ID $B
+          xcrun simctl spawn $ID defaults write .GlobalPreferences AppleKeyboards -array $B.keyboard
+          xcrun simctl spawn $ID defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+          xcrun simctl shutdown $ID; xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
+          xcrun simctl launch $ID $B -focus; sleep 12; xcrun simctl io $ID screenshot --type=jpeg dist/real.jpg
+      - name: Save results on this branch
+        if: always()
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          echo "${{ job.status }} $GITHUB_SHA" > dist/status.txt
+          git add -f dist && git commit -qm "Build output [skip ci]" && git pull -q --rebase && git push -q
