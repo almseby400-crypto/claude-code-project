@@ -43,6 +43,7 @@ final class BoardView: UIView {
     enum Page { case letters, numbers, symbols }
     weak var delegate: BoardDelegate?
     let cat = CatView()
+    private let who = UIButton(type: .system)
     private let pad = UIView(), padLabel = UILabel(), bubble = UIView()
     private var caps: [[KeyCap]] = [], units: [CGFloat] = []
     private var arabic = UserDefaults.standard.object(forKey: "arabic") as? Bool ?? true
@@ -58,7 +59,10 @@ final class BoardView: UIView {
         pad.isUserInteractionEnabled = false; pad.layer.cornerRadius = 16; pad.layer.cornerCurve = .continuous
         padLabel.textAlignment = .center; padLabel.font = .systemFont(ofSize: 14); padLabel.numberOfLines = 2
         padLabel.text = "اسحب هنا لتحريك مؤشر الكتابة"
-        pad.addSubview(padLabel); addSubview(pad); addSubview(cat)
+        pad.addSubview(padLabel); addSubview(pad); addSubview(cat); addSubview(who)
+        who.titleLabel?.font = .systemFont(ofSize: 15, weight: .bold); who.layer.cornerRadius = 16; who.layer.cornerCurve = .continuous
+        who.addTarget(self, action: #selector(switchCat), for: .touchUpInside)
+        cat.onSwitch = { [weak self] in self?.nameCat() }; nameCat()
         bubble.isHidden = true; bubble.isUserInteractionEnabled = false; bubble.layer.cornerRadius = 10
         bubble.layer.shadowOpacity = 0.3; bubble.layer.shadowRadius = 4; bubble.layer.shadowOffset = CGSize(width: 0, height: 1)
         rebuild()
@@ -68,6 +72,9 @@ final class BoardView: UIView {
     static func height(landscape: Bool) -> CGFloat { landscape ? 60 + 4 * 38 + 4 : 94 + 4 * 54 + 4 }
     private var wide: Bool { bounds.width > 500 }
     private var strip: CGFloat { wide ? 60 : 94 }
+
+    @objc private func switchCat() { cat.toggleKind() }
+    private func nameCat() { who.setTitle(CatView.names[1 - cat.kind], for: .normal); who.accessibilityLabel = "التبديل إلى " + CatView.names[1 - cat.kind] }
 
     // MARK: layout of the keys
     private func rows() -> ([[Key]], CGFloat) {
@@ -111,8 +118,9 @@ final class BoardView: UIView {
         super.layoutSubviews()
         if wide != builtWide { rebuild() }
         let W = bounds.width, side: CGFloat = 3
-        cat.frame = CGRect(x: 6, y: 4, width: strip - 10, height: strip - 6)
-        pad.frame = CGRect(x: cat.frame.maxX + 8, y: 4, width: max(0, W - cat.frame.maxX - 14), height: strip - 6)
+        cat.frame = CGRect(x: 6, y: 4, width: (strip - 6) * 1.12, height: strip - 6)
+        who.frame = CGRect(x: W - 70, y: 4, width: 64, height: strip - 6)
+        pad.frame = CGRect(x: cat.frame.maxX + 8, y: 4, width: max(0, who.frame.minX - cat.frame.maxX - 16), height: strip - 6)
         padLabel.frame = pad.bounds.insetBy(dx: 12, dy: 4)
         let rh = (bounds.height - strip - 4) / CGFloat(max(1, caps.count)), gy: CGFloat = wide ? 6 : 11, gx: CGFloat = 6
         for (i, row) in caps.enumerated() {
@@ -127,6 +135,7 @@ final class BoardView: UIView {
         for c in caps.flatMap({ $0 }) { color(c, on: false); c.label.textColor = ink; c.icon.tintColor = ink; c.layer.shadowColor = UIColor.black.cgColor
             if c.key.kind == .shift { c.icon.image = UIImage(systemName: shift == 2 ? "capslock.fill" : shift == 1 ? "shift.fill" : "shift", withConfiguration: UIImage.SymbolConfiguration(pointSize: 18)) } }
         pad.backgroundColor = dark ? UIColor(white: 1, alpha: 0.1) : UIColor(white: 0, alpha: 0.06)
+        who.backgroundColor = UIColor(hex: 0xf7a83e); who.setTitleColor(.black, for: .normal)
         padLabel.textColor = ink.withAlphaComponent(0.7)
         bubble.backgroundColor = dark ? UIColor(white: 0.36, alpha: 1) : .white
     }

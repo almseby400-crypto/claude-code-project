@@ -15,12 +15,12 @@ struct HomeScreen: View {
     @State private var text = ""
     @FocusState private var focused: Bool
     private let ink = Color(red: 0.11, green: 0.1, blue: 0.13)
-    private let steps = ["اضغط الزر تحت وافتح \"لوحات المفاتيح\" (Keyboards).", "شغّل \"قط الكيبورد\". ما يحتاج الوصول الكامل، فما يرسل كتابتك لأي مكان.", "ارجع هنا، المس مربع التجربة، واضغط زر الكرة الأرضية مطوّل واختر \"قط الكيبورد\"."]
+    private let steps = ["اضغط الزر تحت وافتح \"لوحات المفاتيح\" (Keyboards).", "شغّل \"مرهف وتوته\". ما يحتاج الوصول الكامل، فما يرسل كتابتك لأي مكان.", "ارجع هنا، المس مربع التجربة، واضغط زر الكرة الأرضية مطوّل واختر \"مرهف وتوته\"."]
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Cat().frame(height: 220).frame(maxWidth: .infinity)
-                Text("قط الكيبورد").font(.system(size: 34, weight: .black))
+                Text("مرهف وتوته").font(.system(size: 34, weight: .black))
                 TextField("جرب الكتابة هنا", text: $text).focused($focused).padding(14).background(Color.white).cornerRadius(14)
                 ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
                     HStack(alignment: .top, spacing: 10) {
@@ -31,7 +31,8 @@ struct HomeScreen: View {
                 Button { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) } } label: {
                     Text("افتح الإعدادات").bold().frame(maxWidth: .infinity).padding(14).background(ink).foregroundColor(.white).cornerRadius(14)
                 }
-                Text("اضغط مطوّل على القط يتغير نوعه (أسود، أبيض، برتقالي). المس كرفتته يتغير لونها، وامسح على راسه يفرح.").font(.subheadline)
+                Text("تبدل بين مرهف وتوته من الزر البرتقالي يمين الشريط، أو بضغطة مطوّلة على القط. امسح عليه ينبسط، واكتب بسرعة يزعل.").font(.subheadline)
+                Text("رسم القطط وحركاتها من مشروع KuroCat المفتوح المصدر برخصة MIT، معدّلة.").font(.footnote)
             }.foregroundColor(ink).padding(20)
         }
         .background(LinearGradient(colors: [Color(red: 0.99, green: 0.91, blue: 0.84), Color(red: 0.87, green: 0.92, blue: 0.96)], startPoint: .top, endPoint: .bottom).ignoresSafeArea())
