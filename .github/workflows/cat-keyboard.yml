@@ -34,15 +34,15 @@ jobs:
           xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
           B=com.almseby.catkeyboard
           xcrun simctl install $ID build/Build/Products/Debug-iphonesimulator/CatKeyboard.app
-          xcrun simctl launch $ID $B -demo; sleep 6; xcrun simctl io $ID screenshot --type=jpeg dist/${{ matrix.os }}/demo-light.jpg; xcrun simctl terminate $ID $B
-          xcrun simctl launch $ID $B -demo -pink -tota; sleep 4; xcrun simctl io $ID screenshot --type=jpeg dist/${{ matrix.os }}/demo-dark.jpg; xcrun simctl terminate $ID $B
+          xcrun simctl launch $ID $B -demo; sleep 15; xcrun simctl io $ID screenshot --type=jpeg dist/${{ matrix.os }}/demo-light.jpg; xcrun simctl terminate $ID $B
+          xcrun simctl launch $ID $B -demo -pink -tota; sleep 15; xcrun simctl io $ID screenshot --type=jpeg dist/${{ matrix.os }}/demo-dark.jpg; xcrun simctl terminate $ID $B
           xcrun simctl spawn $ID defaults write .GlobalPreferences AppleKeyboards -array $B.keyboard en_US@sw=QWERTY\;hw=Automatic
           xcrun simctl spawn $ID defaults write .GlobalPreferences AppleKeyboardsExpanded -int 1
           xcrun simctl spawn $ID defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
           xcrun simctl spawn $ID defaults write com.apple.keyboard.preferences KeyboardLastUsed $B.keyboard
-          xcrun simctl shutdown $ID; xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
-          xcrun simctl launch $ID $B -tota; sleep 6; xcrun simctl io $ID screenshot --type=jpeg dist/${{ matrix.os }}/app.jpg; xcrun simctl terminate $ID $B
-          xcrun simctl launch $ID $B -keys; sleep 15; xcrun simctl io $ID screenshot --type=jpeg dist/${{ matrix.os }}/real.jpg
+          xcrun simctl shutdown $ID; xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b; sleep 60
+          xcrun simctl launch $ID $B -tota; sleep 25; xcrun simctl io $ID screenshot --type=jpeg dist/${{ matrix.os }}/app.jpg; xcrun simctl terminate $ID $B
+          xcrun simctl launch $ID $B -keys; sleep 40; xcrun simctl io $ID screenshot --type=jpeg dist/${{ matrix.os }}/real.jpg
           xcrun simctl spawn $ID launchctl list | grep -i catkeyboard > dist/${{ matrix.os }}/running.txt || true
           for f in $(ls -t ~/Library/Logs/DiagnosticReports/CatKeyboard* 2>/dev/null | head -2); do head -c 6000 "$f"; done > dist/${{ matrix.os }}/crash.txt || true
       - name: Save results on this branch
