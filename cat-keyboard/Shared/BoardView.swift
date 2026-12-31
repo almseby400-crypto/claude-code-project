@@ -131,7 +131,12 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         }
         return out + [last]
     }
+    private var built = ""
+    /// Makes the keys, but only when they really differ from the ones on screen: opening the keyboard must be quick.
     private func rebuild() {
+        let want = "\(page) \(arabic) \(showsGlobe) \(wide) \(panel != nil)"
+        if want == built { showCase(); return }
+        built = want
         for p in presses.values { p.timer?.invalidate(); p.done = true }; bubble.isHidden = true
         caps.flatMap { $0 }.forEach { $0.removeFromSuperview() }; builtWide = wide
         caps = rows().map { $0.map { KeyCap($0, arabic: arabic, landscape: wide) } }
@@ -212,10 +217,10 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
             let p = Press(); p.cap = c; p.startX = at.x; presses[t] = p; color(c, on: true); UIDevice.current.playInputClick()
             switch c.key.kind {
             case .delete:
-                erase(); p.done = true; var n = 0
+                erase(); p.done = true; let since = CACurrentMediaTime(); var n = 0
                 p.timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
-                    n += 1; guard n > 4, let self = self else { return }
-                    self.erase(); if n > 25 { self.delegate?.deleteBackward(); self.delegate?.deleteBackward() }
+                    guard CACurrentMediaTime() - since > 0.45, let self = self else { return }; n += 1
+                    self.erase(); if n > 20 { self.delegate?.deleteBackward(); self.delegate?.deleteBackward() }
                 }
             case .space:                                                // hold, then slide to move the cursor
                 p.timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { [weak self, weak p] _ in
