@@ -7,6 +7,20 @@ extension UIColor {
     }
 }
 
+/// All the pictures in one file (cats.pack), looked up by name. One file opens at once, where thousands made the keyboard slow to start.
+/// Layout: count, start of the pictures, then for each a length-prefixed name, offset and size.
+enum Pictures {
+    private static let all: (data: Data, start: Int, index: [String: (Int, Int)]) = {
+        guard let u = Bundle.main.url(forResource: "cats", withExtension: "pack"), let d = try? Data(contentsOf: u, options: .alwaysMapped), d.count > 8 else { return (Data(), 0, [:]) }
+        func n(_ i: Int) -> Int { Int(d[i]) | Int(d[i + 1]) << 8 | Int(d[i + 2]) << 16 | Int(d[i + 3]) << 24 }
+        var at = 8, index: [String: (Int, Int)] = [:]
+        for _ in 0..<n(0) { let l = Int(d[at]); index[String(decoding: d[(at + 1)..<(at + 1 + l)], as: UTF8.self)] = (n(at + 1 + l), n(at + 5 + l)); at += 9 + l }
+        return (d, n(4), index)
+    }()
+    /// Never call this on the main thread.
+    static func get(_ name: String) -> Data? { all.index[name].map { all.data.subdata(in: (all.start + $0.0)..<(all.start + $0.0 + $0.1)) } }
+}
+
 /// Decides what the cat is doing and draws it. Poses are pictures rendered from the KuroCat 3D engine (LICENSE-KuroCat.txt).
 final class CatBrain {
     static let names = ["مرهف", "توته"]
@@ -105,7 +119,7 @@ final class CatBrain {
     private static func load(_ id: String, _ board: Int, _ pixels: CGFloat, _ rim: Bool) -> UIImage? {
         let how = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceShouldCacheImmediately: true, kCGImageSourceThumbnailMaxPixelSize: pixels] as CFDictionary
         func read(_ n: String) -> CGImage? {
-            guard let u = Bundle.main.url(forResource: n, withExtension: "webp"), let src = CGImageSourceCreateWithURL(u as CFURL, nil) else { return nil }
+            guard let d = Pictures.get(n), let src = CGImageSourceCreateWithData(d as CFData, nil) else { return nil }
             return CGImageSourceCreateThumbnailAtIndex(src, 0, how)
         }
         guard let cg = read(id) else { return nil }

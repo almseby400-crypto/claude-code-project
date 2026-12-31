@@ -20,7 +20,7 @@ final class UITests: XCTestCase {
         stuck += 1; say("keyboard not up after 15 s (\(host.staticTexts["kb"].label)), time \(stuck)"); shot("never-\(stuck)")
         FileManager.default.createFile(atPath: "/tmp/catshots/stuck", contents: nil); sleep(12)
         XCUIDevice.shared.press(.home); sleep(1); openField()          // what a person would do: open it again
-        for _ in 0..<20 { let n = host.staticTexts["kb"].label.split(separator: " ").compactMap { Double($0) }; if n.count == 3, n[1] > 336 { say("came back after reopening"); return (n[0], n[1], n[2]) }; usleep(500_000) }
+        for _ in 0..<20 { let n = host.staticTexts["kb"].label.split(separator: " ").compactMap { Double($0) }; if n.count == 3, n[1] > 336 { sleep(2); let m = host.staticTexts["kb"].label.split(separator: " ").compactMap { Double($0) }; say("came back after reopening"); return m.count == 3 ? (m[0], m[1], m[2]) : (n[0], n[1], n[2]) }; usleep(500_000) }
         say("still not up after reopening"); XCTFail("keyboard stuck"); return (0, 0, 0)
     }
     private func tapAt(_ x: CGFloat, _ y: CGFloat) { host.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)).tap() }
@@ -83,11 +83,12 @@ final class UITests: XCTestCase {
     func test5FirstOpen() {
         app.launch(); set(["صغير"]); var tally: [String: [String]] = [:]
         for _ in 1...8 { for who in ["ours", "control"] {
+            if who == "ours" { app.launch(); sleep(1); XCUIDevice.shared.press(.home); sleep(1) }      // starts our keyboard from nothing, too
             host.launchArguments = who == "ours" ? [] : ["-control"]; host.launch(); openField(); var got = "none"; let t = Date()
             for _ in 0..<24 { let n = host.staticTexts["kb"].label.split(separator: " ").compactMap { Double($0) }; if n.count == 3, n[1] > 336 { got = "ok"; break }; usleep(500_000) }
-            tally[who, default: []].append(got == "ok" ? String(format: "%.1f", Date().timeIntervalSince(t)) : "FALLBACK(\(host.staticTexts["kb"].label))")
+            tally[who, default: []].append(got == "ok" ? { let s = String(format: "%.1f", Date().timeIntervalSince(t)); sleep(2); return s + " s (" + host.staticTexts["kb"].label + ")" }() : "FALLBACK(\(host.staticTexts["kb"].label))")
         } }
-        say("first open ours: \(tally["ours"] ?? [])"); say("first open control: \(tally["control"] ?? [])")
+        say("first open ours: \(tally["ours"] ?? [])"); say("first open control: \(tally["control"] ?? [])"); XCTAssertFalse((tally["ours"] ?? []).contains { $0.hasPrefix("FALLBACK") }, "opens at the first try")
     }
 
     func test4RestAndChoices() {

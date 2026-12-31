@@ -1,12 +1,11 @@
 import UIKit
 
-final class ClickInputView: UIInputView, UIInputViewAudioFeedback { var enableInputClicksWhenVisible: Bool { true } }
+/// Key clicks, on the view iOS itself makes for a keyboard. A view of our own here made iOS misjudge the keyboard's height now and then.
+extension UIInputView: UIInputViewAudioFeedback { public var enableInputClicksWhenVisible: Bool { true } }
 
 final class KeyboardViewController: UIInputViewController, BoardDelegate {
     private let board = BoardView()
     private var height: NSLayoutConstraint?
-
-    override func loadView() { let v = ClickInputView(frame: .zero, inputViewStyle: .keyboard); v.allowsSelfSizing = true; inputView = v; view = v }
 
     override func viewDidLoad() {
         super.viewDidLoad()
