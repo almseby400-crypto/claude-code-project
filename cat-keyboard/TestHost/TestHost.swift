@@ -19,6 +19,8 @@ final class FieldController: UIViewController {
         super.viewDidLoad(); view.backgroundColor = .systemBackground
         field.frame = CGRect(x: 20, y: 90, width: 340, height: 44); field.borderStyle = .roundedRect; field.accessibilityIdentifier = "field"; view.addSubview(field)
         info.frame = CGRect(x: 20, y: 150, width: 340, height: 30); info.accessibilityIdentifier = "kb"; info.text = "none"; view.addSubview(info)
+        NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil, queue: .main) { [weak self] _ in self?.info.text = "none" }
+        NotificationCenter.default.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in self?.field.resignFirstResponder(); self?.info.text = "none" }
         for n in [UIResponder.keyboardDidShowNotification, UIResponder.keyboardDidChangeFrameNotification] {
             NotificationCenter.default.addObserver(forName: n, object: nil, queue: .main) { [weak self] x in
                 guard let r = x.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }

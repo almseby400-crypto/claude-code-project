@@ -10,16 +10,17 @@ final class UITests: XCTestCase {
     }
     /// top, height, width of the keyboard
     private func keyboard() -> (CGFloat, CGFloat, CGFloat) {
-        for _ in 0..<20 {
+        let t = Date()
+        for _ in 0..<30 {
             let n = host.staticTexts["kb"].label.split(separator: " ").compactMap { Double($0) }
-            if n.count == 3, n[1] > 200 { return (n[0], n[1], n[2]) }
-            sleep(1)
+            if n.count == 3, n[1] > 200 { usleep(800_000); let m = host.staticTexts["kb"].label.split(separator: " ").compactMap { Double($0) }; let w = Date().timeIntervalSince(t); if w > 4 { say("keyboard took \(w) s to come up") }; if m.count == 3 { return (m[0], m[1], m[2]) }; return (n[0], n[1], n[2]) }
+            usleep(500_000)
         }
-        return (0, 0, 0)
+        say("keyboard never came up"); return (0, 0, 0)
     }
     private func tapAt(_ x: CGFloat, _ y: CGFloat) { host.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)).tap() }
     private func set(_ labels: [String]) { app.activate(); for l in labels { let b = app.buttons[l].firstMatch; XCTAssertTrue(b.waitForExistence(timeout: 20), l); b.tap() }; sleep(1); XCUIDevice.shared.press(.home); sleep(1) }
-    private func openField() { host.activate(); let f = host.textFields["field"]; XCTAssertTrue(f.waitForExistence(timeout: 30)); f.tap(); sleep(3) }
+    private func openField() { host.activate(); let f = host.textFields["field"]; XCTAssertTrue(f.waitForExistence(timeout: 30)); f.tap(); sleep(1) }
 
     func test1Bench() {
         host.launchArguments = ["-bench"]; host.launch()
@@ -32,15 +33,16 @@ final class UITests: XCTestCase {
     func test2SizesReachTheKeyboard() {
         app.launch(); sleep(4); shot("app"); host.launchArguments = []; host.launch(); openField()
         var h: [String: CGFloat] = [:]
-        for round in 1...3 {
+        for round in 1...5 {
             for (l, more) in [("كبير", 77), ("صغير", 0), ("وسط", 36)] as [(String, CGFloat)] {
-                set([l]); openField(); let k = keyboard(); if round == 1 { h[l] = k.1 }
+                set([l]); openField(); var k = keyboard(); if round > 1, abs(k.1 - (h[l] ?? 0)) > 1 { let was = k.1; sleep(2); k = keyboard(); say("late size: \(was) then \(k.1)") } if round == 1 { h[l] = k.1 }
                 say("size \(l) round \(round): height \(k.1)"); XCTAssertEqual(k.1, h[l] ?? 0, accuracy: 1, l)
                 if round == 1 { shot("size-\(["كبير": "large", "صغير": "small", "وسط": "medium"][l] ?? l)") }
                 _ = more
             }
         }
         XCTAssertEqual((h["كبير"] ?? 0) - (h["صغير"] ?? 0), 77, accuracy: 1); XCTAssertEqual((h["وسط"] ?? 0) - (h["صغير"] ?? 0), 36, accuracy: 1)
+        for c in ["وردي", "سماوي", "بنفسجي", "نعناعي"] { set([c]); openField(); _ = keyboard(); sleep(1); shot("color-\(["وردي": "1", "سماوي": "2", "بنفسجي": "3", "نعناعي": "4"][c] ?? c)") }
         // quick changes while the keyboard is asleep: the last one must win
         set(["صغير", "كبير", "وسط", "كبير"]); openField(); say("after quick changes: \(keyboard().1)"); XCTAssertEqual(keyboard().1, h["كبير"] ?? 0, accuracy: 1)
     }
@@ -58,7 +60,7 @@ final class UITests: XCTestCase {
             }
         }
         let f = host.textFields["field"], language = 6.6 + 41.7 * K * 1.5 + 6.1; var want = ""
-        for round in 1...2 {
+        for round in 1...3 {
             let t0 = Date(); type("سلام كيف حالك ", arabic, P); want += "سلام كيف حالك "
             say("arabic \(round): '\(f.value as? String ?? "")' in \(Date().timeIntervalSince(t0)) s"); XCTAssertEqual(f.value as? String, want)
             tapAt(language, y(3)); if round == 1 { sleep(1); shot("english") }

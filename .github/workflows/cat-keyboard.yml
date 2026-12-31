@@ -31,22 +31,25 @@ jobs:
         run: |
           D=dist/${{ matrix.os }}; B=com.almseby.catkeyboard; mkdir -p /tmp/catshots
           xcodebuild -project CatKeyboard.xcodeproj -scheme CatKeyboard -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build > sim.log 2>&1 || { grep -E 'error:' sim.log | head -30 > $D/sim-errors.txt; exit 1; }
-          xcodebuild -project CatKeyboard.xcodeproj -scheme Tests -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build-for-testing > tests.log 2>&1 || { grep -E 'error:' tests.log | sort -u | head -30 > $D/test-errors.txt; exit 1; }
-          ID=$(xcrun simctl list devices available | grep -E 'iPhone' | head -1 | grep -oE '[0-9A-F-]{36}')
+          ls -d /Applications/Xcode*.app > $D/env.txt; xcrun simctl list devices available | grep -E '^--|iPhone' >> $D/env.txt
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -vi beta | sort -V | tail -1); if [ -n "$X" ] && DEVELOPER_DIR=$X xcrun simctl list devices available | grep -q 'iOS 26'; then export DEVELOPER_DIR=$X; fi
+          xcodebuild -version >> $D/env.txt
+          xcodebuild -project CatKeyboard.xcodeproj -scheme Tests -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build2 build-for-testing > tests.log 2>&1 || { grep -E 'error:' tests.log | sort -u | head -30 > $D/test-errors.txt; exit 1; }
+          ID=$(xcrun simctl list devices available | awk '/^-- /{r=$0} /iPhone/ && !/Air|SE|e \(/{print r" "$0}' | sort -V -s -k3,3 | awk '{v=$3; if (v!=p) {l=$0}; p=v} END{print l}' | grep -oE '[0-9A-F-]{36}'); xcrun simctl list devices | grep $ID >> $D/env.txt
           xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
           xcrun simctl install $ID build/Build/Products/Release-iphonesimulator/CatKeyboard.app
           xcrun simctl spawn $ID defaults write .GlobalPreferences AppleKeyboards -array $B.keyboard en_US@sw=QWERTY\;hw=Automatic
           xcrun simctl spawn $ID defaults write .GlobalPreferences AppleKeyboardsExpanded -int 1
           xcrun simctl spawn $ID defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
           xcrun simctl spawn $ID defaults write com.apple.keyboard.preferences KeyboardLastUsed $B.keyboard
-          xcrun simctl shutdown $ID; xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b; sleep 60
-          (while true; do ps -axo rss,comm | grep CatKeyboardExt | grep -v grep >> mem.txt; sleep 4; done) & MEM=$!
-          xcodebuild -project CatKeyboard.xcodeproj -scheme Tests -configuration Debug -destination "id=$ID" -derivedDataPath build -parallel-testing-enabled NO test > run.log 2>&1 || true
+          xcrun simctl shutdown $ID; xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b; xcrun simctl ui $ID appearance dark; sleep 60
+          (while true; do ps -axo rss,command | grep CatKeyboardExt | grep -v grep >> mem.txt; sleep 4; done) & MEM=$!
+          xcodebuild -project CatKeyboard.xcodeproj -scheme Tests -configuration Debug -destination "id=$ID" -derivedDataPath build2 -parallel-testing-enabled NO test > run.log 2>&1 || true
           kill $MEM || true
           tail -70 run.log | cut -c1-500 > $D/run-tail.txt
           ls build/Build/Products build/Build/Products/Debug-iphonesimulator >> $D/run-tail.txt || true
           grep -E 'UITEST|error:|Test Case|Executed|\*\*' run.log | cut -c1-400 > $D/tests.txt || true
-          sort -n mem.txt | tail -1 > $D/memory.txt || true
+          sort -n mem.txt | tail -1 | cut -c1-60 > $D/memory.txt || true
           cp /tmp/catshots/*.jpg $D/ || true
           for f in $(ls -t ~/Library/Logs/DiagnosticReports/CatKeyboard* 2>/dev/null | head -2); do head -c 6000 "$f"; done > $D/crash.txt || true
       - name: Save results on this branch
