@@ -1,0 +1,788 @@
+29165 /Users/runner/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/899CAE7D-9A92-4629-9FC7-626ED073E8A3/CatKeyboard.app/PlugIns/CatKeyb
+    352 Thread_87287   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 352 start  (in dyld) + 3056  [0x114c1f530]
+    +   352 start_sim  (in dyld_sim) + 10  [0x10a4923dc]
+    +     352 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
+    +       352 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
+    +         352 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
+    +           352 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
+    +             352 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
+    +               352 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
+    +                 352 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
+    +                   352 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
+    +                     352 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
+    +                       352 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
+    +                         352 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
+    +                           352 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
+    +                             352 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
+    +                               352 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
+    +                                 352 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +                                   352 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                                     352 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                                       352 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10a3cae3b]
+    +                                         352 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10a3d1bc3]
+    +                                           352 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10a3d96bc]
+    +                                             352 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10a3cab4a]
+    352 Thread_87335: com.apple.uikit.eventfetch-thread
+    + 352 thread_start  (in libsystem_pthread.dylib) + 15  [0x10a354857]
+    +   352 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x10a358e05]
+    +     352 __NSThread__start__  (in Foundation) + 1014  [0x7ff80370c3c1]
+    +       352 -[UIEventFetcher threadMain]  (in UIKitCore) + 506  [0x7ff808f626de]
+    +         352 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 72  [0x7ff8036e168e]
+    +           352 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 213  [0x7ff8036e141b]
+    +             352 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +               352 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                 352 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                   352 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10a3cae3b]
+    +                     352 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10a3d1bc3]
+    +                       352 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10a3d96bc]
+    +                         352 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10a3cab4a]
+    352 Thread_89901
+    + 352 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10a354843]
+    +   352 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10a3558ba]
+    +     352 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x10a3cc286]
+    352 Thread_91137
+    + 352 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10a354834]
+    352 Thread_91989
+      352 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10a354834]
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:47:39.523 Df runningboardd[12577:17ff6] [com.apple.runningboard:ttl] Assertion 12577-29165-2762 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:47:39.603 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:47:39.603 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] Assertion 12577-29165-2763 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:47:39.611 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] Invalidating assertion 12577-29165-2761 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:47:39.611 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] Invalidating assertion 12577-29165-2762 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:47:39.612 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] Invalidating assertion 12577-29165-2763 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:47:39.612 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:47:39.612 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] Assertion 12577-29165-2764 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:47:39.614 Df runningboardd[12577:17b76] [com.apple.runningboard:ttl] Invalidating assertion 12577-29165-2764 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:47:39.614 Df runningboardd[12577:17b76] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:47:39.615 Df runningboardd[12577:17b76] [com.apple.runningboard:ttl] Assertion 12577-29165-2765 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:47:39.638 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] Invalidating assertion 12577-29165-2765 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:47:39.641 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:47:39.641 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] Assertion 12577-29165-2766 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:47:39.648 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] Invalidating assertion 12577-29165-2766 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:47:41.168 Df TestHost[28581:182ae] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:47:41.169 Df TestHost[28581:182ae] [com.apple.dt.xctest:Default] Checking 'Next keyboard' for privileged AX value slot attributes
+2026-12-31 22:47:41.185 Df TestHost[28581:182ae] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x110945100, pid: 28581, label: 'TestHost' <App element pid: 28581>
+  Window (Main), 0x10ff42030 <AX element pid: 28581, elementOrHash.elementID: 4573158240.4>
+    Other, 0x110981090 <AX element pid: 28581, elementOrHash.elementID: 4573167424.5>
+      Other, 0x110963c80 <AX element pid: 28581, elementOrHash.elementID: 4573168736.6>
+        Other, 0x110963810 <AX element pid: 28581, elementOrHash.elementID: 4573124208.7>
+          TextField, 0x11097a4a0, identifier: 'field', Keyboard Focused <AX element pid: 28581, elementOrHash.elementID: 4580336128.8>
+          StaticText, 0x11081ca50, identifier: 'kb', label: '520 354 402' <AX element pid: 28581, elementOrHash.elementID: 4562709024.9>
+  Window, 0x10ff37ef0 <AX element pid: 28581, elementOrHash.elementID: 4563838976.10>
+    Other, 0x110843b50 <AX element pid: 28581, elementOrHash.elementID: 4561652624.12>
+      Other, 0x11084d0f0 <AX element pid: 28581, elementOrHash.elementID: 4572111584.14>
+      Other, 0x110888570 <AX element pid: 28581, elementOrHash.elementID: 4561654144.15>
+        Other, 0x11081c7f0, identifier: 'inputView' <AX element pid: 28581, elementOrHash.elementID: 4562875760.192>
+  Window, 0x110875ee0 <AX element pid: 28581, elementOrHash.elementID: 4597595136.11>
+    Other, 0x11097a880 <AX element pid: 28581, elementOrHash.elementID: 4572081872.13>
+      Other, 0x1109664f0 <AX element pid: 28581, elementOrHash.elementID: 4571848112.16>
+        Other, 0x11097ac60 <AX element pid: 28581, elementOrHash.elementID: 4562873376.193>
+          Other, 0x11097a1d0 <AX element pid: 28581, elementOrHash.elementID: 4562795040.194>
+            Other, 0x1109999d0 <AX element pid: 28581, elementOrHash.elementID: 4562884784.196>
+        Other, 0x110974ec0 <AX element pid: 28581, elementOrHash.elementID: 4561647168.20>
+          Other, 0x110970850 <AX element pid: 28581, elementOrHash.elementID: 4573196416.195>
+            RemotePlaceholder, 0x110964120, pid: 29165 <AX element pid: 29165, elementOrHash.elementID: 797043442247705991.9999>
+        Other, 0x11097ba30 <AX element pid: 28581, elementOrHash.elementID: 4572040192.21>
+          Button, 0x1109625d0, label: 'Next keyboard', value: English (US) <AX element pid: 28581, elementOrHash.elementID: 4572236384.25>
+            StaticText, 0x110993670 <AX element pid: 28581, elementOrHash.elementID: 4572272128.30>
+          Button, 0x110993790, identifier: 'dictation', label: 'Dictate' <AX element pid: 28581, elementOrHash.elementID: 4572282496.26>
+            StaticText, 0x11086c680 <AX element pid: 28581, elementOrHash.elementID: 4572285056.31>
+          Button, 0x110841f60, identifier: 'dictation', label: 'Dictate' <AX element pid: 28581, elementOrHash.elementID: 4572282496.26>
+            StaticText, 0x11096fc00 <AX element pid: 28581, elementOrHash.elementID: 4572285056.31>
+2026-12-31 22:47:41.443 Df TestHost[28581:17cce] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:47:41.444 Df TestHost[28581:17cce] [com.apple.dt.xctest:Default] Checking 'Next keyboard' for privileged AX value slot attributes
+2026-12-31 22:47:41.451 Df TestHost[28581:17cce] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x10fe59020, pid: 28581, label: 'TestHost' <App element pid: 28581>
+  Window (Main), 0x10fe46620 <AX element pid: 28581, elementOrHash.elementID: 4573158240.4>
+    Other, 0x10fe537f0 <AX element pid: 28581, elementOrHash.elementID: 4573167424.5>
+      Other, 0x10fe69bc0 <AX element pid: 28581, elementOrHash.elementID: 4573168736.6>
+        Other, 0x10fe20a80 <AX element pid: 28581, elementOrHash.elementID: 4573124208.7>
+          TextField, 0x10fe2b2a0, identifier: 'field', Keyboard Focused <AX element pid: 28581, elementOrHash.elementID: 4580336128.8>
+          StaticText, 0x10ff13470, identifier: 'kb', label: '520 354 402' <AX element pid: 28581, elementOrHash.elementID: 4562709024.9>
+  Window, 0x110850760 <AX element pid: 28581, elementOrHash.elementID: 4563838976.10>
+    Other, 0x11081ca50 <AX element pid: 28581, elementOrHash.elementID: 4561652624.12>
+      Other, 0x110888570 <AX element pid: 28581, elementOrHash.elementID: 4572111584.14>
+      Other, 0x110843b50 <AX element pid: 28581, elementOrHash.elementID: 4561654144.15>
+        Other, 0x11086c680, identifier: 'inputView' <AX element pid: 28581, elementOrHash.elementID: 4562875760.192>
+  Window, 0x110841f60 <AX element pid: 28581, elementOrHash.elementID: 4597595136.11>
+    Other, 0x110875ee0 <AX element pid: 28581, elementOrHash.elementID: 4572081872.13>
+      Other, 0x110846670 <AX element pid: 28581, elementOrHash.elementID: 4571848112.16>
+        Other, 0x110837790 <AX element pid: 28581, elementOrHash.elementID: 4562873376.193>
+          Other, 0x110876a60 <AX element pid: 28581, elementOrHash.elementID: 4562795040.194>
+            Other, 0x11087b9c0 <AX element pid: 28581, elementOrHash.elementID: 4562884784.196>
+        Other, 0x110809860 <AX element pid: 28581, elementOrHash.elementID: 4561647168.20>
+          Other, 0x11085a570 <AX element pid: 28581, elementOrHash.elementID: 4573196416.195>
+            RemotePlaceholder, 0x11080ba50, pid: 29165 <AX element pid: 29165, elementOrHash.elementID: 797043442247705991.9999>
+        Other, 0x11084ae90 <AX element pid: 28581, elementOrHash.elementID: 4572040192.21>
+          Button, 0x110848060, label: 'Next keyboard', value: English (US) <AX element pid: 28581, elementOrHash.elementID: 4572236384.25>
+            StaticText, 0x110988650 <AX element pid: 28581, elementOrHash.elementID: 4572272128.30>
+          Button, 0x110963c80, identifier: 'dictation', label: 'Dictate' <AX element pid: 28581, elementOrHash.elementID: 4572282496.26>
+            StaticText, 0x110981090 <AX element pid: 28581, elementOrHash.elementID: 4572285056.31>
+          Button, 0x110945100, identifier: 'dictation', label: 'Dictate' <AX element pid: 28581, elementOrHash.elementID: 4572282496.26>
+            StaticText, 0x11097a4a0 <AX element pid: 28581, elementOrHash.elementID: 4572285056.31>
+2026-12-31 22:47:43.109 Df TestHost[28581:182ae] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:47:43.110 Df TestHost[28581:182ae] [com.apple.dt.xctest:Default] Checking 'Next keyboard' for privileged AX value slot attributes
+2026-12-31 22:47:43.116 Df TestHost[28581:182ae] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x10ff37ef0, pid: 28581, label: 'TestHost' <App element pid: 28581>
+  Window (Main), 0x10ff42030 <AX element pid: 28581, elementOrHash.elementID: 4573158240.4>
+    Other, 0x10ff13470 <AX element pid: 28581, elementOrHash.elementID: 4573167424.5>
+      Other, 0x10ff449b0 <AX element pid: 28581, elementOrHash.elementID: 4573168736.6>
+        Other, 0x10ff3b500 <AX element pid: 28581, elementOrHash.elementID: 4573124208.7>
+          TextField, 0x10ff4a3c0, identifier: 'field', Keyboard Focused <AX element pid: 28581, elementOrHash.elementID: 4580336128.8>
+          StaticText, 0x10fe59020, identifier: 'kb', label: '520 354 402' <AX element pid: 28581, elementOrHash.elementID: 4562709024.9>
+  Window, 0x10fe537f0 <AX element pid: 28581, elementOrHash.elementID: 4563838976.10>
+    Other, 0x110850760 <AX element pid: 28581, elementOrHash.elementID: 4561652624.12>
+      Other, 0x110843b50 <AX element pid: 28581, elementOrHash.elementID: 4572111584.14>
+      Other, 0x110875ee0 <AX element pid: 28581, elementOrHash.elementID: 4561654144.15>
+        Other, 0x110841f60, identifier: 'inputView' <AX element pid: 28581, elementOrHash.elementID: 4562875760.192>
+  Window, 0x110888570 <AX element pid: 28581, elementOrHash.elementID: 4597595136.11>
+    Other, 0x10ff39060 <AX element pid: 28581, elementOrHash.elementID: 4572081872.13>
+      Other, 0x10ff3ae70 <AX element pid: 28581, elementOrHash.elementID: 4571848112.16>
+        Other, 0x10ff29210 <AX element pid: 28581, elementOrHash.elementID: 4562873376.193>
+          Other, 0x10ff25590 <AX element pid: 28581, elementOrHash.elementID: 4562795040.194>
+            Other, 0x10ff4de10 <AX element pid: 28581, elementOrHash.elementID: 4562884784.196>
+        Other, 0x10ff38290 <AX element pid: 28581, elementOrHash.elementID: 4561647168.20>
+          Other, 0x10ff3ab00 <AX element pid: 28581, elementOrHash.elementID: 4573196416.195>
+            RemotePlaceholder, 0x10ff437e0, pid: 29165 <AX element pid: 29165, elementOrHash.elementID: 797043442247705991.9999>
+        Other, 0x11086c680 <AX element pid: 28581, elementOrHash.elementID: 4572040192.21>
+          Button, 0x11087b9c0, label: 'Next keyboard', value: English (US) <AX element pid: 28581, elementOrHash.elementID: 4572236384.25>
+            StaticText, 0x10ff2f510 <AX element pid: 28581, elementOrHash.elementID: 4572272128.30>
+          Button, 0x10ff33300, identifier: 'dictation', label: 'Dictate' <AX element pid: 28581, elementOrHash.elementID: 4572282496.26>
+            StaticText, 0x10fe46620 <AX element pid: 28581, elementOrHash.elementID: 4572285056.31>
+          Button, 0x10fe69bc0, identifier: 'dictation', label: 'Dictate' <AX element pid: 28581, elementOrHash.elementID: 4572282496.26>
+            StaticText, 0x110876a60 <AX element pid: 28581, elementOrHash.elementID: 4572285056.31>
+2026-12-31 22:47:43.262 Df TestHost[28581:14fa2] [com.apple.KeyboardArbiter:Client] TX signalKeyboardChanged
+2026-12-31 22:47:43.262 Df TestHost[28581:14fa2] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards signalToProxyKeyboardChanged:onCompletion:]  Signaling keyboard changed <<<_UIKeyboardChangedInformation: 0x10ff4de10>; appId (null) bundleId (null) animation fence (null); position {{0, 554}, {402, 320}}; animated YE
+2026-12-31 22:47:43.265 Df runningboardd[12577:17b0c] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.almseby.testhost((null))>:28581] from originator [osservice<com.apple.SpringBoard>:12572] with description <RBSAssertionDescriptor| "com.apple.UIKit.KeyboardManagement.message" ID:12577-12572-2768 target:2858
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2026-12-31 22:47:43.267 Df TestHost[28581:14fa2] [com.apple.KeyboardArbiter:Client] RX keyboardArbiterClientHandle:Y
+2026-12-31 22:47:43.330 Df runningboardd[12577:17dc3] [com.apple.runningboard:ttl] Invalidating assertion 12577-12572-2746 (target:[osservice<com.apple.SpringBoard>:12572](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.UIKit.remote-keyboard)) from originator [osservice<com.apple.SpringBoard>:12572]
+2026-12-31 22:47:43.336 Df runningboardd[12577:17b76] [com.apple.runningboard:ttl] Acquiring assertion targeting [osservice<com.apple.InputUI>:29164] from originator [osservice<com.apple.SpringBoard>:12572] with description <RBSAssertionDescriptor| "com.apple.UIKit.KeyboardManagement.message" ID:12577-12572-2769 target:29164 att
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2026-12-31 22:47:43.403 Df runningboardd[12577:17b76] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.almseby.catkeyboard((null))>:27925] from originator [osservice<com.apple.SpringBoard>:12572] with description <RBSAssertionDescriptor| "FBWorkspace (FV-Focal[100])" ID:12577-12572-2770 target:27925 attributes
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"SuspendableLPRunReason-Resume" sourceEnvironment:"(null)">,
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"Visibility" sourceEnvironment:"(null)">,
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"SuspendableRole-UIFocal" sourceEnvironment:"(null)">,
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"SuspendableJetsamPriority-Foreground" sourceEnvironment:"(null)">
+	]>
+2026-12-31 22:47:43.404 Df runningboardd[12577:17b76] [com.apple.runningboard:ttl] Assertion 12577-12572-2770 (target:[app<com.almseby.catkeyboard((null))>:27925]) will be created as active
+2026-12-31 22:47:43.408 Df runningboardd[12577:17dc3] [com.apple.runningboard:connection] Inheritance changeset: <RBSInheritanceChangeSet| gained:{(
+)} lost:{(
+    <RBSInheritance| environment:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.UIKit.remote-keyboard name:com.apple.frontboard.visibility origID:12577-12572-2746 payload 5563247943744446693>
+)}>
+2026-12-31 22:47:43.412 Df runningboardd[12577:17b19] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}: running-active (role: UserInteractiveNonFocal) (endowments: (null))
+2026-12-31 22:47:43.412 Df runningboardd[12577:17b19] [com.apple.runningboard:monitor] Calculated state for app<com.almseby.catkeyboard((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-31 22:47:43.419 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:29165] visiblity is no
+2026-12-31 22:47:43.419 Df runningboardd[12577:15ab0] [com.apple.runningboard:ttl] [app<com.almseby.catkeyboard((null))>:27925] Resuming task.
+39221 /Users/runner/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/899CAE7D-9A92-4629-9FC7-626ED073E8A3/CatKeyboard.app/PlugIns/CatKeyb
+    603 Thread_112645   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 603 start  (in dyld) + 3056  [0x108a25530]
+    +   603 start_sim  (in dyld_sim) + 10  [0x104b323dc]
+    +     603 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
+    +       603 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
+    +         603 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
+    +           603 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
+    +             603 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
+    +               603 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
+    +                 603 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
+    +                   603 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
+    +                     603 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
+    +                       603 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
+    +                         603 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
+    +                           603 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
+    +                             603 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
+    +                               603 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
+    +                                 603 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +                                   603 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                                     603 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                                       603 mach_msg  (in libsystem_kernel.dylib) + 19  [0x104a6ae3b]
+    +                                         603 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x104a71bc3]
+    +                                           603 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x104a796bc]
+    +                                             603 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x104a6ab4a]
+    603 Thread_112677
+    + 603 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x1049f4843]
+    +   603 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x1049f58ba]
+    +     603 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x104a6c286]
+    603 Thread_112678
+    + 603 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x1049f4834]
+    603 Thread_112679
+    + 603 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x1049f4834]
+    603 Thread_112680
+    + 603 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x1049f4834]
+    603 Thread_112681: com.apple.uikit.eventfetch-thread
+    + 603 thread_start  (in libsystem_pthread.dylib) + 15  [0x1049f4857]
+    +   603 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x1049f8e05]
+    +     603 __NSThread__start__  (in Foundation) + 1014  [0x7ff80370c3c1]
+    +       603 -[UIEventFetcher threadMain]  (in UIKitCore) + 506  [0x7ff808f626de]
+    +         603 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 72  [0x7ff8036e168e]
+    +           603 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 213  [0x7ff8036e141b]
+    +             603 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +               603 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                 603 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                   603 mach_msg  (in libsystem_kernel.dylib) + 19  [0x104a6ae3b]
+    +                     603 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x104a71bc3]
+2026-12-31 22:51:25.323 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.ClockPoster.ClockPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 45172163}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.ClockPoster.ClockPosterExtension[extension][client]}:12760] Set da
+2026-12-31 22:51:25.323 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.Unity2025Poster[extension][client]}:
+2026-12-31 22:51:25.324 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.GradientPoster.GradientPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 20981173}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.GradientPoster.GradientPosterExtension[extension][client]}:1
+2026-12-31 22:51:25.340 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.GradientPoster.GradientPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 20981173}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.GradientPoster.GradientPosterExtension[extension][client
+2026-12-31 22:51:25.343 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.GradientPoster.GradientPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 20981173}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.GradientPoster.GradientPosterExtension[extension][client]}:1
+2026-12-31 22:51:25.343 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.MercuryPoster[extension][client]}:12764] Resuming task.
+2026-12-31 22:51:25.353 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.MercuryPoster[extension][client]}:12764] pid_resume() returned error 1: Operatio
+2026-12-31 22:51:25.354 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.MercuryPoster[extension][client]}:12764] Set darwin role to: UserInteractiveNonFocal
+2026-12-31 22:51:25.354 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.WallpaperKit.CollectionsPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 28104270}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.WallpaperKit.CollectionsPoster[extension][client]}:12753] Resuming t
+2026-12-31 22:51:25.363 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.WallpaperKit.CollectionsPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 28104270}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.WallpaperKit.CollectionsPoster[extension][client]}:12753] pid_re
+2026-12-31 22:51:25.363 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.WallpaperKit.CollectionsPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 28104270}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.WallpaperKit.CollectionsPoster[extension][client]}:12753] Set darwin
+2026-12-31 22:51:25.363 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.ambient.AmbientUI.InfographPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 154281077}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.ambient.AmbientUI.InfographPoster[extension][client]}:12759] Res
+2026-12-31 22:51:25.370 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.ambient.AmbientUI.InfographPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 154281077}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.ambient.AmbientUI.InfographPoster[extension][client]}:12759]
+2026-12-31 22:51:25.370 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.ambient.AmbientUI.InfographPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 154281077}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.ambient.AmbientUI.InfographPoster[extension][client]}:12759] Set
+2026-12-31 22:51:25.370 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.Unity2025Poster[extension][client]}:
+2026-12-31 22:51:25.370 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.Posters.UnityPosterApp.UnityPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.Posters.UnityPosterApp.UnityPosterExtension[extension]
+2026-12-31 22:51:25.378 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.Posters.UnityPosterApp.UnityPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.Posters.UnityPosterApp.UnityPosterExtension[extens
+2026-12-31 22:51:25.378 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.Posters.UnityPosterApp.UnityPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.Posters.UnityPosterApp.UnityPosterExtension[extension]
+2026-12-31 22:51:25.378 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.PhotosUIPrivate.PhotosAmbientPosterProvider([osservice<com.apple.PosterBoard>:12702])>{vt hash: 88073953}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.PhotosUIPrivate.PhotosAmbientPosterProvider[extension][
+2026-12-31 22:51:25.385 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.PhotosUIPrivate.PhotosAmbientPosterProvider([osservice<com.apple.PosterBoard>:12702])>{vt hash: 88073953}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.PhotosUIPrivate.PhotosAmbientPosterProvider[extensi
+2026-12-31 22:51:25.385 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.PhotosUIPrivate.PhotosAmbientPosterProvider([osservice<com.apple.PosterBoard>:12702])>{vt hash: 88073953}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.PhotosUIPrivate.PhotosAmbientPosterProvider[extension][
+2026-12-31 22:51:25.385 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.ClockPoster.ClockPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 45172163}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.ClockPoster.ClockPosterExtension[extension][client]}:12760] Resumi
+2026-12-31 22:51:25.392 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.ClockPoster.ClockPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 45172163}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.ClockPoster.ClockPosterExtension[extension][client]}:12760] pi
+2026-12-31 22:51:25.392 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.ClockPoster.ClockPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 45172163}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.ClockPoster.ClockPosterExtension[extension][client]}:12760] Set da
+2026-12-31 22:51:25.392 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.GradientPoster.GradientPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 20981173}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.GradientPoster.GradientPosterExtension[extension][client]}:1
+2026-12-31 22:51:25.398 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.GradientPoster.GradientPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 20981173}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.GradientPoster.GradientPosterExtension[extension][client
+2026-12-31 22:51:25.398 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.GradientPoster.GradientPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 20981173}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.GradientPoster.GradientPosterExtension[extension][client]}:1
+2026-12-31 22:51:25.398 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}:14280] Set darwin role to: UserInteractiveFocal
+2026-12-31 22:51:25.398 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.Posters.UnityPosterApp.ExtragalacticPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.Posters.UnityPosterApp.ExtragalacticPoster[extension][c
+2026-12-31 22:51:25.405 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.Posters.UnityPosterApp.ExtragalacticPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.Posters.UnityPosterApp.ExtragalacticPoster[extensio
+2026-12-31 22:51:25.405 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.Posters.UnityPosterApp.ExtragalacticPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.Posters.UnityPosterApp.ExtragalacticPoster[extension][c
+2026-12-31 22:51:25.412 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.EmojiPoster.EmojiPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 75901893}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.EmojiPoster.EmojiPosterExtension[extension][client]}:12768] Resumi
+2026-12-31 22:51:25.424 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.EmojiPoster.EmojiPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 75901893}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.EmojiPoster.EmojiPosterExtension[extension][client]}:12768] pi
+2026-12-31 22:51:25.424 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.EmojiPoster.EmojiPosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 75901893}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.EmojiPoster.EmojiPosterExtension[extension][client]}:12768] Set da
+2026-12-31 22:51:25.424 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.NanoUniverse.AegirProxyApp.AegirPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 245839342}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.NanoUniverse.AegirProxyApp.AegirPoster[extension][client]}:
+2026-12-31 22:51:25.436 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.NanoUniverse.AegirProxyApp.AegirPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 245839342}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.NanoUniverse.AegirProxyApp.AegirPoster[extension][clien
+2026-12-31 22:51:25.437 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.NanoUniverse.AegirProxyApp.AegirPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 245839342}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.NanoUniverse.AegirProxyApp.AegirPoster[extension][client]}:
+2026-12-31 22:51:25.437 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.Posters.UnityPosterApp.Unity2025Poster[extension][client]}:
+2026-12-31 22:51:25.455 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.Posters.UnityPosterApp.Unity2025Poster[extension][clien
+2026-12-31 22:51:25.455 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.Posters.UnityPosterApp.Unity2025Poster[extension][client]}:
+2026-12-31 22:51:25.455 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.PridePoster.PridePosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 185307104}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.PridePoster.PridePosterExtension[extension][client]}:12770] Resum
+2026-12-31 22:51:25.466 E  runningboardd[12577:1ad29] [com.apple.runningboard:process] [xpcservice<com.apple.PridePoster.PridePosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 185307104}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.PridePoster.PridePosterExtension[extension][client]}:12770] p
+2026-12-31 22:51:25.466 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] [xpcservice<com.apple.PridePoster.PridePosterExtension([osservice<com.apple.PosterBoard>:12702])>{vt hash: 185307104}[uuid:7DD1512E-DC7F-A09F-1BA9-F49EC272538D]{definition:com.apple.PridePoster.PridePosterExtension[extension][client]}:12770] Set d
+2026-12-31 22:51:25.533 Df runningboardd[12577:1bf4f] [com.apple.runningboard:connection] Inheritance changeset: <RBSInheritanceChangeSet| gained:{(
+)} lost:{(
+    <RBSInheritance| environment:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.UIKit.remote-keyboard name:com.apple.frontboard.visibility origID:12577-12572-3508 payload 5563247943744446693>
+)}>
+2026-12-31 22:51:25.560 Df runningboardd[12577:1c460] [com.apple.runningboard:ttl] Acquiring assertion targeting [osservice<com.apple.InputUI>:29164] from originator [osservice<com.apple.SpringBoard>:12572] with description <RBSAssertionDescriptor| "com.apple.UIKit.KeyboardManagement.message" ID:12577-12572-3512 target:29164 att
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2026-12-31 22:51:25.564 Df TestHost[38478:1b130] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: _UIRemoteKeyboard XPC disconnection, expirationHandler: (null)
+2026-12-31 22:51:25.571 Df TestHost[38478:1b130] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x600001703b40>: taskID = 2, taskName = _UIRemoteKeyboard XPC disconnection, creationTime = 2059 (elapsed = 0).
+2026-12-31 22:51:25.581 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}:14280] from originat
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2026-12-31 22:51:25.581 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] Assertion 12577-12572-3514 (target:[xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}:14280]) will be
+2026-12-31 22:51:25.584 Df runningboardd[12577:1bf4f] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.Unity2
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2026-12-31 22:51:25.585 Df runningboardd[12577:1bf4f] [com.apple.runningboard:ttl] Assertion 12577-12572-3515 (target:[xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.U
+2026-12-31 22:51:25.593 Df TestHost[38478:1b130] [com.apple.UIKit:KeyboardSceneDelegate] _reloadInputViewsForKeyWindowSceneResponder: 0 force: 0, fromBecomeFirstResponder: 0 (automaticKeyboard: 0, reloadIdentifier: 3483897F-D5B9-42BF-9254-3E23A6F2E4E7)
+2026-12-31 22:51:25.595 Df TestHost[38478:1b130] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder: <(null): 0x0; >, automaticKeyboard: 0, force: 0
+2026-12-31 22:51:25.599 Df TestHost[38478:1b130] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, responderRequiresKeyboard 0 (automaticKeyboardEnabled: 0, activeInstance: <UIKeyboardAutomatic: 0x10756f380; frame = {{0, 0}, {402, 233}}; alpha = 1.000000; isHidden = 0; tAMIC = 0>, self.isOnScreen: 1, requiresKBWhe
+2026-12-31 22:51:25.600 Df TestHost[38478:1b130] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, useKeyboard 0 (allowsSystemInputView: 1, !inputView <(null): 0x0>, responderRequiresKeyboard 0)
+2026-12-31 22:51:25.603 Df TestHost[38478:1b130] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x60000030e700> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: Arabic;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;
+)
+2026-12-31 22:51:25.605 Df TestHost[38478:1b130] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x60000030e700> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: Arabic;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;
+)
+2026-12-31 22:51:25.607 Df runningboardd[12577:1c40e] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}: running-active (role: Use
+    <RBSProcessEndowmentInfo| namespace:com.apple.boardservices.endpoint-injection env:(null) payload: 8118936623581136056>
+)})
+2026-12-31 22:51:25.610 Df runningboardd[12577:1c40e] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.Unity2025Pos
+    <RBSProcessEndowmentInfo| namespace:com.apple.boardservices.endpoint-injection env:(null) payload: 8118936623581136056>
+)})
+2026-12-31 22:51:25.611 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] Invalidating assertion 12577-12572-3514 (target:[xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}:14
+2026-12-31 22:51:25.613 Df runningboardd[12577:1ad29] [com.apple.runningboard:ttl] Invalidating assertion 12577-12572-3515 (target:[xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.Uni
+2026-12-31 22:51:25.624 Df TestHost[38478:1b130] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards prepareToMoveKeyboard:withIAV:isIAVRelevant:showing:notifyRemote:forScene:] position: {{0, 0}, {0, 0}} visible: 0; notifyRemote: 1; isMinimized: NO
+2026-12-31 22:51:25.625 Df TestHost[38478:1b130] [com.apple.KeyboardArbiter:Client] prepareToMoveKeyboard: set currentKeyboard:N
+2026-12-31 22:51:25.627 Df TestHost[38478:1b130] [com.apple.UIKit:KeyboardVisualMode] Show keyboard with visual mode windowed (0)
+2026-12-31 22:51:25.628 Df TestHost[38478:1b130] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003702f40>; keyboard = <UIKeyboardAutomatic: 0x10756f380; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x600000cc8000>>%; assistant = <TUISystemInputAssistantView: 0x10754d630; frame =
+2026-12-31 22:51:25.630 Df TestHost[38478:1b130] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003702f40>; keyboard = <UIKeyboardAutomatic: 0x10756f380; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x600000cc8000>>%; assistant = <TUISystemInputAssistantView: 0x10754d630; frame =
+2026-12-31 22:51:25.631 Df TestHost[38478:1b130] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003702f40>; keyboard = <UIKeyboardAutomatic: 0x10756f380; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x600000cc8000>>%; assistant = <TUISystemInputAssistantView: 0x10754d630; frame =
+2026-12-31 22:51:25.632 Df TestHost[38478:1b130] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003702f40>; keyboard = <UIKeyboardAutomatic: 0x10756f380; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x600000cc8000>>%; assistant = <TUISystemInputAssistantView: 0x10754d630; frame =
+2026-12-31 22:51:25.633 Df TestHost[38478:1b130] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003765a40>; (empty)> windowScene: <_UIKeyboardWindowScene: 0x10737bd80; role: _UIScreenBasedSceneSession; persistentIdentifier: 0962CF39-0D9F-49B3-AAA7-FE3ECA975DA8; activationState: UISceneActi
+2026-12-31 22:51:25.637 Df TestHost[38478:1b130] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003702f40>; keyboard = <UIKeyboardAutomatic: 0x10756f380; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x600000cc8000>>%; assistant = <TUISystemInputAssistantView: 0x10754d630; frame =
+2026-12-31 22:51:25.639 Df TestHost[38478:1b130] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003702f40>; keyboard = <UIKeyboardAutomatic: 0x10756f380; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x600000cc8000>>%; assistant = <TUISystemInputAssistantView: 0x10754d630; frame =
+2026-12-31 22:51:25.639 Df runningboardd[12577:1bf4f] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.Unity2025Pos
+    <RBSProcessEndowmentInfo| namespace:com.apple.boardservices.endpoint-injection env:(null) payload: 8118936623581136056>
+)})
+2026-12-31 22:51:25.640 Df TestHost[38478:1b130] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003702f40>; keyboard = <UIKeyboardAutomatic: 0x10756f380; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x600000cc8000>>%; assistant = <TUISystemInputAssistantView: 0x10754d630; frame =
+2026-12-31 22:51:25.642 Df TestHost[38478:1b130] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003702f40>; keyboard = <UIKeyboardAutomatic: 0x10756f380; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x600000cc8000>>%; assistant = <TUISystemInputAssistantView: 0x10754d630; frame =
+2026-12-31 22:51:25.644 Df TestHost[38478:1b130] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Updating tracking clients for start <TUIKeyboardTrackingCoordinator:0x107336470 state=<TUIKeyboardState: 0x600000320140 State: offscreen; is docked>; frame={{0, 874}, {402, 335}}; animation=<TUIKeyboardAnimationInfo: 0x60000172dc
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 335}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 1041.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 874}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+}notificationsDebug: >>
+2026-12-31 22:51:25.646 Df runningboardd[12577:1bf4f] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}: running-active (role: Use
+    <RBSProcessEndowmentInfo| namespace:com.apple.boardservices.endpoint-injection env:(null) payload: 8118936623581136056>
+)})
+2026-12-31 22:51:25.650 Df TestHost[38478:1b130] [com.apple.UIKit:InputWindowController] Change from input view set: <<UIInputViewSet: 0x600003702f40>; keyboard = <UIKeyboardAutomatic: 0x10756f380; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x600000cc8000>>%; assistant = <TUISystemInputAssistantView: 0x10754d630; fra
+2026-12-31 22:51:25.671 Df TestHost[38478:1b130] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification didHide with {
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 335}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 1041.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 874}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2026-12-31 22:51:25.672 Df TestHost[38478:1b130] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={402, 0} [previous size={402, 335}]
+2026-12-31 22:51:25.674 Df TestHost[38478:1b130] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification willHide with {
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 335}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 1041.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 874}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2026-12-31 22:51:25.675 Df TestHost[38478:1b130] [com.apple.UIKit:TrackingElementWindowController] Change from input view set: <<UIInputViewSet: 0x600003703600>; keyboard = <UIKeyboardAutomatic: 0x10756f380; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x600000cc8000>>%; usesKeyClicks = NO;  >
+2026-12-31 22:51:25.682 Df TestHost[38478:1b130] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification didHide with {
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 335}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 1041.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 874}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2026-12-31 22:51:25.702 E  TestHost[38478:1b130] [com.apple.UIKit:Snapshotting] Snapshotting a view (0x107231e40, UIKeyboardImpl) that is not in a visible window requires afterScreenUpdates:YES.
+2026-12-31 22:51:26.977 Df TestHost[38478:1b130] [com.apple.UIKit:EventDeferring] [0x60000291d6c0] [keyboardFocus] Disabling event deferring records requested: adding recreation reason: detachedContext; for reason: _UIEventDeferringManager: 0x60000291d6c0: disabling keyboardFocus: context detached for window: 0x107530d50; contex
+2026-12-31 22:51:27.005 Df TestHost[38478:1b130] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x600001703b40>: taskID = 2, taskName = _UIRemoteKeyboard XPC disconnection, creationTime = 2059 (elapsed = 1), _expireHandler: (null)
+2026-12-31 22:51:27.006 Df TestHost[38478:1b130] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x60000214dea0> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x600001703b40>: taskID = 2, taskName = _UIRemoteKeyboard XPC disconnection, creationTime = 2059 (e
+2026-12-31 22:51:27.018 E  TestHost[38478:1b130] [com.apple.RemoteTextInput:RTILog] -[RTIInputSystemClient remoteTextInputSessionWithID:performInputOperation:]  perform input operation requires a valid sessionID. inputModality = Keyboard, inputOperation = dismissAutoFillPanel, customInfoType = UIUserInteractionRemoteInputOperati
+2026-12-31 22:51:27.022 Df TestHost[38478:1b130] [com.apple.UIKit:EventDeferring] [0x60000291d6c0] [keyboardFocus] Recreation of event deferring records requested: removing recreation reason: detachedContext; for reason: _UIEventDeferringManager: 0x60000291d6c0: recreating keyboardFocus: context attached for window: 0x107530d50;
+2026-12-31 22:51:27.028 Df TestHost[38478:1b130] [com.apple.xpc:connection] [0x107240050] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-31 22:51:27.042 Df TestHost[38478:1b130] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-31 22:51:27.159 Df TestHost[38478:1b130] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x107528d70; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.almseby.testhost-default
+2026-12-31 22:51:27.159 Df TestHost[38478:1b130] [com.apple.UIKit:EventDeferring] [0x60000291d6c0] Scene target of event deferring environments did update: scene: 0x107528d70; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 0; eligibleForRecordRemoval: 1;
+2026-12-31 22:51:27.159 Df TestHost[38478:1b130] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x107528d70; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.almseby.testhost-default
+44484 /Users/runner/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/899CAE7D-9A92-4629-9FC7-626ED073E8A3/CatKeyboard.app/PlugIns/CatKeyb
+    638 Thread_125110   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 638 start  (in dyld) + 3056  [0x11597c530]
+    +   638 start_sim  (in dyld_sim) + 10  [0x10cc243dc]
+    +     638 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
+    +       638 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
+    +         638 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
+    +           638 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
+    +             638 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
+    +               638 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
+    +                 638 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
+    +                   638 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
+    +                     638 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
+    +                       638 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
+    +                         638 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
+    +                           638 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
+    +                             638 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
+    +                               638 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
+    +                                 638 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +                                   638 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                                     638 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                                       638 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10cb5ce3b]
+    +                                         638 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10cb63bc3]
+    +                                           638 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10cb6b6bc]
+    +                                             638 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10cb5cb4a]
+    638 Thread_125140
+    + 638 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10cae6843]
+    +   638 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10cae78ba]
+    +     638 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x10cb5e286]
+    638 Thread_125141
+    + 638 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10cae6834]
+    638 Thread_125143
+    + 638 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10cae6843]
+    +   638 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10cae78ba]
+    +     638 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x10cb5e286]
+    638 Thread_125144
+    + 638 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10cae6843]
+    +   638 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10cae78ba]
+    +     638 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x10cb5e286]
+    638 Thread_125145: com.apple.uikit.eventfetch-thread
+    + 638 thread_start  (in libsystem_pthread.dylib) + 15  [0x10cae6857]
+    +   638 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x10caeae05]
+    +     638 __NSThread__start__  (in Foundation) + 1014  [0x7ff80370c3c1]
+    +       638 -[UIEventFetcher threadMain]  (in UIKitCore) + 506  [0x7ff808f626de]
+    +         638 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 72  [0x7ff8036e168e]
+    +           638 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 213  [0x7ff8036e141b]
+    +             638 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+2026-12-31 22:54:58.382 Df runningboardd[12577:1f24e] [com.apple.runningboard:ttl] Invalidating assertion 12577-44484-3725 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:54:58.384 Df runningboardd[12577:1f24e] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:54:58.384 Df runningboardd[12577:1f24e] [com.apple.runningboard:ttl] Assertion 12577-44484-3726 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:54:58.385 Df runningboardd[12577:1f24d] [com.apple.runningboard:ttl] Invalidating assertion 12577-44484-3726 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:54:58.385 Df runningboardd[12577:1f24d] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:54:58.385 Df runningboardd[12577:1f24d] [com.apple.runningboard:ttl] Assertion 12577-44484-3727 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:54:58.387 Df runningboardd[12577:1f24e] [com.apple.runningboard:ttl] Invalidating assertion 12577-44484-3727 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:54:58.389 Df runningboardd[12577:1f24e] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:54:58.389 Df runningboardd[12577:1f24e] [com.apple.runningboard:ttl] Assertion 12577-44484-3728 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:54:58.390 Df runningboardd[12577:1f1ce] [com.apple.runningboard:ttl] Invalidating assertion 12577-44484-3728 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:54:58.391 Df runningboardd[12577:1f1ce] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:54:58.391 Df runningboardd[12577:1f1ce] [com.apple.runningboard:ttl] Assertion 12577-44484-3729 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:54:58.393 Df runningboardd[12577:1f1ce] [com.apple.runningboard:ttl] Invalidating assertion 12577-44484-3729 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:54:58.394 Df runningboardd[12577:1f1ce] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:54:58.394 Df runningboardd[12577:1f1ce] [com.apple.runningboard:ttl] Assertion 12577-44484-3730 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:54:58.396 Df runningboardd[12577:1f24d] [com.apple.runningboard:ttl] Invalidating assertion 12577-44484-3730 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:44484]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:54:59.471 Df TestHost[43912:1f244] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:54:59.472 Df TestHost[43912:1f244] [com.apple.dt.xctest:Default] Checking 'Next keyboard' for privileged AX value slot attributes
+2026-12-31 22:54:59.483 Df TestHost[43912:1f244] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x100e36ff0, pid: 43912, label: 'TestHost' <App element pid: 43912>
+  Window (Main), 0x101087290 <AX element pid: 43912, elementOrHash.elementID: 4311845776.4>
+    Other, 0x10193c290 <AX element pid: 43912, elementOrHash.elementID: 4309670048.5>
+      Other, 0x101945a50 <AX element pid: 43912, elementOrHash.elementID: 4309779728.6>
+        Other, 0x10193b860 <AX element pid: 43912, elementOrHash.elementID: 4321528128.7>
+          TextField, 0x101935780, identifier: 'field', Keyboard Focused <AX element pid: 43912, elementOrHash.elementID: 4345589760.8>
+          StaticText, 0x100e5e240, identifier: 'kb', label: '443 431 402' <AX element pid: 43912, elementOrHash.elementID: 4321251808.9>
+  Window, 0x10194cbd0 <AX element pid: 43912, elementOrHash.elementID: 4337392640.10>
+    Other, 0x101a47520 <AX element pid: 43912, elementOrHash.elementID: 4321727440.12>
+      Other, 0x10193e100 <AX element pid: 43912, elementOrHash.elementID: 4321732272.14>
+      Other, 0x100e47590 <AX element pid: 43912, elementOrHash.elementID: 4321729888.24>
+        Other, 0x100e4e610, identifier: 'inputView' <AX element pid: 43912, elementOrHash.elementID: 4309858400.84>
+  Window, 0x100e704e0 <AX element pid: 43912, elementOrHash.elementID: 4328606720.11>
+    Other, 0x101082b20 <AX element pid: 43912, elementOrHash.elementID: 4311816640.13>
+      Other, 0x10106a980 <AX element pid: 43912, elementOrHash.elementID: 4311818800.15>
+        Other, 0x10104ff80 <AX element pid: 43912, elementOrHash.elementID: 4321830240.85>
+          Other, 0x101078120 <AX element pid: 43912, elementOrHash.elementID: 4321660320.86>
+            Other, 0x101080a30 <AX element pid: 43912, elementOrHash.elementID: 4321221888.88>
+        Other, 0x10107d7a0 <AX element pid: 43912, elementOrHash.elementID: 4322509760.27>
+          Other, 0x101080690 <AX element pid: 43912, elementOrHash.elementID: 4310036240.87>
+            RemotePlaceholder, 0x10107d400, pid: 44484 <AX element pid: 44484, elementOrHash.elementID: 18202186193047702146.9999>
+        Other, 0x101a25fd0 <AX element pid: 43912, elementOrHash.elementID: 4311826512.17>
+          Button, 0x101a4f560, label: 'Next keyboard', value: English (US) <AX element pid: 43912, elementOrHash.elementID: 4312239712.19>
+            StaticText, 0x101a492e0 <AX element pid: 43912, elementOrHash.elementID: 4312244064.22>
+          Button, 0x101a47a10, identifier: 'dictation', label: 'Dictate' <AX element pid: 43912, elementOrHash.elementID: 4312246112.20>
+            StaticText, 0x101a48bc0 <AX element pid: 43912, elementOrHash.elementID: 4312248672.23>
+          Button, 0x101a0eeb0, identifier: 'dictation', label: 'Dictate' <AX element pid: 43912, elementOrHash.elementID: 4312246112.20>
+            StaticText, 0x100e05e60 <AX element pid: 43912, elementOrHash.elementID: 4312248672.23>
+2026-12-31 22:54:59.693 Df TestHost[43912:1f244] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:54:59.816 Df TestHost[43912:1f244] [com.apple.dt.xctest:Default] Checking 'Next keyboard' for privileged AX value slot attributes
+2026-12-31 22:54:59.823 Df TestHost[43912:1f244] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x101a09de0, pid: 43912, label: 'TestHost' <App element pid: 43912>
+  Window (Main), 0x101a47520 <AX element pid: 43912, elementOrHash.elementID: 4311845776.4>
+    Other, 0x101a25fd0 <AX element pid: 43912, elementOrHash.elementID: 4309670048.5>
+      Other, 0x101a0d690 <AX element pid: 43912, elementOrHash.elementID: 4309779728.6>
+        Other, 0x101a59580 <AX element pid: 43912, elementOrHash.elementID: 4321528128.7>
+          TextField, 0x101a492e0, identifier: 'field', Keyboard Focused <AX element pid: 43912, elementOrHash.elementID: 4345589760.8>
+          StaticText, 0x101a4f560, identifier: 'kb', label: '443 431 402' <AX element pid: 43912, elementOrHash.elementID: 4321251808.9>
+  Window, 0x101a48bc0 <AX element pid: 43912, elementOrHash.elementID: 4337392640.10>
+    Other, 0x10193e100 <AX element pid: 43912, elementOrHash.elementID: 4321727440.12>
+      Other, 0x10194cbd0 <AX element pid: 43912, elementOrHash.elementID: 4321732272.14>
+      Other, 0x1019118d0 <AX element pid: 43912, elementOrHash.elementID: 4321729888.24>
+        Other, 0x101936500, identifier: 'inputView' <AX element pid: 43912, elementOrHash.elementID: 4309858400.84>
+  Window, 0x101931c10 <AX element pid: 43912, elementOrHash.elementID: 4328606720.11>
+    Other, 0x101973120 <AX element pid: 43912, elementOrHash.elementID: 4311816640.13>
+      Other, 0x101949850 <AX element pid: 43912, elementOrHash.elementID: 4311818800.15>
+        Other, 0x1019273b0 <AX element pid: 43912, elementOrHash.elementID: 4321830240.85>
+          Other, 0x10192b100 <AX element pid: 43912, elementOrHash.elementID: 4321660320.86>
+            Other, 0x10193ddb0 <AX element pid: 43912, elementOrHash.elementID: 4321221888.88>
+        Other, 0x10190b240 <AX element pid: 43912, elementOrHash.elementID: 4322509760.27>
+          Other, 0x10190d160 <AX element pid: 43912, elementOrHash.elementID: 4310036240.87>
+            RemotePlaceholder, 0x10194c860, pid: 44484 <AX element pid: 44484, elementOrHash.elementID: 18202186193047702146.9999>
+        Other, 0x101043620 <AX element pid: 43912, elementOrHash.elementID: 4311826512.17>
+          Button, 0x101087290, label: 'Next keyboard', value: English (US) <AX element pid: 43912, elementOrHash.elementID: 4312239712.19>
+            StaticText, 0x101a47a10 <AX element pid: 43912, elementOrHash.elementID: 4312244064.22>
+          Button, 0x101a0eeb0, identifier: 'dictation', label: 'Dictate' <AX element pid: 43912, elementOrHash.elementID: 4312246112.20>
+            StaticText, 0x101a060e0 <AX element pid: 43912, elementOrHash.elementID: 4312248672.23>
+          Button, 0x101a04a30, identifier: 'dictation', label: 'Dictate' <AX element pid: 43912, elementOrHash.elementID: 4312246112.20>
+            StaticText, 0x101a10e70 <AX element pid: 43912, elementOrHash.elementID: 4312248672.23>
+2026-12-31 22:55:00.112 Df TestHost[43912:1f244] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:55:00.473 Df TestHost[43912:1f244] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:55:00.479 Df TestHost[43912:1f244] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x101a09de0, pid: 43912 <App element pid: 43912>
+  Window (Main), 0x101a47520 <AX element pid: 43912, elementOrHash.elementID: 4311845776.4>
+    Other, 0x100e4e610 <AX element pid: 43912, elementOrHash.elementID: 4309670048.5>
+      Other, 0x100e47590 <AX element pid: 43912, elementOrHash.elementID: 4309779728.6>
+        Other, 0x100e704e0 <AX element pid: 43912, elementOrHash.elementID: 4321528128.7>
+          TextField, 0x100e69080, identifier: 'field', Keyboard Focused <AX element pid: 43912, elementOrHash.elementID: 4345589760.8>
+          StaticText, 0x100e05e60, identifier: 'kb' <AX element pid: 43912, elementOrHash.elementID: 4321251808.9>
+  Window, 0x100e32970 <AX element pid: 43912, elementOrHash.elementID: 4337392640.10>
+    Other, 0x100e31e70 <AX element pid: 43912, elementOrHash.elementID: 4321727440.12>
+      Other, 0x100e33c40 <AX element pid: 43912, elementOrHash.elementID: 4321732272.14>
+      Other, 0x100e60720 <AX element pid: 43912, elementOrHash.elementID: 4321729888.24>
+        Other, 0x100e6b030, identifier: 'inputView' <AX element pid: 43912, elementOrHash.elementID: 4309858400.84>
+  Window, 0x100e60ac0 <AX element pid: 43912, elementOrHash.elementID: 4328606720.11>
+    Other, 0x100e25190 <AX element pid: 43912, elementOrHash.elementID: 4311816640.13>
+      Other, 0x100e59c40 <AX element pid: 43912, elementOrHash.elementID: 4311818800.15>
+        Other, 0x100e55b20 <AX element pid: 43912, elementOrHash.elementID: 4321830240.85>
+          Other, 0x100e56c40 <AX element pid: 43912, elementOrHash.elementID: 4321660320.86>
+            Other, 0x100e51010 <AX element pid: 43912, elementOrHash.elementID: 4321221888.88>
+        Other, 0x100e240f0 <AX element pid: 43912, elementOrHash.elementID: 4322509760.27>
+          Other, 0x100e24210 <AX element pid: 43912, elementOrHash.elementID: 4310036240.87>
+            RemotePlaceholder, 0x100e35430, pid: 44484 <AX element pid: 44484, elementOrHash.elementID: 18202186193047702146.9999>
+        Other, 0x100e35550 <AX element pid: 43912, elementOrHash.elementID: 4311826512.17>
+          Button, 0x100e29ae0 <AX element pid: 43912, elementOrHash.elementID: 4312239712.19>
+            StaticText, 0x100e29c00 <AX element pid: 43912, elementOrHash.elementID: 4312244064.22>
+          Button, 0x100e32210, identifier: 'dictation' <AX element pid: 43912, elementOrHash.elementID: 4312246112.20>
+            StaticText, 0x100e32330 <AX element pid: 43912, elementOrHash.elementID: 4312248672.23>
+          Button, 0x100e4de30, identifier: 'dictation' <AX element pid: 43912, elementOrHash.elementID: 4312246112.20>
+            StaticText, 0x100e4df50 <AX element pid: 43912, elementOrHash.elementID: 4312248672.23>
+2026-12-31 22:55:00.599 Df TestHost[43912:1e3ad] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:55:00.702 Df TestHost[43912:1e3ad] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:55:00.803 Df TestHost[43912:1e3ad] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:55:01.004 Df runningboardd[12577:1f24e] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}:14280] from originat
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2026-12-31 22:55:01.004 Df runningboardd[12577:1f24e] [com.apple.runningboard:ttl] Assertion 12577-12572-3731 (target:[xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}:14280]) will be
+2026-12-31 22:55:01.005 Df runningboardd[12577:1f24e] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.Unity2
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2026-12-31 22:55:01.005 Df runningboardd[12577:1f24e] [com.apple.runningboard:ttl] Assertion 12577-12572-3732 (target:[xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.U
+2026-12-31 22:55:01.006 Df TestHost[43912:1e375] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 22:55:01.020 Df runningboardd[12577:1f1d0] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}: running-active (role: Use
+    <RBSProcessEndowmentInfo| namespace:com.apple.boardservices.endpoint-injection env:(null) payload: 8118936623581136056>
+)})
+2026-12-31 22:55:01.022 Df runningboardd[12577:1f24d] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.Unity2025Pos
+    <RBSProcessEndowmentInfo| namespace:com.apple.boardservices.endpoint-injection env:(null) payload: 8118936623581136056>
+)})
+2026-12-31 22:55:01.022 Df runningboardd[12577:1f24e] [com.apple.runningboard:ttl] Invalidating assertion 12577-12572-3731 (target:[xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}:14
+2026-12-31 22:55:01.025 Df runningboardd[12577:1f24e] [com.apple.runningboard:ttl] Invalidating assertion 12577-12572-3732 (target:[xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.Uni
+2026-12-31 22:55:01.135 Df runningboardd[12577:1f24d] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}: running-active (role: Use
+    <RBSProcessEndowmentInfo| namespace:com.apple.boardservices.endpoint-injection env:(null) payload: 8118936623581136056>
+)})
+2026-12-31 22:55:01.136 Df runningboardd[12577:1f24d] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.Unity2025Pos
+    <RBSProcessEndowmentInfo| namespace:com.apple.boardservices.endpoint-injection env:(null) payload: 8118936623581136056>
+)})
+47690 /Users/runner/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/899CAE7D-9A92-4629-9FC7-626ED073E8A3/CatKeyboard.app/PlugIns/CatKeyb
+    550 Thread_132959   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 550 start  (in dyld) + 3056  [0x1158cf530]
+    +   550 start_sim  (in dyld_sim) + 10  [0x1099d83dc]
+    +     550 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
+    +       550 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
+    +         550 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
+    +           550 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
+    +             550 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
+    +               550 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
+    +                 550 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
+    +                   550 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
+    +                     550 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
+    +                       550 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
+    +                         550 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
+    +                           550 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
+    +                             550 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
+    +                               550 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
+    +                                 550 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +                                   550 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                                     550 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                                       550 mach_msg  (in libsystem_kernel.dylib) + 19  [0x109910e3b]
+    +                                         550 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x109917bc3]
+    +                                           550 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10991f6bc]
+    +                                             550 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x109910b4a]
+    550 Thread_132963
+    + 550 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10989a843]
+    +   550 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10989b8ba]
+    +     550 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x109912286]
+    550 Thread_132964
+    + 550 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10989a834]
+    550 Thread_132965
+    + 550 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10989a843]
+    +   550 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10989b8ba]
+    +     550 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x109912286]
+    550 Thread_132966
+    + 550 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10989a843]
+    +   550 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10989b8ba]
+    +     550 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x109912286]
+    550 Thread_132968
+    + 550 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10989a834]
+    550 Thread_132970
+    + 550 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10989a843]
+    +   550 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10989b8ba]
+    +     550 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x109912286]
+    550 Thread_132971: com.apple.uikit.eventfetch-thread
+      550 thread_start  (in libsystem_pthread.dylib) + 15  [0x10989a857]
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:56:41.439 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Assertion 12577-47690-3967 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:56:41.468 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Invalidating assertion 12577-12572-3965 (target:[xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}:14
+2026-12-31 22:56:41.471 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:56:41.471 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Assertion 12577-47690-3968 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:56:41.475 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Invalidating assertion 12577-12572-3966 (target:[xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.Uni
+2026-12-31 22:56:41.510 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:56:41.510 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Assertion 12577-47690-3969 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:56:41.535 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Invalidating assertion 12577-47690-3962 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:56:41.537 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Invalidating assertion 12577-47690-3968 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:56:41.540 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Invalidating assertion 12577-47690-3967 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:56:41.557 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Invalidating assertion 12577-47690-3969 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:56:41.558 Df runningboardd[12577:211bf] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.Unity2025Pos
+    <RBSProcessEndowmentInfo| namespace:com.apple.boardservices.endpoint-injection env:(null) payload: 8118936623581136056>
+)})
+2026-12-31 22:56:41.559 Df runningboardd[12577:211bf] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}: running-active (role: Use
+    <RBSProcessEndowmentInfo| namespace:com.apple.boardservices.endpoint-injection env:(null) payload: 8118936623581136056>
+)})
+2026-12-31 22:56:41.560 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:56:41.560 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Assertion 12577-47690-3970 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:56:41.564 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Invalidating assertion 12577-47690-3970 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:56:41.566 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-31 22:56:41.567 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Assertion 12577-47690-3971 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690]) will be created as inactive as start-time-defining assertions exist
+2026-12-31 22:56:41.575 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Invalidating assertion 12577-47690-3971 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:47690]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2026-12-31 22:56:42.743 Df TestHost[47093:212c0] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:56:42.744 Df TestHost[47093:212c0] [com.apple.dt.xctest:Default] Checking 'Next keyboard' for privileged AX value slot attributes
+2026-12-31 22:56:42.753 Df TestHost[47093:212c0] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x108d4e1f0, pid: 47093, label: 'TestHost' <App element pid: 47093>
+  Window (Main), 0x10984d770 <AX element pid: 47093, elementOrHash.elementID: 4454733632.4>
+    Other, 0x108d51d50 <AX element pid: 47093, elementOrHash.elementID: 4454704976.5>
+      Other, 0x108d4e420 <AX element pid: 47093, elementOrHash.elementID: 4454746112.6>
+        Other, 0x108d54fb0 <AX element pid: 47093, elementOrHash.elementID: 4444049264.7>
+          TextField, 0x108d88ab0, identifier: 'field', Keyboard Focused <AX element pid: 47093, elementOrHash.elementID: 4462794752.8>
+          StaticText, 0x108f5e7e0, identifier: 'kb', label: '443 431 402' <AX element pid: 47093, elementOrHash.elementID: 4454721168.9>
+  Window, 0x108f4d620 <AX element pid: 47093, elementOrHash.elementID: 4463147008.10>
+    Other, 0x108d4e730 <AX element pid: 47093, elementOrHash.elementID: 4445212816.12>
+      Other, 0x108d3d5f0 <AX element pid: 47093, elementOrHash.elementID: 4443201392.14>
+      Other, 0x108d06fb0 <AX element pid: 47093, elementOrHash.elementID: 4445214640.24>
+        Other, 0x108d28f50, identifier: 'inputView' <AX element pid: 47093, elementOrHash.elementID: 4444287888.84>
+  Window, 0x108d262e0 <AX element pid: 47093, elementOrHash.elementID: 4446014976.11>
+    Other, 0x108d6a3f0 <AX element pid: 47093, elementOrHash.elementID: 4445124368.13>
+      Other, 0x108d3e660 <AX element pid: 47093, elementOrHash.elementID: 4445223072.15>
+        Other, 0x108d3e780 <AX element pid: 47093, elementOrHash.elementID: 4454407536.85>
+          Other, 0x108d1dc30 <AX element pid: 47093, elementOrHash.elementID: 4454935696.86>
+            Other, 0x108d1dd50 <AX element pid: 47093, elementOrHash.elementID: 4454927056.88>
+        Other, 0x108d55f90 <AX element pid: 47093, elementOrHash.elementID: 4445162080.27>
+          Other, 0x108d560b0 <AX element pid: 47093, elementOrHash.elementID: 4443248624.87>
+            RemotePlaceholder, 0x108d5edd0, pid: 47690 <AX element pid: 47690, elementOrHash.elementID: 16720618935122566244.9999>
+        Other, 0x108e47e60 <AX element pid: 47093, elementOrHash.elementID: 4445076656.17>
+          Button, 0x108e249d0, label: 'Next keyboard', value: English (US) <AX element pid: 47093, elementOrHash.elementID: 4445230928.19>
+            StaticText, 0x108e45840 <AX element pid: 47093, elementOrHash.elementID: 4445282048.22>
+          Button, 0x108e2f3a0, identifier: 'dictation', label: 'Dictate' <AX element pid: 47093, elementOrHash.elementID: 4445297600.20>
+            StaticText, 0x10984cd90 <AX element pid: 47093, elementOrHash.elementID: 4445299872.23>
+          Button, 0x10984f3c0, identifier: 'dictation', label: 'Dictate' <AX element pid: 47093, elementOrHash.elementID: 4445297600.20>
+            StaticText, 0x108f0c600 <AX element pid: 47093, elementOrHash.elementID: 4445299872.23>
+2026-12-31 22:56:42.888 Df TestHost[47093:212c0] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:56:42.889 Df TestHost[47093:212c0] [com.apple.dt.xctest:Default] Checking 'Next keyboard' for privileged AX value slot attributes
+2026-12-31 22:56:42.895 Df TestHost[47093:212c0] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x108d4e1f0, pid: 47093, label: 'TestHost' <App element pid: 47093>
+  Window (Main), 0x108e47e60 <AX element pid: 47093, elementOrHash.elementID: 4454733632.4>
+    Other, 0x108e45840 <AX element pid: 47093, elementOrHash.elementID: 4454704976.5>
+      Other, 0x108e2f3a0 <AX element pid: 47093, elementOrHash.elementID: 4454746112.6>
+        Other, 0x108e249d0 <AX element pid: 47093, elementOrHash.elementID: 4444049264.7>
+          TextField, 0x108e30690, identifier: 'field', Keyboard Focused <AX element pid: 47093, elementOrHash.elementID: 4462794752.8>
+          StaticText, 0x108e46620, identifier: 'kb', label: '443 431 402' <AX element pid: 47093, elementOrHash.elementID: 4454721168.9>
+  Window, 0x108d15d20 <AX element pid: 47093, elementOrHash.elementID: 4463147008.10>
+    Other, 0x108d15430 <AX element pid: 47093, elementOrHash.elementID: 4445212816.12>
+      Other, 0x108d88ab0 <AX element pid: 47093, elementOrHash.elementID: 4443201392.14>
+      Other, 0x108d54fb0 <AX element pid: 47093, elementOrHash.elementID: 4445214640.24>
+        Other, 0x108d4e420, identifier: 'inputView' <AX element pid: 47093, elementOrHash.elementID: 4444287888.84>
+  Window, 0x108d3d5f0 <AX element pid: 47093, elementOrHash.elementID: 4446014976.11>
+    Other, 0x108e45ba0 <AX element pid: 47093, elementOrHash.elementID: 4445124368.13>
+      Other, 0x108e43560 <AX element pid: 47093, elementOrHash.elementID: 4445223072.15>
+        Other, 0x108e41a80 <AX element pid: 47093, elementOrHash.elementID: 4454407536.85>
+          Other, 0x108e381b0 <AX element pid: 47093, elementOrHash.elementID: 4454935696.86>
+            Other, 0x108e2b350 <AX element pid: 47093, elementOrHash.elementID: 4454927056.88>
+        Other, 0x108e24d30 <AX element pid: 47093, elementOrHash.elementID: 4445162080.27>
+          Other, 0x108e469a0 <AX element pid: 47093, elementOrHash.elementID: 4443248624.87>
+            RemotePlaceholder, 0x108e362f0, pid: 47690 <AX element pid: 47690, elementOrHash.elementID: 16720618935122566244.9999>
+        Other, 0x108d4e730 <AX element pid: 47093, elementOrHash.elementID: 4445076656.17>
+          Button, 0x108d06fb0, label: 'Next keyboard', value: English (US) <AX element pid: 47093, elementOrHash.elementID: 4445230928.19>
+            StaticText, 0x108f5e7e0 <AX element pid: 47093, elementOrHash.elementID: 4445282048.22>
+          Button, 0x108f4d620, identifier: 'dictation', label: 'Dictate' <AX element pid: 47093, elementOrHash.elementID: 4445297600.20>
+            StaticText, 0x108f0c600 <AX element pid: 47093, elementOrHash.elementID: 4445299872.23>
+          Button, 0x108f0d610, identifier: 'dictation', label: 'Dictate' <AX element pid: 47093, elementOrHash.elementID: 4445297600.20>
+            StaticText, 0x108f1e1e0 <AX element pid: 47093, elementOrHash.elementID: 4445299872.23>
+2026-12-31 22:56:42.994 Df TestHost[47093:212c0] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:56:43.089 Df TestHost[47093:212bf] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:56:43.093 Df TestHost[47093:212bf] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x108f0c600, pid: 47093 <App element pid: 47093>
+  Window (Main), 0x108f4d620 <AX element pid: 47093, elementOrHash.elementID: 4454733632.4>
+    Other, 0x108e2f3a0 <AX element pid: 47093, elementOrHash.elementID: 4454704976.5>
+      Other, 0x108e249d0 <AX element pid: 47093, elementOrHash.elementID: 4454746112.6>
+        Other, 0x108e46620 <AX element pid: 47093, elementOrHash.elementID: 4444049264.7>
+          TextField, 0x108e30690, identifier: 'field', Keyboard Focused <AX element pid: 47093, elementOrHash.elementID: 4462794752.8>
+          StaticText, 0x108e45840, identifier: 'kb' <AX element pid: 47093, elementOrHash.elementID: 4454721168.9>
+  Window, 0x108e362f0 <AX element pid: 47093, elementOrHash.elementID: 4463147008.10>
+    Other, 0x108e469a0 <AX element pid: 47093, elementOrHash.elementID: 4445212816.12>
+      Other, 0x108e41a80 <AX element pid: 47093, elementOrHash.elementID: 4443201392.14>
+      Other, 0x108e43560 <AX element pid: 47093, elementOrHash.elementID: 4445214640.24>
+        Other, 0x108e45ba0, identifier: 'inputView' <AX element pid: 47093, elementOrHash.elementID: 4444287888.84>
+  Window, 0x108e24d30 <AX element pid: 47093, elementOrHash.elementID: 4446014976.11>
+    Other, 0x108f0d610 <AX element pid: 47093, elementOrHash.elementID: 4445124368.13>
+      Other, 0x108f1e1e0 <AX element pid: 47093, elementOrHash.elementID: 4445223072.15>
+        Other, 0x108f12800 <AX element pid: 47093, elementOrHash.elementID: 4454407536.85>
+          Other, 0x108f230b0 <AX element pid: 47093, elementOrHash.elementID: 4454935696.86>
+            Other, 0x108f4ac50 <AX element pid: 47093, elementOrHash.elementID: 4454927056.88>
+        Other, 0x108f5efd0 <AX element pid: 47093, elementOrHash.elementID: 4445162080.27>
+          Other, 0x108f07ad0 <AX element pid: 47093, elementOrHash.elementID: 4443248624.87>
+            RemotePlaceholder, 0x108f3b140, pid: 47690 <AX element pid: 47690, elementOrHash.elementID: 16720618935122566244.9999>
+        Other, 0x108d51d50 <AX element pid: 47093, elementOrHash.elementID: 4445076656.17>
+          Button, 0x108d4e1f0 <AX element pid: 47093, elementOrHash.elementID: 4445230928.19>
+            StaticText, 0x108d88ab0 <AX element pid: 47093, elementOrHash.elementID: 4445282048.22>
+          Button, 0x108d4e420, identifier: 'dictation' <AX element pid: 47093, elementOrHash.elementID: 4445297600.20>
+            StaticText, 0x108d54fb0 <AX element pid: 47093, elementOrHash.elementID: 4445299872.23>
+          Button, 0x108d15430, identifier: 'dictation' <AX element pid: 47093, elementOrHash.elementID: 4445297600.20>
+            StaticText, 0x108d15d20 <AX element pid: 47093, elementOrHash.elementID: 4445299872.23>
+2026-12-31 22:56:43.179 Df TestHost[47093:212c0] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:56:43.266 Df TestHost[47093:212c0] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:56:43.362 Df TestHost[47093:2046d] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-31 22:56:43.541 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}:14280] from originat
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2026-12-31 22:56:43.541 Df runningboardd[12577:211a0] [com.apple.runningboard:ttl] Assertion 12577-12572-3972 (target:[xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}:14280]) will be
+2026-12-31 22:56:43.542 Df runningboardd[12577:211bc] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.Unity2
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2026-12-31 22:56:43.542 Df runningboardd[12577:211bc] [com.apple.runningboard:ttl] Assertion 12577-12572-3973 (target:[xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.U
+2026-12-31 22:56:43.542 Df TestHost[47093:20201] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-31 22:56:43.554 Df runningboardd[12577:211c7] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}: running-active (role: Use
+    <RBSProcessEndowmentInfo| namespace:com.apple.boardservices.endpoint-injection env:(null) payload: 8118936623581136056>
+)})
+2026-12-31 22:56:43.556 Df runningboardd[12577:211bc] [com.apple.runningboard:ttl] Invalidating assertion 12577-12572-3972 (target:[xpcservice<com.apple.MercuryPoster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 126936722}[uuid:EF9715AD-D6D4-4675-3FB8-71710A818AE7]{definition:com.apple.MercuryPoster[extension][client]}:14
+2026-12-31 22:56:43.556 Df runningboardd[12577:211c7] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.UnityPosterApp.Unity2025Pos
+    <RBSProcessEndowmentInfo| namespace:com.apple.boardservices.endpoint-injection env:(null) payload: 8118936623581136056>
+)})
+2026-12-31 22:56:43.557 Df runningboardd[12577:211bc] [com.apple.runningboard:ttl] Invalidating assertion 12577-12572-3973 (target:[xpcservice<com.apple.Posters.UnityPosterApp.Unity2025Poster([osservice<com.apple.PosterBoard>:12702])>{vt hash: 159390857}[uuid:4DB68C91-498A-92BE-04DB-B5289242DC1B]{definition:com.apple.Posters.Uni
