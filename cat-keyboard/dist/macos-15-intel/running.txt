@@ -1,0 +1,2 @@
+33732	0	com.almseby.catkeyboard.keyboard
+33619	0	UIKitApplication:com.almseby.catkeyboard[5db9][rb-legacy]
