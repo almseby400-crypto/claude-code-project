@@ -1,69 +1,69 @@
-    t =   106.93s     Find the Target Application 'com.almseby.testhost'
-    t =   107.12s     Check for interrupting elements affecting "TestHost" Application
-    t =   107.22s     Synthesize event
-    t =   107.23s         Find the Target Application 'com.almseby.testhost'
-    t =   107.30s         Find the Target Application 'com.almseby.testhost'
-    t =   107.41s         Find the Target Application 'com.almseby.testhost'
-    t =   107.90s     Wait for com.almseby.testhost to idle
-    t =   115.67s Added attachment named 'rest-tota'
-    t =   115.68s Press Target Application 'com.almseby.testhost'[0.00, 0.00] -> (75.0, 500.0) for 0.9 seconds
-    t =   115.68s     Wait for com.almseby.testhost to idle
-    t =   115.69s     Find the Target Application 'com.almseby.testhost'
-    t =   115.90s     Check for interrupting elements affecting "TestHost" Application
-    t =   116.04s     Synthesize event
-    t =   116.06s         Find the Target Application 'com.almseby.testhost'
-    t =   116.15s         Find the Target Application 'com.almseby.testhost'
-    t =   116.31s         Find the Target Application 'com.almseby.testhost'
-    t =   117.58s     Wait for com.almseby.testhost to idle
-    t =   119.71s Added attachment named 'choices-tota'
-    t =   119.71s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (329.1, 663.0)
-    t =   119.71s     Wait for com.almseby.testhost to idle
-    t =   119.72s     Find the Target Application 'com.almseby.testhost'
-    t =   119.96s     Check for interrupting elements affecting "TestHost" Application
-    t =   120.11s     Synthesize event
-    t =   120.13s         Find the Target Application 'com.almseby.testhost'
-    t =   120.31s         Find the Target Application 'com.almseby.testhost'
-    t =   120.50s         Find the Target Application 'com.almseby.testhost'
-    t =   121.11s     Wait for com.almseby.testhost to idle
-    t =   123.13s Find the "kb" StaticText
-    t =   124.06s Find the "kb" StaticText
-UITEST chosen on keyboard: 335.0 to 354.0
-    t =   124.87s Added attachment named 'choices-small-tota'
-/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:82: error: -[UITests.UITests test4RestAndChoices] : XCTAssertEqualWithAccuracy failed: ("-19.0") is not equal to ("77.0") +/- ("1.0")
-    t =   124.89s Open com.almseby.catkeyboard
-    t =   124.89s     Activate com.almseby.catkeyboard
-    t =   128.91s         Wait for com.almseby.catkeyboard to idle
-    t =   130.94s Find the "صغير" Button
-    t =   132.04s Added attachment named 'app-after-tota'
-    t =   132.04s Pressing Home button
-    t =   133.54s Open com.almseby.testhost
-    t =   133.55s     Activate com.almseby.testhost
-    t =   137.24s         Wait for com.almseby.testhost to idle
-    t =   137.26s Waiting 30.0s for "field" TextField to exist
-    t =   138.27s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
-    t =   138.28s         Checking existence of `"field" TextField`
-    t =   139.22s Tap "field" TextField
-    t =   139.22s     Wait for com.almseby.testhost to idle
-    t =   139.23s     Find the "field" TextField
-    t =   139.26s     Check for interrupting elements affecting "field" TextField
-    t =   139.37s     Synthesize event
-    t =   140.20s     Wait for com.almseby.testhost to idle
-    t =   141.85s Find the "kb" StaticText
-    t =   143.07s Find the "kb" StaticText
-    t =   143.45s Tear Down
-Test Case '-[UITests.UITests test4RestAndChoices]' failed (144.782 seconds).
-Test Suite 'UITests' failed at 2026-12-31 20:22:26.131.
-	 Executed 4 tests, with 3 failures (0 unexpected) in 874.773 (874.783) seconds
-Test Suite 'UITests.xctest' failed at 2026-12-31 20:22:26.132.
-	 Executed 4 tests, with 3 failures (0 unexpected) in 874.773 (874.785) seconds
-Test Suite 'All tests' failed at 2026-12-31 20:22:26.134.
-	 Executed 4 tests, with 3 failures (0 unexpected) in 874.773 (874.788) seconds
-2026-12-31 20:24:11.251 xcodebuild[29405:87662] [MT] IDETestOperationsObserverDebug: 1003.391 elapsed -- Testing started completed.
-2026-12-31 20:24:11.251 xcodebuild[29405:87662] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-31 20:24:11.251 xcodebuild[29405:87662] [MT] IDETestOperationsObserverDebug: 1003.391 sec, +1003.391 sec -- end
+    t =   188.72s Find the "kb" StaticText
+    t =   189.41s Find the "kb" StaticText
+    t =   190.14s Find the "kb" StaticText
+    t =   190.77s Find the "kb" StaticText
+    t =   191.42s Find the "kb" StaticText
+    t =   192.07s Find the "kb" StaticText
+    t =   192.69s Find the "kb" StaticText
+    t =   193.45s Find the "kb" StaticText
+    t =   194.13s Find the "kb" StaticText
+    t =   194.81s Find the "kb" StaticText
+    t =   195.42s Find the "kb" StaticText
+    t =   196.05s Find the "kb" StaticText
+    t =   196.69s Find the "kb" StaticText
+    t =   197.36s Find the "kb" StaticText
+    t =   198.06s Find the "kb" StaticText
+    t =   198.66s Find the "kb" StaticText
+    t =   199.39s Find the "kb" StaticText
+    t =   200.15s Find the "kb" StaticText
+    t =   201.08s Find the "kb" StaticText
+    t =   202.08s Find the "kb" StaticText
+    t =   202.76s Find the "kb" StaticText
+    t =   203.42s Find the "kb" StaticText
+    t =   204.18s Find the "kb" StaticText
+    t =   204.85s Find the "kb" StaticText
+UITEST keyboard never came up
+    t =   206.28s Added attachment named 'never'
+UITEST chosen on keyboard: 0.0 to 0.0
+    t =   206.98s Added attachment named 'choices-small-tota'
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:84: error: -[UITests.UITests test4RestAndChoices] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("77.0") +/- ("1.0")
+    t =   206.99s Open com.almseby.catkeyboard
+    t =   206.99s     Activate com.almseby.catkeyboard
+    t =   207.29s         Wait for com.almseby.catkeyboard to idle
+    t =   209.32s Find the "صغير" Button
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:86: error: -[UITests.UITests test4RestAndChoices] : XCTAssertTrue failed - app follows the keyboard
+    t =   211.62s Added attachment named 'app-after-tota'
+    t =   211.63s Pressing Home button
+    t =   213.12s Open com.almseby.testhost
+    t =   213.12s     Activate com.almseby.testhost
+    t =   216.30s         Wait for com.almseby.testhost to idle
+    t =   216.33s Waiting 30.0s for "field" TextField to exist
+    t =   217.39s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
+    t =   217.39s         Checking existence of `"field" TextField`
+    t =   218.92s Tap "field" TextField
+    t =   218.92s     Wait for com.almseby.testhost to idle
+    t =   218.93s     Find the "field" TextField
+    t =   218.95s     Check for interrupting elements affecting "field" TextField
+    t =   219.01s     Synthesize event
+    t =   219.36s     Wait for com.almseby.testhost to idle
+    t =   221.70s Find the "kb" StaticText
+    t =   222.01s Find the "kb" StaticText
+    t =   224.12s Find the "kb" StaticText
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:87: error: -[UITests.UITests test4RestAndChoices] : XCTAssertEqualWithAccuracy failed: ("431.0") is not equal to ("0.0") +/- ("1.0")
+    t =   224.35s Tear Down
+Test Case '-[UITests.UITests test4RestAndChoices]' failed (225.725 seconds).
+Test Suite 'UITests' failed at 2026-12-31 20:59:44.039.
+	 Executed 4 tests, with 14 failures (0 unexpected) in 1068.665 (1068.772) seconds
+Test Suite 'UITests.xctest' failed at 2026-12-31 20:59:44.225.
+	 Executed 4 tests, with 14 failures (0 unexpected) in 1068.665 (1068.960) seconds
+Test Suite 'All tests' failed at 2026-12-31 20:59:44.240.
+	 Executed 4 tests, with 14 failures (0 unexpected) in 1068.665 (1068.977) seconds
+2026-12-31 21:01:36.719 xcodebuild[13282:46218] [MT] IDETestOperationsObserverDebug: 1233.091 elapsed -- Testing started completed.
+2026-12-31 21:01:36.721 xcodebuild[13282:46218] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 21:01:36.721 xcodebuild[13282:46218] [MT] IDETestOperationsObserverDebug: 1233.091 sec, +1233.091 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2026.12.31_20-07-12-+0000.xcresult
+	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2026.12.31_20-40-02-+0000.xcresult
 
 ** TEST FAILED **
 
