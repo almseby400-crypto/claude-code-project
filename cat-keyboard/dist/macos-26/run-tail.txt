@@ -1,0 +1,73 @@
+    t =   160.23s Tap "field" TextField
+    t =   160.23s     Wait for com.almseby.testhost to idle
+    t =   160.23s     Find the "field" TextField
+    t =   160.30s     Check for interrupting elements affecting "field" TextField
+    t =   160.34s     Synthesize event
+    t =   160.68s     Wait for com.almseby.testhost to idle
+    t =   163.00s Find the "kb" StaticText
+    t =   163.07s Find the "kb" StaticText
+    t =   163.13s Open com.almseby.testhost
+    t =   163.13s     Launch com.almseby.testhost
+    t =   163.13s         Terminate com.almseby.testhost:47547
+2026-12-31 23:38:57.855 xcodebuild[17867:56240] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 23:38:57.855 xcodebuild[17867:56240] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   165.21s         Setting up automation session
+    t =   166.84s         Wait for com.almseby.testhost to idle
+    t =   168.14s Open com.almseby.testhost
+    t =   168.14s     Activate com.almseby.testhost
+    t =   168.16s         Wait for com.almseby.testhost to idle
+    t =   168.18s Waiting 30.0s for "field" TextField to exist
+    t =   169.21s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
+    t =   169.21s         Checking existence of `"field" TextField`
+    t =   170.25s Tap "field" TextField
+    t =   170.25s     Wait for com.almseby.testhost to idle
+    t =   170.25s     Find the "field" TextField
+    t =   170.28s     Check for interrupting elements affecting "field" TextField
+    t =   170.33s     Synthesize event
+    t =   170.63s     Wait for com.almseby.testhost to idle
+    t =   172.91s Find the "kb" StaticText
+    t =   173.00s Find the "kb" StaticText
+    t =   173.06s Open com.almseby.testhost
+    t =   173.06s     Launch com.almseby.testhost
+    t =   173.06s         Terminate com.almseby.testhost:47974
+2026-12-31 23:39:07.752 xcodebuild[17867:56240] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 23:39:07.752 xcodebuild[17867:56240] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   174.98s         Setting up automation session
+    t =   176.52s         Wait for com.almseby.testhost to idle
+    t =   177.85s Open com.almseby.testhost
+    t =   177.85s     Activate com.almseby.testhost
+    t =   177.87s         Wait for com.almseby.testhost to idle
+    t =   177.88s Waiting 30.0s for "field" TextField to exist
+    t =   178.91s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
+    t =   178.91s         Checking existence of `"field" TextField`
+    t =   179.95s Tap "field" TextField
+    t =   179.95s     Wait for com.almseby.testhost to idle
+    t =   179.95s     Find the "field" TextField
+    t =   179.97s     Check for interrupting elements affecting "field" TextField
+    t =   180.01s     Synthesize event
+    t =   180.32s     Wait for com.almseby.testhost to idle
+    t =   182.60s Find the "kb" StaticText
+    t =   182.66s Find the "kb" StaticText
+UITEST first open ours: ["0.1", "0.1", "0.1", "0.1", "0.1", "0.1", "0.1", "0.1"]
+UITEST first open control: ["FALLBACK(782 92 402)", "0.0", "0.0", "0.1", "0.0", "0.1", "0.1", "0.1"]
+    t =   182.73s Tear Down
+Test Case '-[UITests.UITests test5FirstOpen]' passed (183.062 seconds).
+Test Suite 'UITests' passed at 2026-12-31 23:39:16.718.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 690.093 (690.103) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-31 23:39:16.721.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 690.093 (690.107) seconds
+Test Suite 'All tests' passed at 2026-12-31 23:39:16.721.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 690.093 (690.112) seconds
+2026-12-31 23:39:56.679 xcodebuild[17867:56240] [MT] IDETestOperationsObserverDebug: 766.538 elapsed -- Testing started completed.
+2026-12-31 23:39:56.681 xcodebuild[17867:56240] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 23:39:56.681 xcodebuild[17867:56240] [MT] IDETestOperationsObserverDebug: 766.538 sec, +766.538 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2026.12.31_23-26-24-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+build/Build/Products:
+Release-iphoneos
+Release-iphonesimulator
