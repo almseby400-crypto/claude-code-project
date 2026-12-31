@@ -43,9 +43,10 @@ jobs:
           xcrun simctl spawn $ID defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
           xcrun simctl spawn $ID defaults write com.apple.keyboard.preferences KeyboardLastUsed $B.keyboard
           xcrun simctl shutdown $ID; xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b; xcrun simctl ui $ID appearance dark; sleep 60
+          (while true; do P=$(pgrep CatKeyboardExt | head -1 || true); if [ -n "$P" ]; then (vmmap --summary $P 2>/dev/null | grep -E '^Physical footprint' | tr -s ' ' | tr '\n' ' '; date +%T) >> foot.txt || true; fi; sleep 15; done) & FT=$!
           (while true; do ps -axo rss,command | grep CatKeyboardExt | grep -v grep >> mem.txt || true; sleep 4; done) & MEM=$!
           for n in 1 2 3 4; do xcodebuild -project CatKeyboard.xcodeproj -scheme Tests -configuration Debug -destination "id=$ID" -derivedDataPath build2 -parallel-testing-enabled NO test > run.log 2>&1 || true; grep -q 'Test Case .*started' run.log && break; echo "runner did not start, try $n" >> $D/env.txt; sleep 20; done
-          kill $MEM || true
+          kill $MEM $FT || true; cp foot.txt $D/footprint.txt || true
           xcrun simctl spawn $ID log show --last 25m --style compact --predicate 'eventMessage CONTAINS "catkeyboard.keyboard" AND (eventMessage CONTAINS[c] "exited" OR eventMessage CONTAINS[c] "terminat" OR eventMessage CONTAINS[c] "crash" OR eventMessage CONTAINS[c] "jetsam" OR eventMessage CONTAINS[c] "timed out" OR eventMessage CONTAINS[c] "failed")' 2>/dev/null | cut -c1-420 | head -60 > $D/system.txt || true
           tail -70 run.log | cut -c1-500 > $D/run-tail.txt
           ls build/Build/Products build/Build/Products/Debug-iphonesimulator >> $D/run-tail.txt || true
