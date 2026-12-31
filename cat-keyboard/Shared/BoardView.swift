@@ -68,12 +68,13 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
 
     func use(_ s: Settings) {
         settings = s; if mini.brain.kind != s.cat { mini.brain.setKind(s.cat) }
-        mini.brain.board = s.color; mini.isHidden = s.style != .small; paint(); setNeedsLayout()
+        mini.brain.board = s.color; mini.isHidden = s.style != .small; mini.size = Settings.sizes[wide ? 0 : s.size]; paint(); setNeedsLayout()
     }
 
-    static func height(landscape: Bool) -> CGFloat { landscape ? 194 : 262 }
+    static func height(landscape: Bool, _ s: Settings) -> CGFloat { landscape ? 194 : 262 + s.extra }
     private var wide: Bool { bounds.width > 500 }
-    private var top: CGFloat { wide ? 38 : 52 }
+    private var extra: CGFloat { wide ? 0 : settings.extra }
+    private var top: CGFloat { (wide ? 38 : 52) + extra }
 
     // MARK: keys
     private func rows() -> [[Key]] {
@@ -119,10 +120,11 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         super.layoutSubviews()
         if wide != builtWide { rebuild() }
         let W = bounds.width, m: CGFloat = 3.6, k = wide ? 1.35 : W / 390, gap: CGFloat = 6.1, pitch: CGFloat = wide ? 39 : 54, h: CGFloat = wide ? 32 : 42.7
+        mini.size = Settings.sizes[wide ? 0 : settings.size]
         if !mini.isHidden { mini.settle(in: bounds) }
         // on the suggestion row the cat takes one end and the words share the rest
-        let docked = !mini.isHidden && mini.frame.minY < top * 0.6, room: CGFloat = docked ? mini.frame.width + 9 : 0, leftSide = mini.center.x < W / 2
-        bar.frame = CGRect(x: leftSide ? room : 0, y: 0, width: W - room, height: top); bar.count = docked ? 2 : 3
+        let docked = !mini.isHidden && mini.frame.midY < top, room: CGFloat = docked ? mini.frame.width + 9 : 0, leftSide = mini.center.x < W / 2
+        bar.frame = CGRect(x: leftSide ? room : 0, y: extra, width: W - room, height: top - extra); bar.count = docked ? 2 : 3
         let columns = CGFloat(arabic && page == .letters ? 11 : 10), P = (W - 2 * m) / columns
         for (i, row) in caps.enumerated() {
             let y = top + CGFloat(i + 4 - caps.count) * pitch, left = m + gap / 2, right = W - m - gap / 2
@@ -138,7 +140,8 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
             var x = end && !first ? m : (W - u * CGFloat(mid.count)) / 2
             for c in mid { c.frame = CGRect(x: x + gap / 2, y: y, width: u - gap, height: h); x += u }
         }
-        emojiGrid?.frame = CGRect(x: 0, y: 6, width: W, height: top + 3 * pitch - 12)
+        let from: CGFloat = mini.isHidden ? 6 : top
+        emojiGrid?.frame = CGRect(x: 0, y: from, width: W, height: top + 3 * pitch - 6 - from)
     }
     func setDark(_ d: Bool) { if d != dark { dark = d; paint() } }
     private func paint() {

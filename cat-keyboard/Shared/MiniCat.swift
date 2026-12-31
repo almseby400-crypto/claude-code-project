@@ -2,8 +2,8 @@ import UIKit
 
 /// The small frameless cat that lives on the keyboard. Stroke or tap it, tap twice to swap Murhaf and Tota, hold and drag to move it.
 final class MiniCat: UIView {
-    static let size = CGSize(width: 55, height: 49)
-    let brain = CatBrain(pixels: 190, cached: 28)
+    var size = Settings.sizes[1] { didSet { if size != oldValue { brain.pixels = size.width > 100 ? 495 : 330; setNeedsDisplay() } } }
+    let brain = CatBrain(pixels: 330, cached: 18)
     var moved: (() -> Void)?
     var dark = false { didSet { if dark != oldValue { setNeedsDisplay() } } }
     private var link: CADisplayLink?, at = CGPoint.zero, rubbed: CGFloat = 0, grab = CGPoint.zero
@@ -32,7 +32,7 @@ final class MiniCat: UIView {
     @objc private func swap() { brain.setKind(1 - brain.kind); brain.pet() }
     @objc private func tap(_ g: UITapGestureRecognizer) {
         let p = g.location(in: self), nose = CGPoint(x: bounds.width * 0.42, y: bounds.height * 0.34)
-        if hypot(p.x - nose.x, p.y - nose.y) < 8 { brain.boop() } else { brain.pet() }
+        if hypot(p.x - nose.x, p.y - nose.y) < bounds.width * 0.14 { brain.boop() } else { brain.pet() }
     }
     @objc private func drag(_ g: UILongPressGestureRecognizer) {
         guard let s = superview else { return }
@@ -47,9 +47,9 @@ final class MiniCat: UIView {
     }
     /// Puts the cat where it was last left; first time, on the left of the suggestion row.
     func settle(in b: CGRect) {
-        let d = UserDefaults.standard, w = MiniCat.size.width / 2, h = MiniCat.size.height / 2
+        let d = UserDefaults.standard, w = size.width / 2, h = size.height / 2
         let x = d.object(forKey: "catX") as? Double ?? 0, y = d.object(forKey: "catY") as? Double ?? 0
-        transform = .identity; bounds = CGRect(origin: .zero, size: MiniCat.size)
+        transform = .identity; bounds = CGRect(origin: .zero, size: size)
         center = CGPoint(x: min(max(CGFloat(x) * b.width, w + 5), b.width - w - 5), y: min(max(CGFloat(y) * b.height, h + 1), b.height - h - 1))
     }
     override func touchesBegan(_ t: Set<UITouch>, with e: UIEvent?) { rubbed = 0; at = t.first?.location(in: self) ?? .zero }

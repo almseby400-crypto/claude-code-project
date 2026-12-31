@@ -26,11 +26,13 @@ struct HomeScreen: View {
                 title("القط")
                 Picker("القط", selection: $cat.settings.cat) { ForEach(0..<2, id: \.self) { Text(CatBrain.names[$0]).tag($0) } }.pickerStyle(.segmented)
                 title("مكانه")
-                Picker("مكانه", selection: $cat.settings.style) { Text("صغير بالكيبورد").tag(Settings.Style.small); Text("نافذة عائمة").tag(Settings.Style.floating) }.pickerStyle(.segmented)
+                Picker("مكانه", selection: $cat.settings.style) { Text("بالكيبورد").tag(Settings.Style.small); Text("نافذة عائمة").tag(Settings.Style.floating) }.pickerStyle(.segmented)
                 if cat.settings.style == .floating {
                     Button { cat.toggle() } label: { Text(cat.floating ? "رجّع القط للتطبيق" : "شغّل القط العائم").bold().frame(maxWidth: .infinity).padding(15).background(hot).foregroundColor(ink).cornerRadius(14) }
                     Text("اسحبه وين ما تبي وكبّره وصغّره بإصبعين. زر التشغيل في النافذة يمسح عليه، وأزرار التقديم تبدّل القط.").font(.subheadline)
                 } else {
+                    title("حجمه")
+                    Picker("حجمه", selection: $cat.settings.size) { Text("صغير").tag(0); Text("وسط").tag(1); Text("كبير").tag(2) }.pickerStyle(.segmented)
                     Text("يجلس فوق الحروف. امسح عليه، اضغطه مرتين يتبدل القط، واضغط مطوّل واسحبه يتحرك.").font(.subheadline)
                 }
                 }
@@ -81,7 +83,7 @@ struct KeysScreen: UIViewRepresentable {
     func makeUIView(context: Context) -> UIView {
         let v = UIView(), f = Field(frame: CGRect(x: 20, y: 90, width: 340, height: 44)), l = UILabel(frame: CGRect(x: 20, y: 150, width: 340, height: 200))
         v.backgroundColor = .systemBackground; f.borderStyle = .roundedRect; f.text = "مرحبا "; l.numberOfLines = 0; l.font = .systemFont(ofSize: 13); v.addSubview(f); v.addSubview(l)
-        var s = FloatingCat.shared.settings; s.cat = 1; s.color = 1; FloatingCat.shared.settings = s
+        var s = FloatingCat.shared.settings; s.cat = 1; s.color = 1; s.size = 2; FloatingCat.shared.settings = s
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             l.text = UITextInputMode.activeInputModes.map { Field.id($0) }.joined(separator: "\n"); f.becomeFirstResponder()
         }
@@ -92,9 +94,10 @@ struct KeysScreen: UIViewRepresentable {
 
 /// Build-time check: shows the keyboard itself and types on it.
 struct DemoScreen: View {
-    var body: some View { VStack { Spacer(); Demo().frame(height: BoardView.height(landscape: false)); Color.clear.frame(height: 40) }.background(Color(white: CommandLine.arguments.contains("-dark") ? 0.1 : 0.82).ignoresSafeArea()) }
+    var body: some View { VStack { Spacer(); Demo().frame(height: BoardView.height(landscape: false, Demo.choice)); Color.clear.frame(height: 40) }.background(Color(white: CommandLine.arguments.contains("-dark") ? 0.1 : 0.82).ignoresSafeArea()) }
 }
 struct Demo: UIViewRepresentable {
+    static let choice = Settings(cat: CommandLine.arguments.contains("-tota") ? 1 : 0, style: .small, color: CommandLine.arguments.contains("-pink") ? 1 : 0, size: CommandLine.arguments.contains("-tota") ? 1 : 2)
     final class Sink: BoardDelegate {
         var s = ""
         func insert(_ t: String) { s += t }
@@ -106,7 +109,7 @@ struct Demo: UIViewRepresentable {
     func makeCoordinator() -> Sink { Sink() }
     func makeUIView(context: Context) -> BoardView {
         let b = BoardView(); b.delegate = context.coordinator; b.setDark(CommandLine.arguments.contains("-dark"))
-        b.use(Settings(cat: CommandLine.arguments.contains("-tota") ? 1 : 0, style: .small, color: CommandLine.arguments.contains("-pink") ? 1 : 0)); b.mini.start()
+        b.use(Demo.choice); b.mini.start()
         let word = Array("السلام عليكم "); var i = 0
         Timer.scheduledTimer(withTimeInterval: 0.3, repeats: true) { _ in b.simulate(String(word[i % word.count])); i += 1 }
         return b

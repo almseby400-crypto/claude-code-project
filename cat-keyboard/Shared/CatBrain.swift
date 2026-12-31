@@ -23,7 +23,7 @@ final class CatBrain {
 
     /// Colour of the cat's little keyboard, an index into Theme.all.
     var board = min(4, max(0, UserDefaults.standard.integer(forKey: "color"))) { didSet { if board != oldValue { cache.removeAllObjects(); dirty = true } } }
-    private let pixels: CGFloat
+    var pixels: CGFloat { didSet { if pixels != oldValue { forgetPictures() } } }
     /// `pixels` is the longest side pictures are decoded at; the keyboard has little memory, so it asks for small ones.
     init(pixels: CGFloat = 660, cached: Int = 48) { self.pixels = pixels; cache.countLimit = cached }
     func forgetPictures() { cache.removeAllObjects(); dirty = true }
