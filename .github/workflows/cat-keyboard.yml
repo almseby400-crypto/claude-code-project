@@ -38,7 +38,8 @@ jobs:
           ID=$(xcrun simctl list devices available | awk '/^-- /{r=$0} /iPhone/ && !/Air|SE|e \(/{print r" "$0}' | sort -V -s -k3,3 | awk '{v=$3; if (v!=p) {l=$0}; p=v} END{print l}' | grep -oE '[0-9A-F-]{36}'); xcrun simctl list devices | grep $ID >> $D/env.txt
           xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
           xcrun simctl install $ID build/Build/Products/Release-iphonesimulator/CatKeyboard.app
-          xcrun simctl spawn $ID defaults write .GlobalPreferences AppleKeyboards -array $B.keyboard en_US@sw=QWERTY\;hw=Automatic
+          xcrun simctl install $ID build2/Build/Products/Debug-iphonesimulator/TestHost.app
+          xcrun simctl spawn $ID defaults write .GlobalPreferences AppleKeyboards -array $B.keyboard com.almseby.testhost.control en_US@sw=QWERTY\;hw=Automatic
           xcrun simctl spawn $ID defaults write .GlobalPreferences AppleKeyboardsExpanded -int 1
           xcrun simctl spawn $ID defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
           xcrun simctl spawn $ID defaults write com.apple.keyboard.preferences KeyboardLastUsed $B.keyboard

@@ -12,7 +12,7 @@ final class HostDelegate: UIResponder, UIApplicationDelegate {
 final class FieldController: UIViewController {
     final class Field: UITextField {
         static func id(_ m: UITextInputMode) -> String { m.responds(to: NSSelectorFromString("identifier")) ? (m.value(forKey: "identifier") as? String ?? "?") : "?" }
-        override var textInputMode: UITextInputMode? { UITextInputMode.activeInputModes.first { Field.id($0).contains("catkeyboard") } ?? super.textInputMode }
+        override var textInputMode: UITextInputMode? { UITextInputMode.activeInputModes.first { Field.id($0).contains(CommandLine.arguments.contains("-control") ? "testhost.control" : "catkeyboard") } ?? super.textInputMode }
     }
     private let field = Field(), info = UILabel()
     override func viewDidLoad() {
@@ -34,7 +34,7 @@ final class FakeTouch: UITouch { var p = CGPoint.zero; override func location(in
 
 final class BenchController: UIViewController, BoardDelegate {
     private let b = BoardView(), out = UITextView()
-    private var text = "", moves = 0, lines: [String] = [], bad = 0, link: CADisplayLink?, lastTick = 0.0, gap = 0.0, worst = 0.0, spent = 0.0, count = 0
+    private var text = "", moves = 0, lines: [String] = [], bad = 0, link: CADisplayLink?, lastTick = 0.0, gap = 0.0, worst = 0.0, spent = 0.0, count = 0, slowest = ""
     func insert(_ s: String) { text += s }
     func deleteBackward() { _ = text.popLast() }
     func moveCursor(_ n: Int) { moves += n }
@@ -55,14 +55,15 @@ final class BenchController: UIViewController, BoardDelegate {
         b.frame = CGRect(x: 0, y: view.bounds.height - 40 - h, width: view.bounds.width, height: h); b.layoutIfNeeded()
     }
     private func wait(_ s: Double) async { try? await Task.sleep(nanoseconds: UInt64(s * 1e9)) }
-    private func timed(_ f: () -> Void) { let t = CACurrentMediaTime(); f(); let d = CACurrentMediaTime() - t; worst = max(worst, d); spent += d; count += 1 }
-    private func down(_ k: KeyKind) -> FakeTouch { let t = FakeTouch(); guard let p = b.point(of: k) else { check("key \(k) exists", false); return t }; t.p = p; timed { b.touchesBegan([t], with: nil) }; return t }
+    private var doing = ""
+    private func timed(_ f: () -> Void) { let t = CACurrentMediaTime(); f(); let d = CACurrentMediaTime() - t; if d > worst { slowest = doing }; worst = max(worst, d); spent += d; count += 1 }
+    private func down(_ k: KeyKind) -> FakeTouch { doing = "\(k)"; let t = FakeTouch(); guard let p = b.point(of: k) else { check("key \(k) exists", false); return t }; t.p = p; timed { b.touchesBegan([t], with: nil) }; return t }
     private func up(_ t: FakeTouch) { timed { b.touchesEnded([t], with: nil) } }
     private func kind(_ c: Character) -> KeyKind { c == " " ? .space : .char(String(c)) }
     private func press(_ k: KeyKind, hold: Double = 0.03) async { let t = down(k); await wait(hold); up(t) }
     private func check(_ n: String, _ ok: Bool, _ more: String = "") { if !ok { bad += 1 }; let l = "\(ok ? "PASS" : "FAIL") \(n) \(more)"; lines.append(l); print("BENCH " + l); out.text = lines.joined(separator: "\n") }
     private func reset() { gap = 0; worst = 0; spent = 0; count = 0; text = "" }
-    private func speed(_ n: String) { let l = String(format: "INFO %@: key handling avg %.2f ms, worst %.1f ms, longest frame gap %.0f ms", n, spent / Double(max(1, count)) * 1000, worst * 1000, gap * 1000); lines.append(l); print("BENCH " + l) }
+    private func speed(_ n: String) { let l = String(format: "INFO %@: key handling avg %.2f ms, worst %.1f ms (%@), longest frame gap %.0f ms", n, spent / Double(max(1, count)) * 1000, worst * 1000, slowest, gap * 1000); lines.append(l); print("BENCH " + l) }
 
     @MainActor private func run() async {
         await wait(3)
@@ -82,6 +83,9 @@ final class BenchController: UIViewController, BoardDelegate {
                 await press(.char("ا")); let t = down(.space); await wait(h / 2); t.p.x += dx; b.touchesMoved([t], with: nil); await wait(h / 2); up(t); want += "ا "; await wait(0.5)
             }
             check("space held or smudged \(round)", text == want, "'\(text)'")
+            text = ""; for k in [KeyKind.space, .char("ا"), .space] { let t = down(k); await wait(0.05); timed { b.touchesCancelled([t], with: nil) }; await wait(0.5) }
+            check("taps iOS takes away \(round)", text == " ا ", "'\(text)'")
+            text = ""; let gone = down(.space); gone.p.y -= 160; b.touchesCancelled([gone], with: nil); check("a swipe away types nothing \(round)", text.isEmpty, "'\(text)'"); text = want
             moves = 0; let t = down(.space); await wait(0.65); b.touchesMoved([t], with: nil); for _ in 0..<5 { t.p.x += 12; b.touchesMoved([t], with: nil); await wait(0.02) }; up(t)
             check("space slides cursor \(round)", moves != 0 && text == want, "\(moves)")
             reset(); await press(.language)

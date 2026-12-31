@@ -42,7 +42,7 @@ targets:
           NSExtensionPointIdentifier: com.apple.keyboard-service
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
           NSExtensionAttributes:
-            IsASCIICapable: false
+            IsASCIICapable: true
             PrefersRightToLeft: true
             PrimaryLanguage: ar
             RequestsOpenAccess: false
@@ -55,6 +55,21 @@ targets:
     info: {path: TestHost/Info.plist, properties: {UILaunchScreen: {}, UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]}}
     settings:
       base: {PRODUCT_BUNDLE_IDENTIFIER: com.almseby.testhost, ASSETCATALOG_COMPILER_APPICON_NAME: ""}
+    dependencies: [{target: ControlExt}]
+  ControlExt:
+    type: app-extension
+    platform: iOS
+    sources: [Control]
+    info:
+      path: Control/Info.plist
+      properties:
+        CFBundleDisplayName: Control
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ControlController
+          NSExtensionAttributes: {IsASCIICapable: true, PrefersRightToLeft: true, PrimaryLanguage: ar, RequestsOpenAccess: false}
+    settings:
+      base: {PRODUCT_BUNDLE_IDENTIFIER: com.almseby.testhost.control, ASSETCATALOG_COMPILER_APPICON_NAME: ""}
   UITests:
     type: bundle.ui-testing
     platform: iOS

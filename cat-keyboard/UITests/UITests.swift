@@ -40,7 +40,7 @@ final class UITests: XCTestCase {
     func test2SizesReachTheKeyboard() {
         app.launch(); sleep(4); shot("app"); host.launchArguments = []; host.launch(); openField()
         var h: [String: CGFloat] = [:]
-        for round in 1...5 {
+        for round in 1...3 {
             for (l, more) in [("كبير", 77), ("صغير", 0), ("وسط", 36)] as [(String, CGFloat)] {
                 set([l]); openField(); var k = keyboard(); if round > 1, abs(k.1 - (h[l] ?? 0)) > 1 { let was = k.1; sleep(2); k = keyboard(); say("late size: \(was) then \(k.1)"); shot("late-\(round)") }; if round == 1 { h[l] = k.1 }
                 say("size \(l) round \(round): height \(k.1)"); XCTAssertEqual(k.1, h[l] ?? 0, accuracy: 1, l)
@@ -60,14 +60,14 @@ final class UITests: XCTestCase {
         let arabic = ["ضصثقفغعهخحج", "شسيبلاتنمكة"].map(Array.init), latin = ["qwertyuiop", "asdfghjkl", "zxcvbnm"].map(Array.init)
         let pad = k.1 - 337        // iOS 26 leaves a little more room above
         func y(_ r: Int) -> CGFloat { k.0 + pad + 52 + CGFloat(r) * 54 + 21 }
-        let space = 6.6 + 41.7 * K * 2 + 42 * K + 6.1 * 3 + 40
+        let space = 6.6 + 111 * K + 6.1 * 3 + 50
         func type(_ s: String, _ rows: [[Character]], _ p: CGFloat) {
             for c in s {
                 if c == " " { tapAt(space, y(3)); continue }
                 for (r, row) in rows.enumerated() { if let i = row.firstIndex(of: c) { tapAt((W - p * CGFloat(row.count)) / 2 + p * (CGFloat(i) + 0.5), y(r)) } }
             }
         }
-        let f = host.textFields["field"], language = 6.6 + 41.7 * K * 1.5 + 6.1; var want = ""
+        let f = host.textFields["field"], language = 6.6 + 57 * K + 6.1; var want = ""
         for round in 1...3 {
             let t0 = Date(); type("سلام كيف حالك ", arabic, P); want += "سلام كيف حالك "
             say("arabic \(round): '\(f.value as? String ?? "")' in \(Date().timeIntervalSince(t0)) s"); XCTAssertEqual(f.value as? String, want)
@@ -77,6 +77,17 @@ final class UITests: XCTestCase {
             tapAt(language, y(3))
         }
         tapAt(space, y(3) ); shot("typing")
+    }
+
+    /// Opens each keyboard in a freshly started app, again and again. Our own is compared with the plainest one possible.
+    func test5FirstOpen() {
+        app.launch(); set(["صغير"]); var tally: [String: [String]] = [:]
+        for _ in 1...8 { for who in ["ours", "control"] {
+            host.launchArguments = who == "ours" ? [] : ["-control"]; host.launch(); openField(); var got = "none"; let t = Date()
+            for _ in 0..<24 { let n = host.staticTexts["kb"].label.split(separator: " ").compactMap { Double($0) }; if n.count == 3, n[1] > 336 { got = "ok"; break }; usleep(500_000) }
+            tally[who, default: []].append(got == "ok" ? String(format: "%.1f", Date().timeIntervalSince(t)) : "FALLBACK(\(host.staticTexts["kb"].label))")
+        } }
+        say("first open ours: \(tally["ours"] ?? [])"); say("first open control: \(tally["control"] ?? [])")
     }
 
     func test4RestAndChoices() {

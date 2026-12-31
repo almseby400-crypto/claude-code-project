@@ -22,7 +22,7 @@ struct HomeScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Group {
-                CatStage().aspectRatio(660.0 / 592, contentMode: .fit).frame(maxWidth: 420).frame(maxWidth: .infinity)
+                CatStage().aspectRatio(660.0 / 592, contentMode: .fit).frame(maxWidth: 270).frame(maxWidth: .infinity)
                 title("القط")
                 Picker("القط", selection: $cat.settings.cat) { ForEach(0..<2, id: \.self) { Text(CatBrain.names[$0]).tag($0) } }.pickerStyle(.segmented)
                 title("مكانه")

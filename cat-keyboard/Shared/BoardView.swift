@@ -17,6 +17,18 @@ struct Key {
     static func ch(_ s: String, _ alts: [String] = []) -> Key { Key(.char(s), s, alts: alts) }
 }
 
+/// The iPhone's own key symbols, kept ready. They are fetched ahead on another thread, so the first tap on EN or shift never waits for them.
+enum Symbols {
+    private static let lock = NSLock()
+    private static var kept: [String: UIImage] = [:]
+    static func get(_ n: String) -> UIImage? {
+        lock.lock(); let k = kept[n]; lock.unlock(); if let k = k { return k }
+        guard let i = UIImage(systemName: n, withConfiguration: UIImage.SymbolConfiguration(pointSize: 19, weight: .regular)) else { return nil }
+        lock.lock(); kept[n] = i; lock.unlock(); return i
+    }
+    static func warm() { DispatchQueue.global(qos: .userInitiated).async { for n in ["shift", "shift.fill", "capslock.fill", "delete.left", "delete.right", "return", "return.right", "face.smiling.inverse", "face.smiling", "globe"] { _ = get(n) } } }
+}
+
 final class KeyCap: UIView {
     private(set) var key: Key
     let label = UILabel(), icon = UIImageView(), corner = UILabel()
@@ -29,8 +41,7 @@ final class KeyCap: UIView {
         icon.contentMode = .center
         let names: [KeyKind: [String]] = [.delete: [arabic ? "delete.right" : "delete.left"], .shift: ["shift"], .ret: arabic ? ["return.right", "arrow.turn.down.right"] : ["return"], .globe: ["globe"], .emoji: ["face.smiling.inverse", "face.smiling"]]
         if let list = names[k.kind] {
-            let conf = UIImage.SymbolConfiguration(pointSize: 19, weight: .regular)
-            icon.image = list.compactMap { UIImage(systemName: $0, withConfiguration: conf) }.first; label.text = nil
+            icon.image = list.lazy.compactMap { Symbols.get($0) }.first; label.text = nil
         }
         if k.kind == .language { label.font = .systemFont(ofSize: 16, weight: .medium) }
         if k.kind == .space { label.text = nil; corner.text = arabic ? "ع" : "EN"; corner.font = .systemFont(ofSize: 13); corner.textAlignment = .right }
@@ -64,7 +75,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     private var presses: [UITouch: Press] = [:]
 
     override init(frame: CGRect) {
-        super.init(frame: frame)
+        super.init(frame: frame); Symbols.warm()
         isMultipleTouchEnabled = true; backgroundColor = .clear; semanticContentAttribute = .forceLeftToRight
         bar.choose = { [weak self] w in self?.complete(w) }; addSubview(bar); addSubview(mini); mini.moved = { [weak self] in self?.setNeedsLayout() }; mini.held = { [weak self] in self?.showPanel() }
         mini.swapped = { [weak self] in guard let self = self else { return }; var s = self.settings; s.cat = 1 - s.cat; self.choose(s) }
@@ -120,14 +131,14 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         case .symbols:
             out = [plain("[]{}#%^*+="), plain("_\\|~<>€£¥•"), [Key(.numbers, arabic ? "١٢٣" : "123", fixed: 42.7)] + plain(arabic ? ".،؟!'" : ".,?!'") + [Key(.delete, "", fixed: 42.7)]]
         }
-        var last = [Key(page == .letters ? .numbers : .letters, page == .letters ? (arabic ? "١٢٣" : "123") : (arabic ? "أ ب ت" : "ABC"), fixed: 41.7)]
-        if page == .letters { last.append(Key(.language, arabic ? "EN" : "ع", fixed: 41.7)) }
-        if showsGlobe { last.append(Key(.globe, "", fixed: 41.7)) }
+        var last = [Key(page == .letters ? .numbers : .letters, page == .letters ? (arabic ? "١٢٣" : "123") : (arabic ? "أ ب ت" : "ABC"), fixed: 39)]
+        if page == .letters { last.append(Key(.language, arabic ? "EN" : "ع", fixed: 36)) }
+        if showsGlobe { last.append(Key(.globe, "", fixed: 36)) }
         if page == .emoji { last += [Key(.space, ""), Key(.delete, "", fixed: 42.7)] }
         else {
-            last += [Key(.emoji, "", fixed: 42), Key(.space, "")]
-            if arabic && page == .letters { last.append(Key(.char("\u{64B}"), "\u{25CC}\u{64B}", fixed: 41.7, alts: marks)) }
-            last.append(Key(.ret, "", fixed: page == .letters ? 74 : 90))
+            last += [Key(.emoji, "", fixed: 36), Key(.space, "")]
+            if arabic && page == .letters { last.append(Key(.char("\u{64B}"), "\u{25CC}\u{64B}", fixed: 34, alts: marks)) }
+            last.append(Key(.ret, "", fixed: page == .letters ? 62 : 90))
         }
         return out + [last]
     }
@@ -181,7 +192,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         for c in caps.flatMap({ $0 }) {
             color(c, on: false); c.label.textColor = ink; c.icon.tintColor = ink; c.corner.textColor = ink.withAlphaComponent(0.4)
             c.layer.shadowOpacity = dark ? 0 : 0.22; c.layer.shadowRadius = 0; c.layer.shadowOffset = CGSize(width: 0, height: 1)
-            if c.key.kind == .shift { c.icon.image = UIImage(systemName: shift == 2 ? "capslock.fill" : shift == 1 ? "shift.fill" : "shift", withConfiguration: UIImage.SymbolConfiguration(pointSize: 19)) }
+            if c.key.kind == .shift { c.icon.image = Symbols.get(shift == 2 ? "capslock.fill" : shift == 1 ? "shift.fill" : "shift") }
         }
         bubble.backgroundColor = dark ? UIColor(white: 0.42, alpha: 1) : .white; bar.setInk(ink)
     }
@@ -256,7 +267,9 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         }
     }
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { finish(p); endCursor(p) }; presses[t] = nil } }
-    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { p.done = true; p.slid = true; finish(p); endCursor(p); bubble.isHidden = true }; presses[t] = nil } }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { if !stays(t, p) { p.done = true }; p.slid = true; finish(p); endCursor(p); bubble.isHidden = true }; presses[t] = nil } }
+    /// iOS sometimes takes a tap away for a gesture of its own. A finger still resting on its key meant that key.
+    private func stays(_ t: UITouch, _ p: Press) -> Bool { !p.choosing && (p.cap?.frame.insetBy(dx: -8, dy: -8).contains(t.location(in: self)) ?? false) }
     private func endCursor(_ p: Press) { if p.cursorX != nil { p.cursorX = nil; if !p.slid { space() }; caps.flatMap { $0 }.forEach { $0.label.alpha = 1; $0.icon.alpha = 1 } } }
     private func setArabic(_ a: Bool) { arabic = a; UserDefaults.standard.set(a, forKey: "arabic"); page = .letters; shift = 0; rebuild(); autoShift(); refreshSuggestions() }
 
