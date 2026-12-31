@@ -1,2 +1,95 @@
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build/Logs/Test/Test-Tests-2026.12.31_18-00-59-+0000.xcresult
-** TEST EXECUTE FAILED **
+Test Case '-[UITests.UITests test1Bench]' started.
+UITEST DONE 0 failed
+UITEST PASS fast arabic 1 
+UITEST INFO arabic 1: key handling avg 0.91 ms, worst 12.8 ms, longest frame gap 322 ms
+UITEST PASS overlapping fingers 1 
+UITEST PASS space held or smudged 1 'ا ا ا ا ا ا ا '
+UITEST PASS space slides cursor 1 -6
+UITEST PASS english 1 Hello world i am here
+UITEST INFO english 1: key handling avg 3.54 ms, worst 78.5 ms, longest frame gap 122 ms
+UITEST PASS shift 1 Hello world i am hereK
+UITEST PASS back to arabic 1 
+UITEST PASS delete repeats 1 22 to 13
+UITEST PASS numbers, then letters again 1 
+UITEST PASS emoji and back 1 
+UITEST PASS size 0 1 262.0 (5.0, 1.0, 55.0, 49.0)
+UITEST PASS size 1 1 298.0 (5.0, 1.0, 95.0, 85.0)
+UITEST PASS size 2 1 339.0 (5.0, 1.0, 140.0, 126.0)
+UITEST PASS choices open 1 
+UITEST PASS choices close 1 
+UITEST PASS cat 0 rests after 4 s 1 idle2 then sleep1
+UITEST PASS cat 0 back to typing 1 key16
+UITEST PASS cat 1 rests after 4 s 1 idle3 then knit5
+UITEST PASS cat 1 back to typing 1 key16
+UITEST PASS fast arabic 2 
+UITEST INFO arabic 2: key handling avg 0.99 ms, worst 28.0 ms, longest frame gap 200 ms
+UITEST PASS overlapping fingers 2 
+UITEST PASS space held or smudged 2 'ا ا ا ا ا ا ا '
+UITEST PASS space slides cursor 2 -6
+UITEST PASS english 2 Hello world i am here
+UITEST INFO english 2: key handling avg 1.76 ms, worst 36.2 ms, longest frame gap 417 ms
+UITEST PASS shift 2 Hello world i am hereK
+UITEST PASS back to arabic 2 
+UITEST PASS delete repeats 2 22 to 13
+UITEST PASS numbers, then letters again 2 
+UITEST PASS emoji and back 2 
+UITEST PASS size 0 2 262.0 (5.0, 1.0, 55.0, 49.0)
+UITEST PASS size 1 2 298.0 (5.0, 1.0, 95.0, 85.0)
+UITEST PASS size 2 2 339.0 (5.0, 1.0, 140.0, 126.0)
+UITEST PASS choices open 2 
+UITEST PASS choices close 2 
+UITEST PASS cat 0 rests after 4 s 2 idle0 then sleep2
+UITEST PASS cat 0 back to typing 2 key16
+UITEST PASS cat 1 rests after 4 s 2 idle6 then knit5
+UITEST PASS cat 1 back to typing 2 key16
+UITEST PASS fast arabic 3 
+UITEST INFO arabic 3: key handling avg 0.89 ms, worst 11.3 ms, longest frame gap 231 ms
+UITEST PASS overlapping fingers 3 
+UITEST PASS space held or smudged 3 'ا ا ا ا ا ا ا '
+UITEST PASS space slides cursor 3 -6
+UITEST PASS english 3 Hello world i am here
+UITEST INFO english 3: key handling avg 1.90 ms, worst 36.1 ms, longest frame gap 139 ms
+UITEST PASS shift 3 Hello world i am hereK
+UITEST PASS back to arabic 3 
+UITEST PASS delete repeats 3 22 to 14
+UITEST PASS numbers, then letters again 3 
+UITEST PASS emoji and back 3 
+UITEST PASS size 0 3 262.0 (5.0, 1.0, 55.0, 49.0)
+UITEST PASS size 1 3 298.0 (5.0, 1.0, 95.0, 85.0)
+UITEST PASS size 2 3 339.0 (5.0, 1.0, 140.0, 126.0)
+UITEST PASS choices open 3 
+UITEST PASS choices close 3 
+UITEST PASS cat 0 rests after 4 s 3 blink4 then sleep1
+UITEST PASS cat 0 back to typing 3 key16
+UITEST PASS cat 1 rests after 4 s 3 idle5 then knit5
+UITEST PASS cat 1 back to typing 3 key16
+Test Case '-[UITests.UITests test1Bench]' passed (165.179 seconds).
+Test Case '-[UITests.UITests test2SizesReachTheKeyboard]' started.
+UITEST size كبير round 1: height 414.0
+UITEST size صغير round 1: height 337.0
+UITEST size وسط round 1: height 337.0
+UITEST size كبير round 2: height 414.0
+UITEST size صغير round 2: height 337.0
+UITEST size وسط round 2: height 373.0
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:38: error: -[UITests.UITests test2SizesReachTheKeyboard] : XCTAssertEqualWithAccuracy failed: ("373.0") is not equal to ("337.0") +/- ("1.0") - وسط
+UITEST size كبير round 3: height 414.0
+UITEST size صغير round 3: height 337.0
+UITEST size وسط round 3: height 373.0
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:38: error: -[UITests.UITests test2SizesReachTheKeyboard] : XCTAssertEqualWithAccuracy failed: ("373.0") is not equal to ("337.0") +/- ("1.0") - وسط
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:43: error: -[UITests.UITests test2SizesReachTheKeyboard] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("36.0") +/- ("1.0")
+UITEST after quick changes: 414.0
+Test Case '-[UITests.UITests test2SizesReachTheKeyboard]' failed (201.677 seconds).
+Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' started.
+UITEST arabic 1: 'سلام كيف حالك ' in 29.467504024505615 s
+UITEST english 1: 'سلام كيف حالك hello world '
+UITEST arabic 2: 'سلام كيف حالك hello world سلام كيف حالك ' in 25.153910040855408 s
+UITEST english 2: 'سلام كيف حالك hello world سلام كيف حالك hello world '
+Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' passed (163.697 seconds).
+Test Case '-[UITests.UITests test4RestAndChoices]' started.
+UITEST chosen on keyboard: 414.0 to 337.0
+UITEST chosen on keyboard: 414.0 to 337.0
+Test Case '-[UITests.UITests test4RestAndChoices]' passed (101.028 seconds).
+	 Executed 4 tests, with 3 failures (0 unexpected) in 631.580 (631.588) seconds
+	 Executed 4 tests, with 3 failures (0 unexpected) in 631.580 (631.594) seconds
+	 Executed 4 tests, with 3 failures (0 unexpected) in 631.580 (631.599) seconds
+** TEST FAILED **

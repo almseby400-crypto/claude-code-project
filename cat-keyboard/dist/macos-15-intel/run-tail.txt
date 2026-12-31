@@ -1,0 +1,81 @@
+    t =    70.06s         Setting up automation session
+    t =    74.67s         Wait for com.almseby.testhost to idle
+    t =    76.56s Open com.almseby.testhost
+    t =    76.57s     Activate com.almseby.testhost
+    t =    76.67s         Wait for com.almseby.testhost to idle
+    t =    76.68s Waiting 30.0s for "field" TextField to exist
+    t =    77.71s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
+    t =    77.71s         Checking existence of `"field" TextField`
+    t =    77.84s Tap "field" TextField
+    t =    77.84s     Wait for com.almseby.testhost to idle
+    t =    77.85s     Find the "field" TextField
+    t =    77.88s     Check for interrupting elements affecting "field" TextField
+    t =    77.94s     Synthesize event
+    t =    78.31s     Wait for com.almseby.testhost to idle
+    t =    82.59s Find the "kb" StaticText
+    t =    83.68s Find the "kb" StaticText
+    t =    84.81s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (201.0, 664.0)
+    t =    84.81s     Wait for com.almseby.testhost to idle
+    t =    84.82s     Find the Target Application 'com.almseby.testhost'
+    t =    85.07s     Check for interrupting elements affecting "TestHost" Application
+    t =    85.22s     Synthesize event
+    t =    85.25s         Find the Target Application 'com.almseby.testhost'
+    t =    85.49s         Find the Target Application 'com.almseby.testhost'
+    t =    85.62s         Find the Target Application 'com.almseby.testhost'
+    t =    86.10s     Wait for com.almseby.testhost to idle
+    t =    92.44s Added attachment named 'rest-tota'
+    t =    92.44s Press Target Application 'com.almseby.testhost'[0.00, 0.00] -> (75.0, 500.0) for 0.9 seconds
+    t =    92.44s     Wait for com.almseby.testhost to idle
+    t =    92.46s     Find the Target Application 'com.almseby.testhost'
+    t =    92.62s     Check for interrupting elements affecting "TestHost" Application
+    t =    92.83s     Synthesize event
+    t =    92.90s         Find the Target Application 'com.almseby.testhost'
+    t =    93.07s         Find the Target Application 'com.almseby.testhost'
+    t =    93.28s         Find the Target Application 'com.almseby.testhost'
+    t =    94.55s     Wait for com.almseby.testhost to idle
+    t =    95.94s Added attachment named 'choices-tota'
+    t =    95.94s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (329.1, 663.0)
+    t =    95.94s     Wait for com.almseby.testhost to idle
+    t =    95.95s     Find the Target Application 'com.almseby.testhost'
+    t =    96.22s     Check for interrupting elements affecting "TestHost" Application
+    t =    96.34s     Synthesize event
+    t =    96.41s         Find the Target Application 'com.almseby.testhost'
+    t =    96.48s         Find the Target Application 'com.almseby.testhost'
+    t =    96.58s         Find the Target Application 'com.almseby.testhost'
+    t =    97.22s     Wait for com.almseby.testhost to idle
+    t =    99.24s Find the "kb" StaticText
+UITEST chosen on keyboard: 414.0 to 337.0
+    t =    99.78s Added attachment named 'choices-small-tota'
+    t =    99.82s Tear Down
+Test Case '-[UITests.UITests test4RestAndChoices]' passed (101.028 seconds).
+Test Suite 'UITests' failed at 2026-12-31 18:34:29.305.
+	 Executed 4 tests, with 3 failures (0 unexpected) in 631.580 (631.588) seconds
+Test Suite 'UITests.xctest' failed at 2026-12-31 18:34:29.307.
+	 Executed 4 tests, with 3 failures (0 unexpected) in 631.580 (631.594) seconds
+Test Suite 'All tests' failed at 2026-12-31 18:34:29.309.
+	 Executed 4 tests, with 3 failures (0 unexpected) in 631.580 (631.599) seconds
+2026-12-31 18:35:53.815 xcodebuild[23921:71036] [MT] IDETestOperationsObserverDebug: 781.812 elapsed -- Testing started completed.
+2026-12-31 18:35:53.816 xcodebuild[23921:71036] [MT] IDETestOperationsObserverDebug: 0.005 sec, +0.005 sec -- start
+2026-12-31 18:35:53.816 xcodebuild[23921:71036] [MT] IDETestOperationsObserverDebug: 781.812 sec, +781.807 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build/Logs/Test/Test-Tests-2026.12.31_18-22-22-+0000.xcresult
+
+Failing tests:
+	UITests.test2SizesReachTheKeyboard()
+	UITests.test2SizesReachTheKeyboard()
+
+** TEST FAILED **
+
+Testing started
+build/Build/Products:
+Debug-iphonesimulator
+Release-iphoneos
+Release-iphonesimulator
+Tests_iphonesimulator18.5-arm64-x86_64.xctestrun
+
+build/Build/Products/Debug-iphonesimulator:
+TestHost.app
+TestHost.swiftmodule
+UITests-Runner.app
+UITests.swiftmodule
