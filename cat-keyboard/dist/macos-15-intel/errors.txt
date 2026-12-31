@@ -1,2 +1,0 @@
-** BUILD FAILED **
-/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/Shared/BoardView.swift:74:54: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
