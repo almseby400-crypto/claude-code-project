@@ -16,7 +16,7 @@ struct HomeScreen: View {
     @State private var text = ""
     @FocusState private var focused: Bool
     private let ink = Color(red: 0.11, green: 0.1, blue: 0.13), hot = Color(red: 0.97, green: 0.66, blue: 0.24)
-    private let steps = ["اضغط \"افتح الإعدادات\"، ثم لوحات المفاتيح، وشغّل \"مرهف وتوته\". ما يحتاج الوصول الكامل.", "المس مربع التجربة هنا، واضغط الكرة الأرضية مطوّل واختر \"مرهف وتوته\". كذا الكيبورد يحفظ اختياراتك.", "كل ما غيرت شي هنا، افتح الكيبورد في مربع التجربة مرة وحدة عشان يوصله التغيير."]
+    private let steps = ["اضغط \"افتح الإعدادات\"، ثم لوحات المفاتيح، وشغّل \"CatKeyboard\". ما يحتاج الوصول الكامل.", "المس مربع التجربة هنا، واضغط الكرة الأرضية مطوّل واختر \"CatKeyboard\". كذا الكيبورد يحفظ اختياراتك.", "كل ما غيرت شي هنا، افتح الكيبورد في مربع التجربة مرة وحدة عشان يوصله التغيير."]
     private func title(_ t: String) -> some View { Text(t).font(.headline) }
     var body: some View {
         ScrollView {

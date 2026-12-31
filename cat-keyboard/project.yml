@@ -17,7 +17,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: مرهف وتوته
+        CFBundleDisplayName: CatKeyboard
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: ar
@@ -35,7 +35,7 @@ targets:
     info:
       path: Keyboard/Info.plist
       properties:
-        CFBundleDisplayName: مرهف وتوته
+        CFBundleDisplayName: CatKeyboard
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
