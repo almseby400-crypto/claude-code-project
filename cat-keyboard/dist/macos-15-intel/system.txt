@@ -1,0 +1,2 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-31 19:41:18.507 Df log[33909:0] [com.apple.log:] log run noninteractively, parent: 13917 (launchd_sim), args: 'log' 'show' '--last' '25m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "catkeyboard.keyboard" AND (eventMessage CONTAINS[c] "exited" OR eventMessage CONTAINS[c] "terminat" OR event

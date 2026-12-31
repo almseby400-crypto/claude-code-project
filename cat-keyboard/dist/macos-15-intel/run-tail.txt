@@ -1,69 +1,69 @@
-    t =    69.49s         Wait for com.almseby.testhost to idle
-    t =    69.50s Waiting 30.0s for "field" TextField to exist
-    t =    70.51s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
-    t =    70.51s         Checking existence of `"field" TextField`
-    t =    70.55s Tap "field" TextField
-    t =    70.55s     Wait for com.almseby.testhost to idle
-    t =    70.56s     Find the "field" TextField
-    t =    70.58s     Check for interrupting elements affecting "field" TextField
-    t =    70.61s     Synthesize event
-    t =    70.93s     Wait for com.almseby.testhost to idle
-    t =    72.81s Find the "kb" StaticText
-    t =    73.41s Find the "kb" StaticText
-    t =    73.97s Find the "kb" StaticText
-    t =    74.53s Find the "kb" StaticText
-    t =    75.09s Find the "kb" StaticText
-    t =    76.07s Find the "kb" StaticText
-    t =    77.00s Find the "kb" StaticText
-UITEST keyboard took 4.291136026382446 s to come up
-    t =    77.10s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (201.0, 647.0)
-    t =    77.11s     Wait for com.almseby.testhost to idle
-    t =    77.12s     Find the Target Application 'com.almseby.testhost'
-    t =    77.22s     Check for interrupting elements affecting "TestHost" Application
-    t =    77.32s     Synthesize event
-    t =    77.34s         Find the Target Application 'com.almseby.testhost'
-    t =    77.41s         Find the Target Application 'com.almseby.testhost'
-    t =    77.48s         Find the Target Application 'com.almseby.testhost'
-    t =    77.91s     Wait for com.almseby.testhost to idle
-    t =    84.30s Added attachment named 'rest-tota'
-    t =    84.30s Press Target Application 'com.almseby.testhost'[0.00, 0.00] -> (75.0, 483.0) for 0.9 seconds
-    t =    84.30s     Wait for com.almseby.testhost to idle
-    t =    84.31s     Find the Target Application 'com.almseby.testhost'
-    t =    84.40s     Check for interrupting elements affecting "TestHost" Application
-    t =    84.49s     Synthesize event
-    t =    84.50s         Find the Target Application 'com.almseby.testhost'
-    t =    84.56s         Find the Target Application 'com.almseby.testhost'
-    t =    84.68s         Find the Target Application 'com.almseby.testhost'
-    t =    85.91s     Wait for com.almseby.testhost to idle
-    t =    87.28s Added attachment named 'choices-tota'
-    t =    87.28s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (329.1, 646.0)
-    t =    87.28s     Wait for com.almseby.testhost to idle
-    t =    87.29s     Find the Target Application 'com.almseby.testhost'
-    t =    87.39s     Check for interrupting elements affecting "TestHost" Application
-    t =    87.48s     Synthesize event
-    t =    87.50s         Find the Target Application 'com.almseby.testhost'
-    t =    87.54s         Find the Target Application 'com.almseby.testhost'
-    t =    87.59s         Find the Target Application 'com.almseby.testhost'
-    t =    87.96s     Wait for com.almseby.testhost to idle
-    t =    89.97s Find the "kb" StaticText
-    t =    90.88s Find the "kb" StaticText
-UITEST chosen on keyboard: 431.0 to 431.0
-    t =    91.60s Added attachment named 'choices-small-tota'
-/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:81: error: -[UITests.UITests test4RestAndChoices] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("77.0") +/- ("1.0")
-    t =    91.63s Tear Down
-Test Case '-[UITests.UITests test4RestAndChoices]' failed (92.162 seconds).
-Test Suite 'UITests' failed at 2026-12-31 19:14:57.345.
-	 Executed 4 tests, with 5 failures (0 unexpected) in 870.826 (870.833) seconds
-Test Suite 'UITests.xctest' failed at 2026-12-31 19:14:57.348.
-	 Executed 4 tests, with 5 failures (0 unexpected) in 870.826 (870.837) seconds
-Test Suite 'All tests' failed at 2026-12-31 19:14:57.350.
-	 Executed 4 tests, with 5 failures (0 unexpected) in 870.826 (870.840) seconds
-2026-12-31 19:15:59.374 xcodebuild[14252:49205] [MT] IDETestOperationsObserverDebug: 1039.699 elapsed -- Testing started completed.
-2026-12-31 19:15:59.375 xcodebuild[14252:49205] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-31 19:15:59.375 xcodebuild[14252:49205] [MT] IDETestOperationsObserverDebug: 1039.699 sec, +1039.699 sec -- end
+Copy /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PkgInfo /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'UITests' from project 'CatKeyboard')
+    cd /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app
+
+Copy /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'UITests' from project 'CatKeyboard')
+    cd /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'UITests' from project 'CatKeyboard')
+    cd /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'UITests' from project 'CatKeyboard')
+    cd /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'UITests' from project 'CatKeyboard')
+    cd /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'UITests' from project 'CatKeyboard')
+    cd /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'UITests' from project 'CatKeyboard')
+    cd /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'UITests' from project 'CatKeyboard')
+    cd /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'UITests' from project 'CatKeyboard')
+    cd /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+CodeSign /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest (in target 'UITests' from project 'CatKeyboard')
+    cd /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest
+
+CodeSign /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app (in target 'UITests' from project 'CatKeyboard')
+    cd /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Build/Products/Debug-iphonesimulator/UITests-Runner.app: replacing existing signature
+
+2026-12-31 19:36:31.970627+0000 UITests-Runner[23780:71826] [Default] Running tests...
+2026-12-31 19:37:41.820288+0000 UITests-Runner[23780:71826] [Default] Failed to initialize for UI testing: Error Domain=XCTDaemonErrorDomain Code=18 "Timed out waiting for AX loaded notification" UserInfo={NSLocalizedDescription=Timed out waiting for AX loaded notification}
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2026.12.31_19-33-17-+0000.xcresult
+
+2026-12-31 19:41:00.845 xcodebuild[16183:53277] [MT] IDETestOperationsObserverDebug: 370.962 elapsed -- Testing started completed.
+2026-12-31 19:41:00.847 xcodebuild[16183:53277] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 19:41:00.847 xcodebuild[16183:53277] [MT] IDETestOperationsObserverDebug: 370.962 sec, +370.962 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2026.12.31_18-57-23-+0000.xcresult
+	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2026.12.31_19-33-17-+0000.xcresult
+
+Testing failed:
+	UITests-Runner (23780) encountered an error (The test runner failed to initialize for UI testing. (Underlying Error: Timed out waiting for AX loaded notification))
 
 ** TEST FAILED **
 
