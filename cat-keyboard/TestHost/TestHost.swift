@@ -66,6 +66,9 @@ final class BenchController: UIViewController, BoardDelegate {
 
     @MainActor private func run() async {
         await wait(3)
+        for (t, ar, w) in [("انا", true, "أنا"), ("السل", true, "السلام"), ("hel", false, "help"), ("Wor", false, "Work")] {
+            let t0 = CACurrentMediaTime(), l = Words.starting(with: t, arabic: ar); check("words for \(t)", l.contains(w), "\(l) in \(Int((CACurrentMediaTime() - t0) * 1000)) ms")
+        }
         let ar = "السلام عليكم كيف حالك اليوم انا بخير "
         for round in 1...3 {
             reset(); for c in ar + ar { await press(kind(c)); await wait(0.03) }

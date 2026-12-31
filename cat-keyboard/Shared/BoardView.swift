@@ -342,7 +342,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     func point(of k: KeyKind) -> CGPoint? { layoutIfNeeded(); return caps.flatMap { $0 }.first { $0.key.kind == k }.map { CGPoint(x: $0.frame.midX, y: $0.frame.midY) } }
 }
 
-/// Three word suggestions above the keys, from the phone's own dictionary. Nothing typed is kept.
+/// Word suggestions above the keys. Nothing typed is kept.
 final class SuggestionBar: UIView {
     var choose: ((String) -> Void)?
     var count = 3 { didSet { if count != oldValue { setNeedsLayout() } } }
@@ -362,22 +362,18 @@ final class SuggestionBar: UIView {
         for (i, l) in lines.enumerated() { l.isHidden = i >= count - 1; l.frame = CGRect(x: CGFloat(i + 1) * w, y: bounds.height * 0.26, width: 1, height: bounds.height * 0.44) }
     }
     private static let desk = DispatchQueue(label: "cat.words", qos: .utility)
-    private static let checker = UITextChecker(), languages = UITextChecker.availableLanguages
-    private var ticket = 0
+    private var job: DispatchWorkItem?
     /// Looks words up on another thread once typing pauses for a moment; keys never wait for the dictionary.
     func update(word: String, arabic: Bool) {
         if arabic != self.arabic { self.arabic = arabic; setNeedsLayout() }
-        ticket += 1; let t = ticket
+        job?.cancel()
         guard word.count > 1 else { show([]); return }
-        SuggestionBar.desk.asyncAfter(deadline: .now() + 0.09) { [weak self] in
-            var wanted = false; DispatchQueue.main.sync { wanted = self?.ticket == t }
-            guard wanted, let lang = SuggestionBar.languages.first(where: { $0.hasPrefix(arabic ? "ar" : "en") }) else { return }
-            let r = NSRange(location: 0, length: (word as NSString).length), c = SuggestionBar.checker
-            var list = c.completions(forPartialWordRange: r, in: word, language: lang) ?? []
-            if list.isEmpty { list = c.guesses(forWordRange: r, in: word, language: lang) ?? [] }
-            var seen = Set<String>([word]); list = Array(list.filter { seen.insert($0).inserted }.prefix(3))
-            DispatchQueue.main.async { if let self = self, self.ticket == t { self.show(list) } }
+        var j: DispatchWorkItem?
+        j = DispatchWorkItem { [weak self] in
+            let list = Words.starting(with: word, arabic: arabic)
+            DispatchQueue.main.async { if let j = j, !j.isCancelled { self?.show(list) }; j = nil }
         }
+        job = j; SuggestionBar.desk.asyncAfter(deadline: .now() + 0.07, execute: j!)
     }
     private func show(_ list: [String]) {      // laid out in reading order: Arabic starts on the right
         UIView.performWithoutAnimation { for i in 0..<3 { let w = i < list.count ? list[i] : ""; if buttons[i].title(for: .normal) ?? "" != w { buttons[i].setTitle(w, for: .normal); buttons[i].layoutIfNeeded() } } }

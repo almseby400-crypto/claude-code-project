@@ -61,7 +61,7 @@ struct HomeScreen: View {
                 }
                 Button { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) } } label: { Text("افتح الإعدادات").bold().frame(maxWidth: .infinity).padding(14).background(ink).foregroundColor(.white).cornerRadius(14) }
                 Text("هنا في التطبيق: امسح على القط ينبسط، والمس خشمه، وإذا تركت الكتابة 4 ثواني مرهف ينام وتوته تخيط.").font(.subheadline)
-                Text("رسم القطط وحركاتها من مشروع KuroCat المفتوح المصدر برخصة MIT، معدّلة.").font(.footnote)
+                Text("رسم القطط وحركاتها من مشروع KuroCat المفتوح المصدر برخصة MIT، معدّلة. قوائم الكلمات من wordfreq برخصة CC BY-SA 4.0.").font(.footnote)
                 }
             }.foregroundColor(ink).padding(20)
         }
