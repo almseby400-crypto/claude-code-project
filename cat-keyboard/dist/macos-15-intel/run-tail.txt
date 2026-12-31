@@ -1,71 +1,71 @@
-    t =   179.69s     Find the Target Application 'com.almseby.testhost'
-    t =   179.78s     Check for interrupting elements affecting "TestHost" Application
-    t =   179.86s     Synthesize event
-    t =   179.87s         Find the Target Application 'com.almseby.testhost'
-    t =   179.97s         Find the Target Application 'com.almseby.testhost'
-    t =   180.07s         Find the Target Application 'com.almseby.testhost'
-    t =   180.45s     Wait for com.almseby.testhost to idle
-    t =   186.95s Added attachment named 'rest-tota'
-    t =   186.95s Press Target Application 'com.almseby.testhost'[0.00, 0.00] -> (75.0, 500.0) for 0.9 seconds
-    t =   186.95s     Wait for com.almseby.testhost to idle
-    t =   186.98s     Find the Target Application 'com.almseby.testhost'
-    t =   187.09s     Check for interrupting elements affecting "TestHost" Application
-    t =   187.20s     Synthesize event
-    t =   187.24s         Find the Target Application 'com.almseby.testhost'
-    t =   187.36s         Find the Target Application 'com.almseby.testhost'
-    t =   187.46s         Find the Target Application 'com.almseby.testhost'
-    t =   188.69s     Wait for com.almseby.testhost to idle
-    t =   190.26s Added attachment named 'choices-tota'
-    t =   190.26s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (329.1, 663.0)
-    t =   190.26s     Wait for com.almseby.testhost to idle
-    t =   190.27s     Find the Target Application 'com.almseby.testhost'
-    t =   190.39s     Check for interrupting elements affecting "TestHost" Application
-    t =   190.48s     Synthesize event
-    t =   190.49s         Find the Target Application 'com.almseby.testhost'
-    t =   190.54s         Find the Target Application 'com.almseby.testhost'
-    t =   190.62s         Find the Target Application 'com.almseby.testhost'
-    t =   191.02s     Wait for com.almseby.testhost to idle
-    t =   193.05s Find the "kb" StaticText
-    t =   194.63s Find the "kb" StaticText
-UITEST chosen on keyboard: 431.0 to 354.0
-    t =   195.24s Added attachment named 'choices-small-tota'
-    t =   195.24s Open com.almseby.catkeyboard
-    t =   195.25s     Activate com.almseby.catkeyboard
-    t =   195.45s         Wait for com.almseby.catkeyboard to idle
-    t =   197.52s Find the "صغير" Button
-    t =   198.64s Added attachment named 'app-after-tota'
-    t =   198.64s Pressing Home button
-    t =   200.21s Open com.almseby.testhost
-    t =   200.23s     Activate com.almseby.testhost
-    t =   203.04s         Wait for com.almseby.testhost to idle
-    t =   203.06s Waiting 30.0s for "field" TextField to exist
-    t =   204.15s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
-    t =   204.15s         Checking existence of `"field" TextField`
-    t =   205.63s Tap "field" TextField
-    t =   205.63s     Wait for com.almseby.testhost to idle
-    t =   205.63s     Find the "field" TextField
-    t =   205.65s     Check for interrupting elements affecting "field" TextField
-    t =   205.69s     Synthesize event
-    t =   206.04s     Wait for com.almseby.testhost to idle
-    t =   208.14s Find the "kb" StaticText
-    t =   208.27s Find the "kb" StaticText
-    t =   209.87s Find the "kb" StaticText
-    t =   210.03s Tear Down
-Test Case '-[UITests.UITests test4RestAndChoices]' passed (210.532 seconds).
-Test Suite 'UITests' passed at 2026-12-31 22:57:14.080.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 1010.455 (1010.466) seconds
-Test Suite 'UITests.xctest' passed at 2026-12-31 22:57:14.082.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 1010.455 (1010.468) seconds
-Test Suite 'All tests' passed at 2026-12-31 22:57:14.083.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 1010.455 (1010.470) seconds
-2026-12-31 22:58:31.741 xcodebuild[14417:50695] [MT] IDETestOperationsObserverDebug: 1231.221 elapsed -- Testing started completed.
-2026-12-31 22:58:31.742 xcodebuild[14417:50695] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-31 22:58:31.742 xcodebuild[14417:50695] [MT] IDETestOperationsObserverDebug: 1231.221 sec, +1231.221 sec -- end
+    t =   235.94s         Wait for com.almseby.testhost to idle
+    t =   235.95s Waiting 30.0s for "field" TextField to exist
+    t =   236.96s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
+    t =   236.97s         Checking existence of `"field" TextField`
+    t =   238.04s Tap "field" TextField
+    t =   238.04s     Wait for com.almseby.testhost to idle
+    t =   238.05s     Find the "field" TextField
+    t =   238.08s     Check for interrupting elements affecting "field" TextField
+    t =   238.11s     Synthesize event
+    t =   238.44s     Wait for com.almseby.testhost to idle
+    t =   241.42s Find the "kb" StaticText
+    t =   241.61s Find the "kb" StaticText
+    t =   241.73s Open com.almseby.testhost
+    t =   241.73s     Launch com.almseby.testhost
+    t =   241.73s         Terminate com.almseby.testhost:63379
+    t =   243.66s         Setting up automation session
+    t =   246.31s         Wait for com.almseby.testhost to idle
+    t =   248.14s Open com.almseby.testhost
+    t =   248.14s     Activate com.almseby.testhost
+    t =   248.17s         Wait for com.almseby.testhost to idle
+    t =   248.18s Waiting 30.0s for "field" TextField to exist
+    t =   249.19s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
+    t =   249.19s         Checking existence of `"field" TextField`
+    t =   250.24s Tap "field" TextField
+    t =   250.24s     Wait for com.almseby.testhost to idle
+    t =   250.24s     Find the "field" TextField
+    t =   250.29s     Check for interrupting elements affecting "field" TextField
+    t =   250.36s     Synthesize event
+    t =   250.69s     Wait for com.almseby.testhost to idle
+    t =   253.74s Find the "kb" StaticText
+    t =   253.90s Find the "kb" StaticText
+    t =   254.04s Open com.almseby.testhost
+    t =   254.04s     Launch com.almseby.testhost
+    t =   254.04s         Terminate com.almseby.testhost:64254
+    t =   255.73s         Setting up automation session
+    t =   259.25s         Wait for com.almseby.testhost to idle
+    t =   261.31s Open com.almseby.testhost
+    t =   261.31s     Activate com.almseby.testhost
+    t =   261.39s         Wait for com.almseby.testhost to idle
+    t =   261.40s Waiting 30.0s for "field" TextField to exist
+    t =   262.41s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
+    t =   262.41s         Checking existence of `"field" TextField`
+    t =   263.47s Tap "field" TextField
+    t =   263.47s     Wait for com.almseby.testhost to idle
+    t =   263.48s     Find the "field" TextField
+    t =   263.54s     Check for interrupting elements affecting "field" TextField
+    t =   263.60s     Synthesize event
+    t =   263.95s     Wait for com.almseby.testhost to idle
+    t =   266.75s Find the "kb" StaticText
+    t =   266.92s Find the "kb" StaticText
+UITEST first open ours: ["FALLBACK(539 335 402)", "0.1", "0.2", "0.3", "0.2", "0.1", "0.3", "0.1"]
+UITEST first open control: ["0.2", "0.2", "0.2", "0.1", "0.2", "0.1", "0.1", "0.1"]
+    t =   267.03s Tear Down
+Test Case '-[UITests.UITests test5FirstOpen]' passed (267.537 seconds).
+Test Suite 'UITests' failed at 2026-12-31 23:44:35.028.
+	 Executed 5 tests, with 4 failures (0 unexpected) in 1358.915 (1358.927) seconds
+Test Suite 'UITests.xctest' failed at 2026-12-31 23:44:35.029.
+	 Executed 5 tests, with 4 failures (0 unexpected) in 1358.915 (1358.929) seconds
+Test Suite 'All tests' failed at 2026-12-31 23:44:35.031.
+	 Executed 5 tests, with 4 failures (0 unexpected) in 1358.915 (1358.934) seconds
+2026-12-31 23:45:51.530 xcodebuild[18058:57148] [MT] IDETestOperationsObserverDebug: 1573.128 elapsed -- Testing started completed.
+2026-12-31 23:45:51.531 xcodebuild[18058:57148] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 23:45:51.531 xcodebuild[18058:57148] [MT] IDETestOperationsObserverDebug: 1573.128 sec, +1573.128 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2026.12.31_22-36-30-+0000.xcresult
+	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2026.12.31_23-17-46-+0000.xcresult
 
-** TEST SUCCEEDED **
+** TEST FAILED **
 
 Testing started
 build/Build/Products:
