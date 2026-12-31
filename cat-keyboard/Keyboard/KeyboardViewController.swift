@@ -19,7 +19,7 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
         let h = view.heightAnchor.constraint(equalToConstant: BoardView.height(landscape: false, board.settings)); h.priority = UILayoutPriority(999); h.isActive = true; height = h
     }
     override func viewWillAppear(_ a: Bool) {
-        super.viewWillAppear(a); Share.check(); CatLink.post("hello"); fitHeight(); refresh()
+        super.viewWillAppear(a); Share.check(); board.use(Settings.load()); CatLink.post("hello"); fitHeight(); refresh()
         board.open(for: textDocumentProxy.keyboardType ?? .default); board.mini.start()
     }
     override func viewDidAppear(_ a: Bool) {

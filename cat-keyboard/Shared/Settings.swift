@@ -27,20 +27,21 @@ struct Settings: Equatable {
 /// even when the other one is asleep in the background. Where iOS refuses that, the app answers the keyboard's hello with a plain signal.
 enum Share {
     private static let name = "com.almseby.catkeyboard.settings"
-    private static var token: Int32 = -1, heard: ((Settings) -> Void)?
+    private static var token: Int32 = -1, listeners: [(Settings) -> Void] = []
     private(set) static var blocked = false
     private static var mine: UInt64 {
         get { UInt64(max(0, UserDefaults.standard.integer(forKey: "stamp"))) }
         set { UserDefaults.standard.set(Int(newValue), forKey: "stamp") }
     }
     static func begin(app: Bool, _ f: @escaping (Settings) -> Void) {
-        heard = f
+        listeners.append(f)                       // iOS may keep several keyboards alive in one process; all of them must hear
+        if listeners.count > 1 { check(); return }
         if notify_register_dispatch(name, &token, DispatchQueue.main, { _ in check() }) != 0 { blocked = true }
         if app { CatLink.listen(["hello"]) { _ in CatLink.post("set.\(Settings.load().code)") } }
         else { CatLink.listen(Settings.codes.map { "set.\($0)" }) { n in if blocked, let c = Int(n.dropFirst(4)) { take(Settings(code: c)) } } }
         check()
     }
-    private static func take(_ s: Settings) { s.save(); heard?(s) }
+    private static func take(_ s: Settings) { s.save(); listeners.forEach { $0(s) } }
     /// Compares notes; called whenever the app or the keyboard comes to the front.
     static func check() {
         var raw: UInt64 = 0
