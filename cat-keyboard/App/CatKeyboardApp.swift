@@ -3,7 +3,7 @@ import UIKit
 
 @main
 struct CatKeyboardApp: App {
-    var body: some Scene { WindowGroup { if CommandLine.arguments.contains("-demo") { DemoScreen() } else { HomeScreen() } } }
+    var body: some Scene { WindowGroup { if CommandLine.arguments.contains("-demo") { DemoScreen() } else if CommandLine.arguments.contains("-keys") { KeysScreen() } else { HomeScreen() } } }
 }
 
 struct CatStage: UIViewRepresentable {
@@ -49,7 +49,7 @@ struct HomeScreen: View {
                 }.padding(.vertical, 4)
                 }
                 Group {
-                if !cat.problem.isEmpty { Text(cat.problem).font(.subheadline) }
+                if cat.settings.style == .floating, !cat.problem.isEmpty { Text(cat.problem).font(.subheadline) }
                 TextField("جرب الكتابة هنا", text: $text).focused($focused).padding(14).background(Color.white).cornerRadius(14)
                 ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
                     HStack(alignment: .top, spacing: 10) {
@@ -70,6 +70,24 @@ struct HomeScreen: View {
             if CommandLine.arguments.contains("-tota") { cat.settings.cat = 1 }
         }
     }
+}
+
+/// Build-time check: opens the installed keyboard extension in a real text field and lists the keyboards iOS offers.
+struct KeysScreen: UIViewRepresentable {
+    final class Field: UITextField {
+        static func id(_ m: UITextInputMode) -> String { m.responds(to: NSSelectorFromString("identifier")) ? (m.value(forKey: "identifier") as? String ?? "?") : "?" }
+        override var textInputMode: UITextInputMode? { UITextInputMode.activeInputModes.first { Field.id($0).contains("catkeyboard") } ?? super.textInputMode }
+    }
+    func makeUIView(context: Context) -> UIView {
+        let v = UIView(), f = Field(frame: CGRect(x: 20, y: 90, width: 340, height: 44)), l = UILabel(frame: CGRect(x: 20, y: 150, width: 340, height: 200))
+        v.backgroundColor = .systemBackground; f.borderStyle = .roundedRect; f.text = "مرحبا "; l.numberOfLines = 0; l.font = .systemFont(ofSize: 13); v.addSubview(f); v.addSubview(l)
+        var s = FloatingCat.shared.settings; s.cat = 1; s.color = 1; FloatingCat.shared.settings = s
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            l.text = UITextInputMode.activeInputModes.map { Field.id($0) }.joined(separator: "\n"); f.becomeFirstResponder()
+        }
+        return v
+    }
+    func updateUIView(_ v: UIView, context: Context) {}
 }
 
 /// Build-time check: shows the keyboard itself and types on it.
