@@ -1,2 +1,114 @@
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2026.12.31_19-33-17-+0000.xcresult
+Test Case '-[UITests.UITests test1Bench]' started.
+UITEST DONE 0 failed
+UITEST PASS fast arabic 1 
+UITEST INFO arabic 1: key handling avg 2.14 ms, worst 80.4 ms, longest frame gap 190 ms
+UITEST PASS overlapping fingers 1 
+UITEST PASS space held or smudged 1 'ا ا ا ا ا ا ا '
+UITEST PASS space slides cursor 1 -6
+UITEST PASS english 1 Hello world i am here
+UITEST INFO english 1: key handling avg 3.06 ms, worst 89.1 ms, longest frame gap 255 ms
+UITEST PASS shift 1 Hello world i am hereK
+UITEST PASS back to arabic 1 
+UITEST PASS delete repeats 1 22 to 13
+UITEST PASS numbers, then letters again 1 
+UITEST PASS emoji and back 1 
+UITEST PASS size 0 1 262.0 (5.0, 1.0, 55.0, 49.0)
+UITEST PASS size 1 1 298.0 (5.0, 1.0, 95.0, 85.0)
+UITEST PASS size 2 1 339.0 (5.0, 1.0, 140.0, 126.0)
+UITEST PASS choices open 1 
+UITEST PASS choices close 1 
+UITEST PASS cat 0 rests after 4 s 1 idle3 then sleep1
+UITEST PASS cat 0 back to typing 1 key16
+UITEST PASS cat 1 rests after 4 s 1 idle7 then knit4
+UITEST PASS cat 1 back to typing 1 key16
+UITEST PASS fast arabic 2 
+UITEST INFO arabic 2: key handling avg 1.34 ms, worst 22.1 ms, longest frame gap 566 ms
+UITEST PASS overlapping fingers 2 
+UITEST PASS space held or smudged 2 'ا ا ا ا ا ا ا '
+UITEST PASS space slides cursor 2 -6
+UITEST PASS english 2 Hello world i am here
+UITEST INFO english 2: key handling avg 2.52 ms, worst 50.5 ms, longest frame gap 113 ms
+UITEST PASS shift 2 Hello world i am hereK
+UITEST PASS back to arabic 2 
+UITEST PASS delete repeats 2 22 to 15
+UITEST PASS numbers, then letters again 2 
+UITEST PASS emoji and back 2 
+UITEST PASS size 0 2 262.0 (5.0, 1.0, 55.0, 49.0)
+UITEST PASS size 1 2 298.0 (5.0, 1.0, 95.0, 85.0)
+UITEST PASS size 2 2 339.0 (5.0, 1.0, 140.0, 126.0)
+UITEST PASS choices open 2 
+UITEST PASS choices close 2 
+UITEST PASS cat 0 rests after 4 s 2 idle7 then sleep1
+UITEST PASS cat 0 back to typing 2 key16
+UITEST PASS cat 1 rests after 4 s 2 idle1 then knit4
+UITEST PASS cat 1 back to typing 2 key16
+UITEST PASS fast arabic 3 
+UITEST INFO arabic 3: key handling avg 1.45 ms, worst 25.9 ms, longest frame gap 255 ms
+UITEST PASS overlapping fingers 3 
+UITEST PASS space held or smudged 3 'ا ا ا ا ا ا ا '
+UITEST PASS space slides cursor 3 -6
+UITEST PASS english 3 Hello world i am here
+UITEST INFO english 3: key handling avg 2.24 ms, worst 44.7 ms, longest frame gap 163 ms
+UITEST PASS shift 3 Hello world i am hereK
+UITEST PASS back to arabic 3 
+UITEST PASS delete repeats 3 22 to 14
+UITEST PASS numbers, then letters again 3 
+UITEST PASS emoji and back 3 
+UITEST PASS size 0 3 262.0 (5.0, 1.0, 55.0, 49.0)
+UITEST PASS size 1 3 298.0 (5.0, 1.0, 95.0, 85.0)
+UITEST PASS size 2 3 339.0 (5.0, 1.0, 140.0, 126.0)
+UITEST PASS choices open 3 
+UITEST PASS choices close 3 
+UITEST PASS cat 0 rests after 4 s 3 idle5 then sleep1
+UITEST PASS cat 0 back to typing 3 key16
+UITEST PASS cat 1 rests after 4 s 3 idle1 then knit5
+UITEST PASS cat 1 back to typing 3 key16
+Test Case '-[UITests.UITests test1Bench]' passed (154.956 seconds).
+Test Case '-[UITests.UITests test2SizesReachTheKeyboard]' started.
+UITEST size كبير round 1: height 431.0
+UITEST size صغير round 1: height 354.0
+UITEST size وسط round 1: height 390.0
+UITEST late size: 390.0 then 431.0
+UITEST size كبير round 2: height 431.0
+UITEST keyboard never came up
+UITEST keyboard never came up
+UITEST late size: 0.0 then 0.0
+UITEST size صغير round 2: height 0.0
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:39: error: -[UITests.UITests test2SizesReachTheKeyboard] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("354.0") +/- ("1.0") - صغير
+UITEST size وسط round 2: height 390.0
+UITEST size كبير round 3: height 431.0
+UITEST size صغير round 3: height 354.0
+UITEST size وسط round 3: height 390.0
+UITEST size كبير round 4: height 431.0
+UITEST size صغير round 4: height 354.0
+UITEST size وسط round 4: height 390.0
+UITEST size كبير round 5: height 431.0
+UITEST size صغير round 5: height 354.0
+UITEST size وسط round 5: height 390.0
+UITEST colour وردي: (256.0, 618.0, 402.0)
+UITEST colour سماوي: (484.0, 390.0, 402.0)
+UITEST colour بنفسجي: (484.0, 390.0, 402.0)
+UITEST colour نعناعي: (484.0, 390.0, 402.0)
+UITEST after quick changes: 431.0
+Test Case '-[UITests.UITests test2SizesReachTheKeyboard]' failed (387.510 seconds).
+Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' started.
+UITEST keyboard took 4.657026052474976 s to come up
+UITEST arabic 1: 'سلام كيف حالك ' in 26.801092982292175 s
+UITEST english 1: 'سلام كيف حالك hello world '
+UITEST arabic 2: 'سلام كيف حالك hello world سلام كيف حالك ' in 22.772040009498596 s
+UITEST english 2: 'سلام كيف حالك hello world سلام كيف حالك hello world '
+UITEST arabic 3: 'سلام كيف حالك hello world سلام كيف حالك hello world سلام كيف حالك ' in 24.537155985832214 s
+UITEST english 3: 'سلام كيف حالك hello world سلام كيف حالك hello world سلام كيف حالك hello world '
+Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' passed (187.525 seconds).
+Test Case '-[UITests.UITests test4RestAndChoices]' started.
+UITEST keyboard took 5.613963007926941 s to come up
+UITEST chosen on keyboard: 335.0 to 354.0
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:82: error: -[UITests.UITests test4RestAndChoices] : XCTAssertEqualWithAccuracy failed: ("-19.0") is not equal to ("77.0") +/- ("1.0")
+UITEST keyboard took 5.4339280128479 s to come up
+UITEST chosen on keyboard: 335.0 to 354.0
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:82: error: -[UITests.UITests test4RestAndChoices] : XCTAssertEqualWithAccuracy failed: ("-19.0") is not equal to ("77.0") +/- ("1.0")
+Test Case '-[UITests.UITests test4RestAndChoices]' failed (144.782 seconds).
+	 Executed 4 tests, with 3 failures (0 unexpected) in 874.773 (874.783) seconds
+	 Executed 4 tests, with 3 failures (0 unexpected) in 874.773 (874.785) seconds
+	 Executed 4 tests, with 3 failures (0 unexpected) in 874.773 (874.788) seconds
 ** TEST FAILED **
