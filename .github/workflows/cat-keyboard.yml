@@ -19,7 +19,7 @@ jobs:
     defaults: {run: {working-directory: cat-keyboard}}
     steps:
       - uses: actions/checkout@v4
-      - run: export HOMEBREW_NO_AUTO_UPDATE=1; brew install xcodegen && xcodegen generate && mkdir -p dist/${{ matrix.os }} && rm -rf dist/${{ matrix.os }}/*
+      - run: curl -fsSL -o /tmp/x.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -qo /tmp/x.zip -d /tmp && /tmp/xcodegen/bin/xcodegen generate && mkdir -p dist/${{ matrix.os }} && rm -rf dist/${{ matrix.os }}/*
       - name: Build for iPhone
         run: |
           set -o pipefail
@@ -41,8 +41,10 @@ jobs:
           xcrun simctl spawn $ID defaults write com.apple.keyboard.preferences KeyboardLastUsed $B.keyboard
           xcrun simctl shutdown $ID; xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b; sleep 60
           (while true; do ps -axo rss,comm | grep CatKeyboardExt | grep -v grep >> mem.txt; sleep 4; done) & MEM=$!
-          xcodebuild -project CatKeyboard.xcodeproj -scheme Tests -destination "id=$ID" -derivedDataPath build -parallel-testing-enabled NO test-without-building > run.log 2>&1 || true
+          xcodebuild -project CatKeyboard.xcodeproj -scheme Tests -configuration Debug -destination "id=$ID" -derivedDataPath build -parallel-testing-enabled NO test > run.log 2>&1 || true
           kill $MEM || true
+          tail -70 run.log | cut -c1-500 > $D/run-tail.txt
+          ls build/Build/Products build/Build/Products/Debug-iphonesimulator >> $D/run-tail.txt || true
           grep -E 'UITEST|error:|Test Case|Executed|\*\*' run.log | cut -c1-400 > $D/tests.txt || true
           sort -n mem.txt | tail -1 > $D/memory.txt || true
           cp /tmp/catshots/*.jpg $D/ || true
