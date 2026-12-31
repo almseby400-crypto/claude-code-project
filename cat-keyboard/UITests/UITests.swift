@@ -35,7 +35,7 @@ final class UITests: XCTestCase {
         var h: [String: CGFloat] = [:]
         for round in 1...5 {
             for (l, more) in [("كبير", 77), ("صغير", 0), ("وسط", 36)] as [(String, CGFloat)] {
-                set([l]); openField(); var k = keyboard(); if round > 1, abs(k.1 - (h[l] ?? 0)) > 1 { let was = k.1; sleep(2); k = keyboard(); say("late size: \(was) then \(k.1)") } if round == 1 { h[l] = k.1 }
+                set([l]); openField(); var k = keyboard(); if round > 1, abs(k.1 - (h[l] ?? 0)) > 1 { let was = k.1; sleep(2); k = keyboard(); say("late size: \(was) then \(k.1)") }; if round == 1 { h[l] = k.1 }
                 say("size \(l) round \(round): height \(k.1)"); XCTAssertEqual(k.1, h[l] ?? 0, accuracy: 1, l)
                 if round == 1 { shot("size-\(["كبير": "large", "صغير": "small", "وسط": "medium"][l] ?? l)") }
                 _ = more
