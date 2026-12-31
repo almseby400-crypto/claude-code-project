@@ -1,0 +1,103 @@
+import UIKit
+
+/// Not part of the app he installs. Another app with a text field, and a bench that presses the keyboard's own touch code.
+@main
+final class HostDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ a: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let w = UIWindow(frame: UIScreen.main.bounds); w.rootViewController = CommandLine.arguments.contains("-bench") ? BenchController() : FieldController(); w.makeKeyAndVisible(); window = w; return true
+    }
+}
+
+final class FieldController: UIViewController {
+    final class Field: UITextField {
+        static func id(_ m: UITextInputMode) -> String { m.responds(to: NSSelectorFromString("identifier")) ? (m.value(forKey: "identifier") as? String ?? "?") : "?" }
+        override var textInputMode: UITextInputMode? { UITextInputMode.activeInputModes.first { Field.id($0).contains("catkeyboard") } ?? super.textInputMode }
+    }
+    private let field = Field(), info = UILabel()
+    override func viewDidLoad() {
+        super.viewDidLoad(); view.backgroundColor = .systemBackground
+        field.frame = CGRect(x: 20, y: 90, width: 340, height: 44); field.borderStyle = .roundedRect; field.accessibilityIdentifier = "field"; view.addSubview(field)
+        info.frame = CGRect(x: 20, y: 150, width: 340, height: 30); info.accessibilityIdentifier = "kb"; info.text = "none"; view.addSubview(info)
+        for n in [UIResponder.keyboardDidShowNotification, UIResponder.keyboardDidChangeFrameNotification] {
+            NotificationCenter.default.addObserver(forName: n, object: nil, queue: .main) { [weak self] x in
+                guard let r = x.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+                self?.info.text = "\(Int(r.minY.rounded())) \(Int(r.height.rounded())) \(Int(r.width.rounded()))"
+            }
+        }
+    }
+}
+
+final class FakeTouch: UITouch { var p = CGPoint.zero; override func location(in v: UIView?) -> CGPoint { p } }
+
+final class BenchController: UIViewController, BoardDelegate {
+    private let b = BoardView(), out = UITextView()
+    private var text = "", moves = 0, lines: [String] = [], bad = 0, link: CADisplayLink?, lastTick = 0.0, gap = 0.0, worst = 0.0, spent = 0.0, count = 0
+    func insert(_ s: String) { text += s }
+    func deleteBackward() { _ = text.popLast() }
+    func moveCursor(_ n: Int) { moves += n }
+    func nextKeyboard() {}
+    var textBefore: String { text }
+
+    override func viewDidLoad() {
+        super.viewDidLoad(); view.backgroundColor = UIColor(white: 0.82, alpha: 1)
+        out.frame = CGRect(x: 8, y: 60, width: view.bounds.width - 16, height: 330); out.isEditable = false; out.font = .systemFont(ofSize: 11); out.accessibilityIdentifier = "bench"; view.addSubview(out)
+        UserDefaults.standard.set(true, forKey: "arabic"); UserDefaults.standard.removeObject(forKey: "catX"); UserDefaults.standard.removeObject(forKey: "catY")
+        b.delegate = self; view.addSubview(b); size(2, cat: 0); b.mini.start()
+        link = CADisplayLink(target: self, selector: #selector(tick)); link?.add(to: .main, forMode: .common)
+        Task { @MainActor in await run() }
+    }
+    @objc private func tick() { let n = CACurrentMediaTime(); if lastTick > 0 { gap = max(gap, n - lastTick) }; lastTick = n }
+    private func size(_ n: Int, cat: Int) {
+        let s = Settings(cat: cat, color: cat, size: n); b.use(s); let h = BoardView.height(landscape: false, s)
+        b.frame = CGRect(x: 0, y: view.bounds.height - 40 - h, width: view.bounds.width, height: h); b.layoutIfNeeded()
+    }
+    private func wait(_ s: Double) async { try? await Task.sleep(nanoseconds: UInt64(s * 1e9)) }
+    private func timed(_ f: () -> Void) { let t = CACurrentMediaTime(); f(); let d = CACurrentMediaTime() - t; worst = max(worst, d); spent += d; count += 1 }
+    private func down(_ k: KeyKind) -> FakeTouch { let t = FakeTouch(); guard let p = b.point(of: k) else { check("key \(k) exists", false); return t }; t.p = p; timed { b.touchesBegan([t], with: nil) }; return t }
+    private func up(_ t: FakeTouch) { timed { b.touchesEnded([t], with: nil) } }
+    private func kind(_ c: Character) -> KeyKind { c == " " ? .space : .char(String(c)) }
+    private func press(_ k: KeyKind, hold: Double = 0.03) async { let t = down(k); await wait(hold); up(t) }
+    private func check(_ n: String, _ ok: Bool, _ more: String = "") { if !ok { bad += 1 }; let l = "\(ok ? "PASS" : "FAIL") \(n) \(more)"; lines.append(l); print("BENCH " + l); out.text = lines.joined(separator: "\n") }
+    private func reset() { gap = 0; worst = 0; spent = 0; count = 0; text = "" }
+    private func speed(_ n: String) { let l = String(format: "INFO %@: key handling avg %.2f ms, worst %.1f ms, longest frame gap %.0f ms", n, spent / Double(max(1, count)) * 1000, worst * 1000, gap * 1000); lines.append(l); print("BENCH " + l) }
+
+    @MainActor private func run() async {
+        await wait(3)
+        let ar = "السلام عليكم كيف حالك اليوم انا بخير "
+        for round in 1...3 {
+            reset(); for c in ar + ar { await press(kind(c)); await wait(0.03) }
+            check("fast arabic \(round)", text == ar + ar, text == ar + ar ? "" : text); speed("arabic \(round)")
+            reset(); var held: FakeTouch?                                    // the next finger lands before the last one lifts
+            for c in ar + ar { let t = down(kind(c)); await wait(0.02); if let h = held { up(h) }; held = t; await wait(0.03) }
+            if let h = held { up(h) }
+            check("overlapping fingers \(round)", text == ar + ar, text == ar + ar ? "" : text)
+            reset(); var want = ""
+            for (h, dx) in [(0.05, 0.0), (0.3, 0), (0.45, 0), (0.7, 0), (0.1, 30), (0.1, 60), (0.2, -80)] as [(Double, CGFloat)] {
+                await press(.char("ا")); let t = down(.space); await wait(h / 2); t.p.x += dx; b.touchesMoved([t], with: nil); await wait(h / 2); up(t); want += "ا "; await wait(0.5)
+            }
+            check("space held or smudged \(round)", text == want, "'\(text)'")
+            moves = 0; let t = down(.space); await wait(0.65); b.touchesMoved([t], with: nil); for _ in 0..<5 { t.p.x += 12; b.touchesMoved([t], with: nil); await wait(0.02) }; up(t)
+            check("space slides cursor \(round)", moves != 0 && text == want, "\(moves)")
+            reset(); await press(.language)
+            for c in "hello world i am here" { let k: KeyKind = b.point(of: kind(c)) != nil ? kind(c) : .char(String(c).uppercased()); await press(k); await wait(0.03) }
+            check("english \(round)", text == "Hello world i am here", text); speed("english \(round)")
+            await press(.shift); await press(.char("K")); check("shift \(round)", text.hasSuffix("K"), text)
+            await press(.language); check("back to arabic \(round)", b.point(of: .char("ض")) != nil)
+            let n = text.count; await press(.delete, hold: 1.2); check("delete repeats \(round)", text.count < n - 3, "\(n) to \(text.count)")
+            await press(.numbers); await press(.char("٥")); await press(.space); check("numbers, then letters again \(round)", text.hasSuffix("٥ ") && b.point(of: .char("ض")) != nil)
+            await press(.emoji); await wait(0.4); await press(.letters); check("emoji and back \(round)", b.point(of: .char("ض")) != nil)
+            for (z, h) in [(0, 262), (1, 298), (2, 339)] as [(Int, CGFloat)] {
+                size(z, cat: round % 2); let first = b.point(of: .char("ض"))?.y ?? 0, m = b.mini.frame
+                check("size \(z) \(round)", b.bounds.height == h && m.size == Settings.sizes[z] && m.maxY <= first - 21, "\(b.bounds.height) \(m)")
+            }
+            b.toggleChoices(); check("choices open \(round)", b.isChoosing); await wait(0.2); b.toggleChoices(); check("choices close \(round)", !b.isChoosing && b.point(of: .char("ض")) != nil)
+            for (cat, name) in [(0, "sleep"), (1, "knit")] {
+                size(2, cat: cat); await press(.char("ا")); await wait(3.5); let early = b.mini.brain.shown; await wait(1.0); let late = b.mini.brain.shown
+                check("cat \(cat) rests after 4 s \(round)", !early.hasPrefix(name) && late.hasPrefix(name), "\(early) then \(late)")
+                await wait(2); let t = down(.char("ا")); await wait(0.03); up(t); await wait(0.09); check("cat \(cat) back to typing \(round)", b.mini.brain.shown.hasPrefix("key"), b.mini.brain.shown)
+            }
+        }
+        out.text = (["DONE \(bad) failed"] + lines).joined(separator: "\n"); print("BENCH DONE \(bad) failed")
+    }
+}

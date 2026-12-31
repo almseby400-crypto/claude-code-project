@@ -1,0 +1,82 @@
+import XCTest
+
+/// Drives the installed app and the real keyboard extension with real touches, the way he uses them.
+final class UITests: XCTestCase {
+    private let app = XCUIApplication(bundleIdentifier: "com.almseby.catkeyboard"), host = XCUIApplication(bundleIdentifier: "com.almseby.testhost")
+    private func say(_ s: String) { print("UITEST " + s) }
+    private func shot(_ n: String) {
+        let i = XCUIScreen.main.screenshot(); try? i.image.jpegData(compressionQuality: 0.8)?.write(to: URL(fileURLWithPath: "/tmp/catshots/\(n).jpg"))
+        let a = XCTAttachment(screenshot: i); a.name = n; a.lifetime = .keepAlways; add(a)
+    }
+    /// top, height, width of the keyboard
+    private func keyboard() -> (CGFloat, CGFloat, CGFloat) {
+        for _ in 0..<20 {
+            let n = host.staticTexts["kb"].label.split(separator: " ").compactMap { Double($0) }
+            if n.count == 3, n[1] > 200 { return (n[0], n[1], n[2]) }
+            sleep(1)
+        }
+        return (0, 0, 0)
+    }
+    private func tapAt(_ x: CGFloat, _ y: CGFloat) { host.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)).tap() }
+    private func set(_ labels: [String]) { app.activate(); for l in labels { let b = app.buttons[l].firstMatch; XCTAssertTrue(b.waitForExistence(timeout: 20), l); b.tap() }; sleep(1); XCUIDevice.shared.press(.home); sleep(1) }
+    private func openField() { host.activate(); let f = host.textFields["field"]; XCTAssertTrue(f.waitForExistence(timeout: 30)); f.tap(); sleep(3) }
+
+    func test1Bench() {
+        host.launchArguments = ["-bench"]; host.launch()
+        let t = host.textViews["bench"]; XCTAssertTrue(t.waitForExistence(timeout: 30))
+        for i in 0..<300 { if (t.value as? String ?? "").hasPrefix("DONE") { break }; if i == 20 { shot("bench") }; sleep(1) }
+        let v = t.value as? String ?? ""; v.split(separator: "\n").forEach { say(String($0)) }
+        XCTAssertTrue(v.hasPrefix("DONE 0 "), "bench"); host.terminate()
+    }
+
+    func test2SizesReachTheKeyboard() {
+        app.launch(); sleep(4); shot("app"); host.launchArguments = []; host.launch(); openField()
+        var h: [String: CGFloat] = [:]
+        for round in 1...3 {
+            for (l, more) in [("كبير", 77), ("صغير", 0), ("وسط", 36)] as [(String, CGFloat)] {
+                set([l]); openField(); let k = keyboard(); if round == 1 { h[l] = k.1 }
+                say("size \(l) round \(round): height \(k.1)"); XCTAssertEqual(k.1, h[l] ?? 0, accuracy: 1, l)
+                if round == 1 { shot("size-\(["كبير": "large", "صغير": "small", "وسط": "medium"][l] ?? l)") }
+                _ = more
+            }
+        }
+        XCTAssertEqual((h["كبير"] ?? 0) - (h["صغير"] ?? 0), 77, accuracy: 1); XCTAssertEqual((h["وسط"] ?? 0) - (h["صغير"] ?? 0), 36, accuracy: 1)
+        // quick changes while the keyboard is asleep: the last one must win
+        set(["صغير", "كبير", "وسط", "كبير"]); openField(); say("after quick changes: \(keyboard().1)"); XCTAssertEqual(keyboard().1, h["كبير"] ?? 0, accuracy: 1)
+    }
+
+    func test3TypingOnTheRealKeyboard() {
+        app.launch(); set(["مرهف", "صغير"]); host.launchArguments = []; host.launch(); openField()
+        let k = keyboard(), W = k.2, K = W / 390, P = (W - 7.2) / 11, Q = (W - 7.2) / 10
+        let arabic = ["ضصثقفغعهخحج", "شسيبلاتنمكة"].map(Array.init), latin = ["qwertyuiop", "asdfghjkl", "zxcvbnm"].map(Array.init)
+        func y(_ r: Int) -> CGFloat { k.0 + 52 + CGFloat(r) * 54 + 21 }
+        let space = 6.6 + 41.7 * K * 2 + 42 * K + 6.1 * 3 + 40
+        func type(_ s: String, _ rows: [[Character]], _ p: CGFloat) {
+            for c in s {
+                if c == " " { tapAt(space, y(3)); continue }
+                for (r, row) in rows.enumerated() { if let i = row.firstIndex(of: c) { tapAt((W - p * CGFloat(row.count)) / 2 + p * (CGFloat(i) + 0.5), y(r)) } }
+            }
+        }
+        let f = host.textFields["field"], language = 6.6 + 41.7 * K * 1.5 + 6.1; var want = ""
+        for round in 1...2 {
+            let t0 = Date(); type("سلام كيف حالك ", arabic, P); want += "سلام كيف حالك "
+            say("arabic \(round): '\(f.value as? String ?? "")' in \(Date().timeIntervalSince(t0)) s"); XCTAssertEqual(f.value as? String, want)
+            tapAt(language, y(3)); if round == 1 { sleep(1); shot("english") }
+            type("hello world ", latin, Q); want += "hello world "
+            say("english \(round): '\(f.value as? String ?? "")'"); XCTAssertEqual((f.value as? String)?.lowercased(), want)
+            tapAt(language, y(3))
+        }
+        tapAt(space, y(3) ); shot("typing")
+    }
+
+    func test4RestAndChoices() {
+        for (cat, n) in [("مرهف", "murhaf"), ("توته", "tota")] {
+            app.launch(); set([cat, "كبير"]); host.launchArguments = []; host.launch(); openField(); let k = keyboard()
+            tapAt(k.2 / 2, k.0 + 129 + 54 + 21); sleep(6); shot("rest-\(n)")
+            host.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 75, dy: k.0 + 40)).press(forDuration: 0.9); sleep(1); shot("choices-\(n)")
+            // small, chosen on the keyboard itself
+            let top = k.0 + 129, seg = k.2 - 36; tapAt(18 + seg * 0.85, top + 74); sleep(2); let s = keyboard(); say("chosen on keyboard: \(k.1) to \(s.1)"); shot("choices-small-\(n)")
+            XCTAssertEqual(k.1 - s.1, 77, accuracy: 1)
+        }
+    }
+}

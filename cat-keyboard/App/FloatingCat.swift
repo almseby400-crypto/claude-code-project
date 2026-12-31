@@ -5,7 +5,8 @@ import UIKit
 /// Shows the cat in the app and, through Picture in Picture, in a window that floats over every other app.
 final class FloatingCat: NSObject, ObservableObject, AVPictureInPictureControllerDelegate, AVPictureInPictureSampleBufferPlaybackDelegate {
     static let shared = FloatingCat()
-    @Published var settings = Settings.load() { didSet { guard settings != oldValue else { return }; settings.save(); apply(); tellKeyboard() } }
+    @Published var settings = Settings.load() { didSet { guard settings != oldValue else { return }; apply(); if !adopting { Share.publish(settings) } } }
+    private var adopting = false
     var kind: Int { get { settings.cat } set { settings.cat = newValue } }
     private func apply() {
         if brain.kind != settings.cat { brain.setKind(settings.cat) }
@@ -78,9 +79,10 @@ final class FloatingCat: NSObject, ObservableObject, AVPictureInPictureControlle
     // MARK: signals from the keyboard
     private func listen() {
         CatLink.listen(CatLink.allNames) { [weak self] n in self?.heard(n) }
-        CatLink.listen([Settings.hello]) { [weak self] _ in self?.tellKeyboard() }
+        Share.begin(app: true) { [weak self] s in guard let self = self else { return }; self.adopting = true; self.settings = s; self.adopting = false }
+        if UserDefaults.standard.integer(forKey: "stamp") == 0 { Share.publish(settings) }
+        NotificationCenter.default.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { _ in Share.check() }
     }
-    func tellKeyboard() { settings.signals.forEach(CatLink.post) }
     private func heard(_ n: String) {
         if let k = CatLink.table[n] { brain.press(slot: k.slot, label: k.label) }
         else if n.hasPrefix("m"), let c = Int(n.dropFirst()) { brain.finger(c) }

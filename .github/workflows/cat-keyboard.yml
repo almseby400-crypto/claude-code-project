@@ -15,7 +15,7 @@ jobs:
   build:
     strategy: {fail-fast: false, matrix: {os: [macos-15-intel, macos-15, macos-26]}}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 80
     defaults: {run: {working-directory: cat-keyboard}}
     steps:
       - uses: actions/checkout@v4
@@ -26,25 +26,27 @@ jobs:
           xcodebuild -project CatKeyboard.xcodeproj -scheme CatKeyboard -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES CODE_SIGNING_ALLOWED=NO build > full.log 2>&1 || { grep -E 'error:|FAILED' full.log | sort -u | head -60 > dist/${{ matrix.os }}/errors.txt; exit 1; }
           mkdir Payload && cp -R build/Build/Products/Release-iphoneos/CatKeyboard.app Payload/
           zip -qry dist/${{ matrix.os }}/CatKeyboard.ipa Payload
-      - name: Screenshots in the simulator
+      - name: Test in the simulator
         continue-on-error: true
         run: |
-          xcodebuild -project CatKeyboard.xcodeproj -scheme CatKeyboard -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build > sim.log 2>&1 || { grep -E 'error:' sim.log | head -30 > dist/${{ matrix.os }}/sim-errors.txt; exit 1; }
+          D=dist/${{ matrix.os }}; B=com.almseby.catkeyboard; mkdir -p /tmp/catshots
+          xcodebuild -project CatKeyboard.xcodeproj -scheme CatKeyboard -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build > sim.log 2>&1 || { grep -E 'error:' sim.log | head -30 > $D/sim-errors.txt; exit 1; }
+          xcodebuild -project CatKeyboard.xcodeproj -scheme Tests -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build-for-testing > tests.log 2>&1 || { grep -E 'error:' tests.log | sort -u | head -30 > $D/test-errors.txt; exit 1; }
           ID=$(xcrun simctl list devices available | grep -E 'iPhone' | head -1 | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
-          B=com.almseby.catkeyboard
-          xcrun simctl install $ID build/Build/Products/Debug-iphonesimulator/CatKeyboard.app
-          xcrun simctl launch $ID $B -demo; sleep 15; xcrun simctl io $ID screenshot --type=jpeg dist/${{ matrix.os }}/demo-light.jpg; xcrun simctl terminate $ID $B
-          xcrun simctl launch $ID $B -demo -pink -tota; sleep 15; xcrun simctl io $ID screenshot --type=jpeg dist/${{ matrix.os }}/demo-dark.jpg; xcrun simctl terminate $ID $B
+          xcrun simctl install $ID build/Build/Products/Release-iphonesimulator/CatKeyboard.app
           xcrun simctl spawn $ID defaults write .GlobalPreferences AppleKeyboards -array $B.keyboard en_US@sw=QWERTY\;hw=Automatic
           xcrun simctl spawn $ID defaults write .GlobalPreferences AppleKeyboardsExpanded -int 1
           xcrun simctl spawn $ID defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
           xcrun simctl spawn $ID defaults write com.apple.keyboard.preferences KeyboardLastUsed $B.keyboard
           xcrun simctl shutdown $ID; xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b; sleep 60
-          xcrun simctl launch $ID $B -tota; sleep 25; xcrun simctl io $ID screenshot --type=jpeg dist/${{ matrix.os }}/app.jpg; xcrun simctl terminate $ID $B
-          xcrun simctl launch $ID $B -keys; sleep 40; xcrun simctl io $ID screenshot --type=jpeg dist/${{ matrix.os }}/real.jpg
-          xcrun simctl spawn $ID launchctl list | grep -i catkeyboard > dist/${{ matrix.os }}/running.txt || true
-          for f in $(ls -t ~/Library/Logs/DiagnosticReports/CatKeyboard* 2>/dev/null | head -2); do head -c 6000 "$f"; done > dist/${{ matrix.os }}/crash.txt || true
+          (while true; do ps -axo rss,comm | grep CatKeyboardExt | grep -v grep >> mem.txt; sleep 4; done) & MEM=$!
+          xcodebuild -project CatKeyboard.xcodeproj -scheme Tests -destination "id=$ID" -derivedDataPath build -parallel-testing-enabled NO test-without-building > run.log 2>&1 || true
+          kill $MEM || true
+          grep -E 'UITEST|error:|Test Case|Executed|\*\*' run.log | cut -c1-400 > $D/tests.txt || true
+          sort -n mem.txt | tail -1 > $D/memory.txt || true
+          cp /tmp/catshots/*.jpg $D/ || true
+          for f in $(ls -t ~/Library/Logs/DiagnosticReports/CatKeyboard* 2>/dev/null | head -2); do head -c 6000 "$f"; done > $D/crash.txt || true
       - name: Save results on this branch
         if: always()
         run: |

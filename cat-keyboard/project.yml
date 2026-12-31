@@ -48,6 +48,23 @@ targets:
             RequestsOpenAccess: false
     settings:
       base: {PRODUCT_BUNDLE_IDENTIFIER: com.almseby.catkeyboard.keyboard}
+  TestHost:
+    type: application
+    platform: iOS
+    sources: [TestHost, Shared, Keyboard/Cats]
+    info: {path: TestHost/Info.plist, properties: {UILaunchScreen: {}, UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]}}
+    settings:
+      base: {PRODUCT_BUNDLE_IDENTIFIER: com.almseby.testhost, ASSETCATALOG_COMPILER_APPICON_NAME: ""}
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{target: TestHost}]
+    settings:
+      base: {PRODUCT_BUNDLE_IDENTIFIER: com.almseby.uitests, GENERATE_INFOPLIST_FILE: YES, TEST_TARGET_NAME: TestHost}
 schemes:
   CatKeyboard:
     build: {targets: {CatKeyboard: all}}
+  Tests:
+    build: {targets: {TestHost: all, UITests: [test]}}
+    test: {targets: [UITests]}

@@ -17,40 +17,51 @@ final class CatBrain {
     private(set) var kind = min(1, max(0, UserDefaults.standard.integer(forKey: "cat")))
     private let cache = NSCache<NSString, UIImage>()
     private var pops: [Pop] = [], hits: [Double] = [], clip: Clip?, now = CACurrentMediaTime(), last = CACurrentMediaTime()
-    private var key = 0, keyUntil = 0.0, mouse = 7, mouseUntil = 0.0, blinkFrom = -100.0, nextBlink = 0.0, nextIdleAct = CACurrentMediaTime() + 12, sleepFrom = 0.0
+    private var key = 0, keyUntil = 0.0, mouse = 7, mouseUntil = 0.0, blinkFrom = -100.0, nextBlink = 0.0, restFrom = 0.0, strokes = 0
     private(set) var shown = "", dirty = true
-    var asleep: Bool { sleepFrom > 0 }
+    /// Seconds without typing or touch before Murhaf falls asleep and Tota takes up her knitting.
+    static let restAfter = 4.0
+    /// When set, flying letters are handed over instead of being drawn here: text, start x (0...1), drift, turn.
+    var onPop: ((String, CGFloat, CGFloat, CGFloat) -> Void)?
+    /// Bakes a thin light rim into the pictures so that the black cat shows on a dark keyboard.
+    var rim = false { didSet { if rim != oldValue { forgetPictures() } } }
+    private let loader = DispatchQueue(label: "cat.pictures", qos: .userInitiated)
+    private var loading = Set<String>(), missing = Set<String>(), batch = 0, current: UIImage?
 
     /// Colour of the cat's little keyboard, an index into Theme.all.
-    var board = min(4, max(0, UserDefaults.standard.integer(forKey: "color"))) { didSet { if board != oldValue { cache.removeAllObjects(); dirty = true } } }
+    var board = min(4, max(0, UserDefaults.standard.integer(forKey: "color"))) { didSet { if board != oldValue { forgetPictures() } } }
     var pixels: CGFloat { didSet { if pixels != oldValue { forgetPictures() } } }
     /// `pixels` is the longest side pictures are decoded at; the keyboard has little memory, so it asks for small ones.
     init(pixels: CGFloat = 660, cached: Int = 48) { self.pixels = pixels; cache.countLimit = cached }
-    func forgetPictures() { cache.removeAllObjects(); dirty = true }
+    func forgetPictures() { cache.removeAllObjects(); loading = []; batch += 1; dirty = true }
 
     // MARK: what happens to it
     private func play(_ n: String, _ frames: Int, _ fps: Double = 6.5) { clip = Clip(name: n, frames: frames, fps: fps, from: CACurrentMediaTime()) }
     private func wake() {
-        last = CACurrentMediaTime(); nextIdleAct = last + .random(in: 10...18)
-        if sleepFrom > 0 { sleepFrom = 0; play("wake", 8, 8) }
-        else if let c = clip, ["yawn", "stretch", "groom", "knead"].contains(c.name) { clip = nil }
+        last = CACurrentMediaTime()
+        if restFrom > 0 { restFrom = 0; if kind == 0 { play("wake", 8, 8) } }
     }
-    func setKind(_ k: Int) { kind = min(1, max(0, k)); UserDefaults.standard.set(kind, forKey: "cat"); cache.removeAllObjects(); dirty = true; wake() }
+    func setKind(_ k: Int) { let n = min(1, max(0, k)); if n != kind { kind = n; forgetPictures() }; restFrom = 0; clip = nil; last = CACurrentMediaTime() }
+    /// The keyboard has just come up.
+    func greet() { restFrom = 0; last = CACurrentMediaTime(); play(["stretch", "yawn", "groom"].randomElement()!, 12, 5) }
 
     func press(slot: Int, label: String) {
-        wake(); let t = CACurrentMediaTime()
+        wake(); if clip?.name != "mad" { clip = nil }; let t = CACurrentMediaTime()
         key = min(35, max(0, slot)); keyUntil = t + 0.17
         hits.append(t); hits.removeAll { t - $0 > 1 }
         if hits.count > 10 { hits = []; play("mad", 10, 4.5) }
         guard !label.isEmpty else { return }
-        pops.append(Pop(text: label, x: key >= 33 ? 0.5 : 0.86 - 0.62 * CGFloat(key % 11) / 10, born: t, dx: .random(in: -0.12...0.12), turn: .random(in: -0.3...0.3)))
-        if pops.count > 6 { pops.removeFirst() }
+        let p = Pop(text: label, x: key >= 33 ? 0.5 : 0.86 - 0.62 * CGFloat(key % 11) / 10, born: t, dx: .random(in: -0.12...0.12), turn: .random(in: -0.3...0.3))
+        if let f = onPop { f(p.text, p.x, p.dx, p.turn); return }
+        pops.append(p); if pops.count > 6 { pops.removeFirst() }
     }
     func finger(_ cell: Int) { wake(); mouse = min(14, max(0, cell)); mouseUntil = CACurrentMediaTime() + 0.8 }
     /// Stroke, or a tap away from the nose.
-    func pet() { let busy = clip?.name == "happy"; if sleepFrom == 0 { last = CACurrentMediaTime() } else { wake() }; if !busy { play("happy", 10, 5) } }
+    func pet() {
+        let busy = clip?.name == "happy" || clip?.name == "knead"; wake()
+        if !busy { strokes += 1; if strokes % 4 == 0 { play("knead", 12, 5) } else { play("happy", 10, 5) } }
+    }
     func boop() { wake(); play("boop", 8, 5) }
-    func sleepNow() { clip = nil; last = -100 }
 
     // MARK: choosing the picture
     private func pick() -> String {
@@ -59,13 +70,10 @@ final class CatBrain {
         }
         if now < keyUntil { return "key\(key)" }
         if now < mouseUntil { return "mouse\(mouse)" }
-        if now - last > 30 {
-            if sleepFrom == 0 { sleepFrom = now }
-            let k = Int((now - sleepFrom) * 3) % 22; return "sleep\(k < 12 ? k : 22 - k)"
-        }
-        if now > nextIdleAct {
-            nextIdleAct = now + .random(in: 9...16)
-            play(now - last > 20 ? "yawn" : ["stretch", "groom", "knead"].randomElement()!, 12, 5)
+        if now - last >= CatBrain.restAfter {
+            if restFrom == 0 { restFrom = now }
+            let k = Int((now - restFrom) * (kind == 0 ? 3 : 7)) % 22, f = k < 12 ? k : 22 - k
+            return kind == 0 ? "sleep\(f)" : "knit\(f)"
         }
         if now > nextBlink { blinkFrom = now; nextBlink = now + .random(in: 3...6.5) }
         if now - blinkFrom < 0.18 { return "blink4" }
@@ -77,23 +85,42 @@ final class CatBrain {
         let had = !pops.isEmpty; pops.removeAll { now - $0.born > 0.95 }
         let n = pick(), changed = n != shown || had || dirty; shown = n; dirty = false; return changed
     }
-    private func picture(_ n: String) -> UIImage? {
-        let id = "\(CatBrain.files[kind])_\(n)"
-        if let i = cache.object(forKey: id as NSString) { return i }
+    /// The picture to show now. Decoding happens on another thread; until it is ready the last picture stays, so typing never waits.
+    func picture() -> UIImage? {
+        let id = "\(CatBrain.files[kind])_\(shown.isEmpty ? "idle0" : shown)"
+        if let i = cache.object(forKey: id as NSString) { current = i; return i }
+        if loading.contains(id) || missing.contains(id) { return current }
+        guard loading.count < 3 else { dirty = true; return current }
+        loading.insert(id); let b = batch, color = board, px = pixels, r = rim
+        loader.async { [weak self] in
+            let i = autoreleasepool { CatBrain.load(id, color, px, r) }
+            DispatchQueue.main.async {
+                guard let self = self, self.batch == b else { return }
+                self.loading.remove(id); self.dirty = true
+                if let i = i { self.cache.setObject(i, forKey: id as NSString) } else { self.missing.insert(id) }
+            }
+        }
+        return current
+    }
+    private static func load(_ id: String, _ board: Int, _ pixels: CGFloat, _ rim: Bool) -> UIImage? {
         let how = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceShouldCacheImmediately: true, kCGImageSourceThumbnailMaxPixelSize: pixels] as CFDictionary
-        func load(_ n: String) -> CGImage? {
+        func read(_ n: String) -> CGImage? {
             guard let u = Bundle.main.url(forResource: n, withExtension: "webp"), let src = CGImageSourceCreateWithURL(u as CFURL, nil) else { return nil }
             return CGImageSourceCreateThumbnailAtIndex(src, 0, how)
         }
-        guard let cg = load(id) else { return nil }
-        var i = UIImage(cgImage: cg)
+        guard let cg = read(id) else { return nil }
+        let base = UIImage(cgImage: cg), s = base.size, patch = board > 0 ? read("\(id)_c\(board)") : nil
+        if patch == nil && !rim { return base }
+        let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = false; f.preferredRange = .standard
         // the coloured keyboard is a patch rendered from the very same moment; it replaces that part of the picture
-        if board > 0, let patch = load("\(id)_c\(board)") {
-            let s = i.size, f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = false
-            let base = i, at = CGRect(x: s.width * 100 / 660, y: s.height * 432 / 592, width: s.width * 540 / 660, height: s.height * 152 / 592)
-            i = UIGraphicsImageRenderer(size: s, format: f).image { _ in base.draw(at: .zero); UIImage(cgImage: patch).draw(in: at, blendMode: .copy, alpha: 1) }
+        let whole = patch.map { p in UIGraphicsImageRenderer(size: s, format: f).image { _ in
+            base.draw(at: .zero)
+            UIImage(cgImage: p).draw(in: CGRect(x: s.width * 100 / 660, y: s.height * 432 / 592, width: s.width * 540 / 660, height: s.height * 152 / 592), blendMode: .copy, alpha: 1)
+        } } ?? base
+        if !rim { return whole }
+        return UIGraphicsImageRenderer(size: s, format: f).image { c in
+            c.cgContext.setShadow(offset: .zero, blur: 6, color: UIColor(white: 1, alpha: 0.7).cgColor); whole.draw(at: .zero)
         }
-        cache.setObject(i, forKey: id as NSString); return i
     }
 
     // MARK: drawing, in a UIKit context (origin top left)
@@ -102,7 +129,7 @@ final class CatBrain {
         let cols = [UIColor(hex: 0xfde7d6).cgColor, UIColor(hex: 0xdfeaf4).cgColor] as CFArray
         if panel, let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: cols, locations: [0, 1]) { c.drawLinearGradient(g, start: .zero, end: CGPoint(x: 0, y: size.height), options: []) }
         let s = min(size.width / 660, size.height / 592), box = CGRect(x: (size.width - 660 * s) / 2, y: size.height - 592 * s, width: 660 * s, height: 592 * s)
-        picture(shown.isEmpty ? "idle0" : shown)?.draw(in: box)
+        picture()?.draw(in: box)
         let ink = UIColor(hex: 0x1d1a20), u = box.height / 100
         for p in pops {
             let k = CGFloat(max(0, now - p.born) / 0.95), up = 1 - (1 - k) * (1 - k)
