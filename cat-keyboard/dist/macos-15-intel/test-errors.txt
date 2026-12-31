@@ -1,2 +1,0 @@
-/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:38:182: error: consecutive statements on a line must be separated by ';'
-/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:38:182: error: Consecutive statements on a line must be separated by ';'
