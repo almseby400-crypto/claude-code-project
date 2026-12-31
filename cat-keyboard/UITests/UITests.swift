@@ -3,6 +3,7 @@ import XCTest
 /// Drives the installed app and the real keyboard extension with real touches, the way he uses them.
 final class UITests: XCTestCase {
     private let app = XCUIApplication(bundleIdentifier: "com.almseby.catkeyboard"), host = XCUIApplication(bundleIdentifier: "com.almseby.testhost")
+    private var stuck = 0
     private func say(_ s: String) { print("UITEST " + s) }
     private func shot(_ n: String) {
         let i = XCUIScreen.main.screenshot(); try? i.image.jpegData(compressionQuality: 0.8)?.write(to: URL(fileURLWithPath: "/tmp/catshots/\(n).jpg"))
@@ -16,7 +17,11 @@ final class UITests: XCTestCase {
             if n.count == 3, n[1] > 336 { usleep(1_500_000); let m = host.staticTexts["kb"].label.split(separator: " ").compactMap { Double($0) }; let w = Date().timeIntervalSince(t); if w > 4 { say("keyboard took \(w) s to come up") }; if m.count == 3 { return (m[0], m[1], m[2]) }; return (n[0], n[1], n[2]) }
             usleep(500_000)
         }
-        say("keyboard never came up"); shot("never"); return (0, 0, 0)
+        stuck += 1; say("keyboard not up after 15 s (\(host.staticTexts["kb"].label)), time \(stuck)"); shot("never-\(stuck)")
+        FileManager.default.createFile(atPath: "/tmp/catshots/stuck", contents: nil); sleep(12)
+        XCUIDevice.shared.press(.home); sleep(1); openField()          // what a person would do: open it again
+        for _ in 0..<20 { let n = host.staticTexts["kb"].label.split(separator: " ").compactMap { Double($0) }; if n.count == 3, n[1] > 336 { say("came back after reopening"); return (n[0], n[1], n[2]) }; usleep(500_000) }
+        say("still not up after reopening"); XCTFail("keyboard stuck"); return (0, 0, 0)
     }
     private func tapAt(_ x: CGFloat, _ y: CGFloat) { host.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)).tap() }
     private func set(_ labels: [String]) { app.activate(); for l in labels { let b = app.buttons[l].firstMatch; XCTAssertTrue(b.waitForExistence(timeout: 20), l); b.tap(); if !chosen(b) { say("tap on \(l) did not register in the app"); b.tap(); XCTAssertTrue(chosen(b), "\(l) can be chosen") } }; XCUIDevice.shared.press(.home); sleep(1) }
@@ -27,7 +32,7 @@ final class UITests: XCTestCase {
     func test1Bench() {
         host.launchArguments = ["-bench"]; host.launch()
         let t = host.textViews["bench"]; XCTAssertTrue(t.waitForExistence(timeout: 30))
-        for i in 0..<300 { if (t.value as? String ?? "").hasPrefix("DONE") { break }; if i == 20 { shot("bench") }; sleep(1) }
+        for i in 0..<300 { if (t.value as? String ?? "").hasPrefix("DONE") { break }; _ = i; sleep(1) }; shot("bench")
         let v = t.value as? String ?? ""; v.split(separator: "\n").forEach { say(String($0)) }
         XCTAssertTrue(v.hasPrefix("DONE 0 "), "bench"); host.terminate()
     }
