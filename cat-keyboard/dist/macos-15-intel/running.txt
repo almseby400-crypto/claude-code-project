@@ -1,2 +1,0 @@
-35550	0	com.almseby.catkeyboard.keyboard
-35288	0	UIKitApplication:com.almseby.catkeyboard[d81b][rb-legacy]

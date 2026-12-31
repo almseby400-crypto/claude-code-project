@@ -1,0 +1,2 @@
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build/Logs/Test/Test-Tests-2026.12.31_18-00-59-+0000.xcresult
+** TEST EXECUTE FAILED **
