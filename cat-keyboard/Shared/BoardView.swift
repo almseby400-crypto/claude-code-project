@@ -71,7 +71,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         mini.brain.board = s.color; mini.isHidden = s.style != .small; paint(); setNeedsLayout()
     }
 
-    static func height(landscape: Bool) -> CGFloat { landscape ? 38 + 4 * 39 : 52 + 4 * 54 - 6 }
+    static func height(landscape: Bool) -> CGFloat { landscape ? 194 : 262 }
     private var wide: Bool { bounds.width > 500 }
     private var top: CGFloat { wide ? 38 : 52 }
 

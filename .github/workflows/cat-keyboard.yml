@@ -23,7 +23,7 @@ jobs:
       - name: Build for iPhone
         run: |
           set -o pipefail
-          xcodebuild -project CatKeyboard.xcodeproj -scheme CatKeyboard -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > full.log 2>&1 || { grep -E 'error:|FAILED' full.log | sort -u | head -60 > dist/${{ matrix.os }}/errors.txt; exit 1; }
+          xcodebuild -project CatKeyboard.xcodeproj -scheme CatKeyboard -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES CODE_SIGNING_ALLOWED=NO build > full.log 2>&1 || { grep -E 'error:|FAILED' full.log | sort -u | head -60 > dist/${{ matrix.os }}/errors.txt; exit 1; }
           mkdir Payload && cp -R build/Build/Products/Release-iphoneos/CatKeyboard.app Payload/
           zip -qry dist/${{ matrix.os }}/CatKeyboard.ipa Payload
       - name: Screenshots in the simulator
