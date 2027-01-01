@@ -303,7 +303,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     /// iOS sometimes takes a tap away for a gesture of its own. A finger still resting on its key meant that key.
     private func stays(_ t: UITouch, _ p: Press) -> Bool { !p.choosing && (p.cap?.frame.insetBy(dx: -8, dy: -8).contains(t.location(in: self)) ?? false) }
     /// The press on the space bar turned out to be for moving the cursor, or a swipe: the space it typed goes away again.
-    private func takeBack(_ p: Press) { if p.typed { p.typed = false; if before.hasSuffix(" ") { unwrite() } } }
+    private func takeBack(_ p: Press) { if p.typed { p.typed = false; if before.hasSuffix(" ") { unwrite(); if stop { unwrite(); write(" ") } }; lastSpace = 0 } }
     private func endCursor(_ p: Press) { if p.cursorX != nil { p.cursorX = nil; caps.flatMap { $0 }.forEach { $0.label.alpha = 1; $0.icon.alpha = 1 } } }
     private func setArabic(_ a: Bool) { arabic = a; UserDefaults.standard.set(a, forKey: "arabic"); page = .letters; shift = 0; rebuild(); reread() }
 
@@ -331,10 +331,11 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         }
         refreshSuggestions()
     }
+    private var stop = false      // the last space became a full stop
     private func space() {
         let now = CACurrentMediaTime(), b = before
-        if now - lastSpace < 0.4, b.hasSuffix(" "), let l = b.dropLast().last, l.isLetter || l.isNumber { unwrite(); write(". "); show(" "); lastSpace = 0 }
-        else { put(" "); lastSpace = now }
+        if now - lastSpace < 0.4, b.hasSuffix(" "), let l = b.dropLast().last, l.isLetter || l.isNumber { unwrite(); write(". "); show(" "); lastSpace = 0; stop = true }
+        else { put(" "); lastSpace = now; stop = false }
         if page == .numbers || page == .symbols { page = .letters; rebuild() }
         autoShift()
     }

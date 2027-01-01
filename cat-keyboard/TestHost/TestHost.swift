@@ -145,5 +145,6 @@ final class BenchController: UIViewController, BoardDelegate {
             }
         }
         out.text = (["DONE \(bad) failed"] + lines).joined(separator: "\n"); print("BENCH DONE \(bad) failed")
+        for _ in 0..<12 { for c in "السلام كيف حالك" { await press(kind(c)); await wait(0.1) } }      // for the picture: letters in the air
     }
 }
