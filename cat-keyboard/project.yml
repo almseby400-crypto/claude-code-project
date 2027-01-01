@@ -21,7 +21,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: ar
-        UILaunchScreen: {}
+        UILaunchStoryboardName: LaunchScreen      # a real one: an empty UILaunchScreen can be lost when the app is signed, and iOS then shows the app in a small box
         UIBackgroundModes: [audio]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
     settings:
