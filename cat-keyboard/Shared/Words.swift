@@ -19,8 +19,15 @@ enum Words {
             let w = up ? e.word.prefix(1).uppercased() + e.word.dropFirst() : e.word
             if w != typed { out.append(w); if out.count == 3 { break } }
         }
-        // nothing, or only one: the commonest words that begin the way this one does
-        var cut = p; while out.count < 2, cut.count > 1 { cut.removeLast(); for e in list(arabic) where e.plain.hasPrefix(cut) && !out.contains(e.word) && e.plain != p { out.append(e.word); if out.count == 2 { break } } }
+        // nothing, or only one: the commonest words that begin most like this one, found in one pass
+        if out.count < 2, let first = p.first {
+            let t = Array(p); var best: [(n: Int, word: String)] = []
+            for e in list(arabic) where e.plain.first == first && e.plain != p && !out.contains(e.word) {
+                var n = 0; for c in e.plain { if n < t.count, c == t[n] { n += 1 } else { break } }
+                if best.count < 2 || n > best[1].n { best.append((n, e.word)); best.sort { $0.n > $1.n }; if best.count > 2 { best.removeLast() } }
+            }
+            for b in best where out.count < 2 { out.append(b.word) }
+        }
         return out
     }
 
