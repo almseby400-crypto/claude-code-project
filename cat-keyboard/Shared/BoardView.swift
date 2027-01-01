@@ -222,7 +222,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         if panel != nil { return }
         for t in touches {
-            for (o, p) in presses where o !== t { finish(p) }          // fast typing: commit the finger still down
+            for (o, p) in presses where o !== t { if t.timestamp - p.began < 0.3 { p.choosing = false }; finish(p) }          // fast typing: commit the finger still down
             let at = t.location(in: self); cell = -1
             guard let c = cap(at: at) else { continue }
             let p = Press(); p.cap = c; p.startX = at.x; p.began = t.timestamp; presses[t] = p; color(c, on: true); UIDevice.current.playInputClick()

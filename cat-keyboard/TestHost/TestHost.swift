@@ -96,6 +96,7 @@ final class BenchController: UIViewController, BoardDelegate {
             let n = text.count; await press(.delete, hold: 1.2); check("delete repeats \(round)", text.count < n - 3, "\(n) to \(text.count)")
             text = ""; await press(.char("ا"), hold: 0.6); check("long press gives the other letters \(round)", text == "أ", text)
             text = ""; let slow = down(.char("ا")); Thread.sleep(forTimeInterval: 0.5); await wait(0.1); up(slow, after: 0.06); check("busy phone, short tap \(round)", text == "ا", text)
+            text = ""; let one = down(.char("ي")); Thread.sleep(forTimeInterval: 0.5); await wait(0.1); let next = down(.char("و")); up(one); up(next); check("busy phone, two fingers \(round)", text == "يو", text)
             await press(.numbers); await press(.char("٥")); await press(.space); check("numbers, then letters again \(round)", text.hasSuffix("٥ ") && b.point(of: .char("ض")) != nil, text)
             await press(.emoji); await wait(0.4); await press(.letters); check("emoji and back \(round)", b.point(of: .char("ض")) != nil)
             for (z, h) in [(0, 262), (1, 298), (2, 339)] as [(Int, CGFloat)] {
