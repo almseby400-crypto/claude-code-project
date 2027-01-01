@@ -1,2 +1,2 @@
-Physical footprint:         55.8M
-Physical footprint (peak):  58.1M
+Physical footprint:         27.9M
+Physical footprint (peak):  29.7M
