@@ -38,7 +38,7 @@ final class UITests: XCTestCase {
     func test1Bench() {
         host.launchArguments = ["-bench"]; host.launch()
         let t = host.textViews["bench"]; XCTAssertTrue(t.waitForExistence(timeout: 30))
-        for i in 0..<300 { if (t.value as? String ?? "").hasPrefix("DONE") { break }; _ = i; sleep(1) }; shot("bench")
+        for i in 0..<300 { if (t.value as? String ?? "").hasPrefix("DONE") { break }; if [50, 58, 66, 74].contains(i) { shot("letters-\(i)") }; sleep(1) }; shot("bench")
         let v = t.value as? String ?? ""; v.split(separator: "\n").forEach { say(String($0)) }
         XCTAssertTrue(v.hasPrefix("DONE 0 "), "bench"); host.terminate()
     }

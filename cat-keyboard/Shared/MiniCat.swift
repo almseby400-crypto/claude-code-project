@@ -19,7 +19,7 @@ final class MiniCat: UIView {
         super.init(frame: frame)
         isOpaque = false; backgroundColor = .clear; isAccessibilityElement = true; accessibilityLabel = "القط"
         pic.actions = ["contents": NSNull(), "bounds": NSNull(), "position": NSNull()]; layer.addSublayer(pic); fit()
-        brain.onPop = { [weak self] t, x, dx, turn in self?.fly(t, x, dx, turn) }
+        brain.onPop = { [weak self] t, path in self?.fly(t, path) }
         let two = UITapGestureRecognizer(target: self, action: #selector(swap)); two.numberOfTapsRequired = 2
         let one = UITapGestureRecognizer(target: self, action: #selector(tap(_:))); one.require(toFail: two)
         let hold = UILongPressGestureRecognizer(target: self, action: #selector(drag(_:))); hold.minimumPressDuration = 0.3
@@ -66,12 +66,12 @@ final class MiniCat: UIView {
         if plates.count > 60 { plates = [:] }
         plates[t] = i; return i
     }
-    private func fly(_ t: String, _ x: CGFloat, _ dx: CGFloat, _ turn: CGFloat) {
+    private func fly(_ t: String, _ a: CatBrain.Path) {
         guard !isHidden, link != nil, flying < 8, let i = plate(t) else { return }
         let l = CALayer(), w = CGFloat(i.width) / 3, h = CGFloat(i.height) / 3; l.contents = i; l.bounds = CGRect(x: 0, y: 0, width: w, height: h); l.opacity = 0
-        func p(_ k: CGFloat) -> CGPoint { CGPoint(x: min(max((x + dx * k) * size.width, w / 2 - min(5, frame.minX)), size.width - w / 2 + 5), y: (0.72 - 0.56 * k) * size.height) }
+        func p(_ k: CGFloat) -> CGPoint { CGPoint(x: min(max((a.x + (a.toX - a.x) * k) * size.width, w / 2 - min(5, frame.minX)), size.width - w / 2 + 5), y: (a.y + (a.toY - a.y) * k) * size.height) }
         let go = CABasicAnimation(keyPath: "position"); go.fromValue = p(0); go.toValue = p(1); go.timingFunction = CAMediaTimingFunction(name: .linear)      // even speed keeps the letters apart
-        let spin = CABasicAnimation(keyPath: "transform.rotation.z"); spin.fromValue = 0; spin.toValue = turn; spin.timingFunction = go.timingFunction
+        let spin = CABasicAnimation(keyPath: "transform.rotation.z"); spin.fromValue = 0; spin.toValue = a.turn; spin.timingFunction = go.timingFunction
         let grow = CAKeyframeAnimation(keyPath: "transform.scale"); grow.values = [0.5, 1, 1]; grow.keyTimes = [0, 0.1, 1]
         let fade = CAKeyframeAnimation(keyPath: "opacity"); fade.values = [1, 1, 0]; fade.keyTimes = [0, 0.6, 1]
         let all = CAAnimationGroup(); all.animations = [go, spin, grow, fade]; all.duration = flying > 2 ? 0.7 : 0.9
