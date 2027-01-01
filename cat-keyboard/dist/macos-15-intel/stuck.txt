@@ -1,197 +1,197 @@
-35681 /Users/runner/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/5983EC63-94CC-486B-803C-69DF61058ECC/CatKeyboard.app/PlugIns/CatKeyb
-    372 Thread_102137   DispatchQueue_1: com.apple.main-thread  (serial)
-    + 372 start  (in dyld) + 3056  [0x1175b3530]
-    +   372 start_sim  (in dyld_sim) + 10  [0x10888e3dc]
-    +     372 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
-    +       372 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
-    +         372 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
-    +           372 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
-    +             372 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
-    +               372 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
-    +                 372 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
-    +                   372 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
-    +                     372 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
-    +                       372 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
-    +                         372 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
-    +                           372 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
-    +                             372 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
-    +                               372 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
-    +                                 372 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
-    +                                   372 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
-    +                                     372 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
-    +                                       372 mach_msg  (in libsystem_kernel.dylib) + 19  [0x1087c6e3b]
-    +                                         372 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x1087cdbc3]
-    +                                           372 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x1087d56bc]
-    +                                             372 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x1087c6b4a]
-    372 Thread_102163
-    + 372 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x108750843]
-    +   372 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x1087518ba]
-    +     372 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x1087c8286]
-    372 Thread_102165: com.apple.uikit.eventfetch-thread
-    + 372 thread_start  (in libsystem_pthread.dylib) + 15  [0x108750857]
-    +   372 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x108754e05]
-    +     372 __NSThread__start__  (in Foundation) + 1014  [0x7ff80370c3c1]
-    +       372 -[UIEventFetcher threadMain]  (in UIKitCore) + 506  [0x7ff808f626de]
-    +         372 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 72  [0x7ff8036e168e]
-    +           372 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 213  [0x7ff8036e141b]
-    +             372 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
-    +               372 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
-    +                 372 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
-    +                   372 mach_msg  (in libsystem_kernel.dylib) + 19  [0x1087c6e3b]
-    +                     372 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x1087cdbc3]
-    +                       372 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x1087d56bc]
-    +                         372 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x1087c6b4a]
-    372 Thread_102166
-    + 372 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x108750834]
-    372 Thread_102330   DispatchQueue_1059: AXBundleLoadQueue  (serial)
-    + 372 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x108750843]
-    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 679}";
-    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 485}, {402, 389}}";
-    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 484}, {402, 390}}";
-    UIKeyboardIsLocalUserInfoKey = 1;
-} (null)
-2027-01-01 09:11:20.623 Df TestHost[35035:188ae] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification didShow with {
-    UIKeyboardAnimationCurveUserInfoKey = 7;
-    UIKeyboardAnimationDurationUserInfoKey = 0;
-    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 390}}";
-    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 679.5}";
-    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 679}";
-    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 485}, {402, 389}}";
-    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 484}, {402, 390}}";
-    UIKeyboardIsLocalUserInfoKey = 1;
-} (null)
-2027-01-01 09:11:20.630 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+34932 /Users/runner/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/47F77CD8-B5C3-4D86-8197-57502E0CF58C/CatKeyboard.app/PlugIns/CatKeyb
+    713 Thread_101235   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 713 start  (in dyld) + 3056  [0x10f9e5530]
+    +   713 start_sim  (in dyld_sim) + 10  [0x10adbf3dc]
+    +     713 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
+    +       713 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
+    +         713 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
+    +           713 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
+    +             713 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
+    +               713 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
+    +                 713 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
+    +                   713 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
+    +                     713 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
+    +                       713 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
+    +                         713 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
+    +                           713 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
+    +                             713 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
+    +                               713 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
+    +                                 713 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +                                   713 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                                     713 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                                       713 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10acf7e3b]
+    +                                         713 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10acfebc3]
+    +                                           713 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10ad066bc]
+    +                                             713 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10acf7b4a]
+    713 Thread_101303: com.apple.uikit.eventfetch-thread
+    + 713 thread_start  (in libsystem_pthread.dylib) + 15  [0x10ac81857]
+    +   713 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x10ac85e05]
+    +     713 __NSThread__start__  (in Foundation) + 1014  [0x7ff80370c3c1]
+    +       713 -[UIEventFetcher threadMain]  (in UIKitCore) + 506  [0x7ff808f626de]
+    +         713 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 72  [0x7ff8036e168e]
+    +           713 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 213  [0x7ff8036e141b]
+    +             713 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +               713 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                 713 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                   713 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10acf7e3b]
+    +                     713 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10acfebc3]
+    +                       713 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10ad066bc]
+    +                         713 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10acf7b4a]
+    713 Thread_104143
+    + 713 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10ac81843]
+    +   713 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10ac828ba]
+    +     713 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x10acf9286]
+    713 Thread_104145
+    + 713 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10ac81843]
+    +   713 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10ac828ba]
+    +     713 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x10acf9286]
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.almseby.catkeyboard-default payload: 5563247943744446693>
+)})
+2027-01-01 11:58:52.614 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
 	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
 	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
 	]>
-2027-01-01 09:11:20.636 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Assertion 22227-35681-1650 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) will be created as inactive as start-time-defining assertions exist
-2027-01-01 09:11:20.649 Df TestHost[35035:188ae] [com.apple.KeyboardArbiter:Client] RX keyboardArbiterClientHandle:Y
-2027-01-01 09:11:20.722 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1632 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.726 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1635 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.728 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1630 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.731 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1634 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.733 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1644 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.736 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1643 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.740 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1640 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.745 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1636 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.748 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1648 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.752 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1646 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.756 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1637 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.757 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1645 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.767 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1647 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.768 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1639 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.770 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1642 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.772 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1641 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.775 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1629 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.808 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1650 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.809 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+2027-01-01 11:58:52.615 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Assertion 18635-34932-3076 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.617 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Acquiring assertion targeting [osservice<com.apple.InputUI>:34933] from originator [osservice<com.apple.SpringBoard>:18630] with description <RBSAssertionDescriptor| "com.apple.UIKit.KeyboardManagement.message" ID:18635-18630-3077 target:34933 att
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2027-01-01 11:58:52.625 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
 	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
 	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
 	]>
-2027-01-01 09:11:20.809 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Assertion 22227-35681-1651 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) will be created as inactive as start-time-defining assertions exist
-2027-01-01 09:11:20.815 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1651 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.817 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+2027-01-01 11:58:52.626 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Assertion 18635-34932-3078 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.630 Df runningboardd[18635:1bc2e] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
 	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
 	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
 	]>
-2027-01-01 09:11:20.818 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Assertion 22227-35681-1652 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) will be created as inactive as start-time-defining assertions exist
-2027-01-01 09:11:20.854 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1652 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:20.857 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+2027-01-01 11:58:52.630 Df runningboardd[18635:1bc2e] [com.apple.runningboard:ttl] Assertion 18635-34932-3079 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.634 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
 	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
 	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
 	]>
-2027-01-01 09:11:20.857 Df runningboardd[22227:1ac23] [com.apple.runningboard:ttl] Assertion 22227-35681-1653 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) will be created as inactive as start-time-defining assertions exist
-2027-01-01 09:11:20.858 Df runningboardd[22227:1bf0e] [com.apple.runningboard:ttl] Invalidating assertion 22227-35681-1653 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:35681]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
-2027-01-01 09:11:22.146 Df TestHost[35035:1b486] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
-2027-01-01 09:11:22.148 Df TestHost[35035:1b486] [com.apple.dt.xctest:Default] Checking 'Next keyboard' for privileged AX value slot attributes
-2027-01-01 09:11:22.267 Df TestHost[35035:1b486] [com.apple.dt.xctest:Default] Current tree:
-Application, 0x107973e50, pid: 35035, label: 'TestHost' <App element pid: 35035>
-  Window (Main), 0x10795f8a0 <AX element pid: 35035, elementOrHash.elementID: 4421944912.3>
-    Other, 0x107b32330 <AX element pid: 35035, elementOrHash.elementID: 4422916208.4>
-      Other, 0x107b33480 <AX element pid: 35035, elementOrHash.elementID: 4423109904.5>
-        Other, 0x107b23fd0 <AX element pid: 35035, elementOrHash.elementID: 4423126368.6>
-          TextField, 0x107b32a20, identifier: 'field', Keyboard Focused <AX element pid: 35035, elementOrHash.elementID: 4437781504.7>
-          StaticText, 0x1079398e0, identifier: 'kb', label: '484 390 402' <AX element pid: 35035, elementOrHash.elementID: 4422321152.8>
-  Window, 0x10788e7c0 <AX element pid: 35035, elementOrHash.elementID: 4429580288.10>
-    Other, 0x107b2c170 <AX element pid: 35035, elementOrHash.elementID: 4424309264.12>
-      Other, 0x107b30480 <AX element pid: 35035, elementOrHash.elementID: 4423293408.14>
-      Other, 0x107b32d80 <AX element pid: 35035, elementOrHash.elementID: 4424362864.24>
-        Other, 0x107b2b700, identifier: 'inputView' <AX element pid: 35035, elementOrHash.elementID: 4420919024.153>
-  Window, 0x107b59380 <AX element pid: 35035, elementOrHash.elementID: 4446629888.11>
-    Other, 0x107b46ba0 <AX element pid: 35035, elementOrHash.elementID: 4423199040.13>
-      Other, 0x107b46100 <AX element pid: 35035, elementOrHash.elementID: 4422940480.15>
-        Other, 0x107b46220 <AX element pid: 35035, elementOrHash.elementID: 4421420144.154>
-          Other, 0x107b36120 <AX element pid: 35035, elementOrHash.elementID: 4421284176.155>
-            Other, 0x107b36240 <AX element pid: 35035, elementOrHash.elementID: 4421288800.157>
-        Other, 0x107b40dc0 <AX element pid: 35035, elementOrHash.elementID: 4422407936.27>
-          Other, 0x107b40ee0 <AX element pid: 35035, elementOrHash.elementID: 4424195888.156>
-            RemotePlaceholder, 0x107b604f0, pid: 35681 <AX element pid: 35681, elementOrHash.elementID: 4940151341908068195.9999>
-        Other, 0x10783acf0 <AX element pid: 35035, elementOrHash.elementID: 4420936832.17>
-          Button, 0x107822350, label: 'Next keyboard', value: Control <AX element pid: 35035, elementOrHash.elementID: 4421052272.19>
-            StaticText, 0x107b60610 <AX element pid: 35035, elementOrHash.elementID: 4421056272.22>
-          Button, 0x107b769a0, identifier: 'dictation', label: 'Dictate' <AX element pid: 35035, elementOrHash.elementID: 4421058624.20>
-            StaticText, 0x107b76ac0 <AX element pid: 35035, elementOrHash.elementID: 4421061184.23>
-          Button, 0x107b5fcd0, identifier: 'dictation', label: 'Dictate' <AX element pid: 35035, elementOrHash.elementID: 4421058624.20>
-            StaticText, 0x10793c930 <AX element pid: 35035, elementOrHash.elementID: 4421061184.23>
-2027-01-01 09:11:23.232 Df TestHost[35035:1b990] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
-2027-01-01 09:11:23.233 Df TestHost[35035:1b990] [com.apple.dt.xctest:Default] Checking 'Next keyboard' for privileged AX value slot attributes
-2027-01-01 09:11:23.311 Df TestHost[35035:1b990] [com.apple.dt.xctest:Default] Current tree:
-Application, 0x107a3d390, pid: 35035, label: 'TestHost' <App element pid: 35035>
-  Window (Main), 0x107a65fa0 <AX element pid: 35035, elementOrHash.elementID: 4421944912.3>
-    Other, 0x10783acf0 <AX element pid: 35035, elementOrHash.elementID: 4422916208.4>
-      Other, 0x107822350 <AX element pid: 35035, elementOrHash.elementID: 4423109904.5>
-        Other, 0x107893380 <AX element pid: 35035, elementOrHash.elementID: 4423126368.6>
-          TextField, 0x107860c40, identifier: 'field', Keyboard Focused <AX element pid: 35035, elementOrHash.elementID: 4437781504.7>
-          StaticText, 0x107859b90, identifier: 'kb', label: '484 390 402' <AX element pid: 35035, elementOrHash.elementID: 4422321152.8>
-  Window, 0x107a3d070 <AX element pid: 35035, elementOrHash.elementID: 4429580288.10>
-    Other, 0x107835b30 <AX element pid: 35035, elementOrHash.elementID: 4424309264.12>
-      Other, 0x1078896f0 <AX element pid: 35035, elementOrHash.elementID: 4423293408.14>
-      Other, 0x1078364b0 <AX element pid: 35035, elementOrHash.elementID: 4424362864.24>
-        Other, 0x10788e9f0, identifier: 'inputView' <AX element pid: 35035, elementOrHash.elementID: 4420919024.153>
-  Window, 0x1078976f0 <AX element pid: 35035, elementOrHash.elementID: 4446629888.11>
-    Other, 0x107816440 <AX element pid: 35035, elementOrHash.elementID: 4423199040.13>
-      Other, 0x107894460 <AX element pid: 35035, elementOrHash.elementID: 4422940480.15>
-        Other, 0x107887010 <AX element pid: 35035, elementOrHash.elementID: 4421420144.154>
-          Other, 0x107874c70 <AX element pid: 35035, elementOrHash.elementID: 4421284176.155>
-            Other, 0x107885510 <AX element pid: 35035, elementOrHash.elementID: 4421288800.157>
-        Other, 0x1078936e0 <AX element pid: 35035, elementOrHash.elementID: 4422407936.27>
-          Other, 0x10780ccb0 <AX element pid: 35035, elementOrHash.elementID: 4424195888.156>
-            RemotePlaceholder, 0x10788b8c0, pid: 35681 <AX element pid: 35681, elementOrHash.elementID: 4940151341908068195.9999>
-        Other, 0x10788ca30 <AX element pid: 35035, elementOrHash.elementID: 4420936832.17>
-          Button, 0x10788c640, label: 'Next keyboard', value: Control <AX element pid: 35035, elementOrHash.elementID: 4421052272.19>
-            StaticText, 0x107b32a20 <AX element pid: 35035, elementOrHash.elementID: 4421056272.22>
-          Button, 0x107b33480, identifier: 'dictation', label: 'Dictate' <AX element pid: 35035, elementOrHash.elementID: 4421058624.20>
-            StaticText, 0x107b33100 <AX element pid: 35035, elementOrHash.elementID: 4421061184.23>
-          Button, 0x107b23fd0, identifier: 'dictation', label: 'Dictate' <AX element pid: 35035, elementOrHash.elementID: 4421058624.20>
-            StaticText, 0x107973e50 <AX element pid: 35035, elementOrHash.elementID: 4421061184.23>
-2027-01-01 09:11:25.019 Df TestHost[35035:1b990] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
-2027-01-01 09:11:25.020 Df TestHost[35035:1b990] [com.apple.dt.xctest:Default] Checking 'Next keyboard' for privileged AX value slot attributes
-2027-01-01 09:11:25.032 Df TestHost[35035:1b990] [com.apple.dt.xctest:Default] Current tree:
-Application, 0x10783acf0, pid: 35035, label: 'TestHost' <App element pid: 35035>
-  Window (Main), 0x107b43570 <AX element pid: 35035, elementOrHash.elementID: 4421944912.3>
-    Other, 0x107973e50 <AX element pid: 35035, elementOrHash.elementID: 4422916208.4>
-      Other, 0x10795f8a0 <AX element pid: 35035, elementOrHash.elementID: 4423109904.5>
-        Other, 0x1079398e0 <AX element pid: 35035, elementOrHash.elementID: 4423126368.6>
-          TextField, 0x107963300, identifier: 'field', Keyboard Focused <AX element pid: 35035, elementOrHash.elementID: 4437781504.7>
-          StaticText, 0x107b32a20, identifier: 'kb', label: '484 390 402' <AX element pid: 35035, elementOrHash.elementID: 4422321152.8>
-  Window, 0x107893380 <AX element pid: 35035, elementOrHash.elementID: 4429580288.10>
-    Other, 0x107822350 <AX element pid: 35035, elementOrHash.elementID: 4424309264.12>
-      Other, 0x107860c40 <AX element pid: 35035, elementOrHash.elementID: 4423293408.14>
-      Other, 0x107859b90 <AX element pid: 35035, elementOrHash.elementID: 4424362864.24>
-        Other, 0x1078896f0, identifier: 'inputView' <AX element pid: 35035, elementOrHash.elementID: 4420919024.153>
-  Window, 0x10788e9f0 <AX element pid: 35035, elementOrHash.elementID: 4446629888.11>
-    Other, 0x1078364b0 <AX element pid: 35035, elementOrHash.elementID: 4423199040.13>
-      Other, 0x107835b30 <AX element pid: 35035, elementOrHash.elementID: 4422940480.15>
-        Other, 0x107885510 <AX element pid: 35035, elementOrHash.elementID: 4421420144.154>
-          Other, 0x107874c70 <AX element pid: 35035, elementOrHash.elementID: 4421284176.155>
-            Other, 0x107887010 <AX element pid: 35035, elementOrHash.elementID: 4421288800.157>
-        Other, 0x10780ccb0 <AX element pid: 35035, elementOrHash.elementID: 4422407936.27>
-          Other, 0x10788b8c0 <AX element pid: 35035, elementOrHash.elementID: 4424195888.156>
-            RemotePlaceholder, 0x1078936e0, pid: 35681 <AX element pid: 35681, elementOrHash.elementID: 4940151341908068195.9999>
-        Other, 0x10788c640 <AX element pid: 35035, elementOrHash.elementID: 4420936832.17>
-          Button, 0x10788ca30, label: 'Next keyboard', value: Control <AX element pid: 35035, elementOrHash.elementID: 4421052272.19>
-            StaticText, 0x107b33100 <AX element pid: 35035, elementOrHash.elementID: 4421056272.22>
-          Button, 0x107b33480, identifier: 'dictation', label: 'Dictate' <AX element pid: 35035, elementOrHash.elementID: 4421058624.20>
-            StaticText, 0x107a3d070 <AX element pid: 35035, elementOrHash.elementID: 4421061184.23>
-          Button, 0x107a3d390, identifier: 'dictation', label: 'Dictate' <AX element pid: 35035, elementOrHash.elementID: 4421058624.20>
-            StaticText, 0x10793c930 <AX element pid: 35035, elementOrHash.elementID: 4421061184.23>
+2027-01-01 11:58:52.635 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Assertion 18635-34932-3080 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.639 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.640 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Assertion 18635-34932-3081 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.644 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.645 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Assertion 18635-34932-3082 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.652 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Invalidating assertion 18635-18630-3074 (target:[app<com.almseby.catkeyboard((null))>:34214]) from originator [osservice<com.apple.SpringBoard>:18630]
+2027-01-01 11:58:52.660 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.almseby.catkeyboard((null))>:34214] from originator [app<com.almseby.catkeyboard((null))>:34214] with description <RBSAssertionDescriptor| "systemAnimationFence" ID:18635-34214-3083 target:34214 attributes:[
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.660 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Assertion 18635-34214-3083 (target:[app<com.almseby.catkeyboard((null))>:34214]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.663 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.664 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Assertion 18635-34932-3084 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.677 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.almseby.catkeyboard((null))>:34214] from originator [osservice<com.apple.SpringBoard>:18630] with description <RBSAssertionDescriptor| "com.apple.UIKit.KeyboardManagement.message" ID:18635-18630-3085 target:3
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2027-01-01 11:58:52.678 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Assertion 18635-18630-3085 (target:[app<com.almseby.catkeyboard((null))>:34214]) will be created as active
+2027-01-01 11:58:52.684 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Acquiring assertion targeting [osservice<com.apple.InputUI>:34933] from originator [osservice<com.apple.SpringBoard>:18630] with description <RBSAssertionDescriptor| "com.apple.UIKit.KeyboardManagement.message" ID:18635-18630-3086 target:34933 att
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2027-01-01 11:58:52.699 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.700 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Assertion 18635-34932-3087 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.702 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.702 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Assertion 18635-34932-3088 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.709 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.709 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Assertion 18635-34932-3089 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.716 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34214-3069 (target:[app<com.almseby.catkeyboard((null))>:34214]) from originator [app<com.almseby.catkeyboard((null))>:34214]
+2027-01-01 11:58:52.717 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3070 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.718 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34214-3083 (target:[app<com.almseby.catkeyboard((null))>:34214]) from originator [app<com.almseby.catkeyboard((null))>:34214]
+2027-01-01 11:58:52.719 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3079 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.720 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34214-3073 (target:[app<com.almseby.catkeyboard((null))>:34214]) from originator [app<com.almseby.catkeyboard((null))>:34214]
+2027-01-01 11:58:52.722 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3076 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.723 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3072 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.724 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3087 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.725 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3084 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.726 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3082 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.726 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3081 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.727 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3080 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.728 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3078 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.729 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3088 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.730 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3071 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.731 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3089 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.732 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.733 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Assertion 18635-34932-3090 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.748 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3090 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.755 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.756 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Assertion 18635-34932-3091 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.759 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3091 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.761 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.761 Df runningboardd[18635:18aee] [com.apple.runningboard:ttl] Assertion 18635-34932-3092 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.765 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3092 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.767 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.767 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Assertion 18635-34932-3093 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.771 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3093 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.773 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.774 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Assertion 18635-34932-3094 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.775 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3094 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.777 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.778 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Assertion 18635-34932-3095 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.780 Df runningboardd[18635:1bc2e] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3095 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.782 Df runningboardd[18635:1bc2e] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.783 Df runningboardd[18635:1bc2e] [com.apple.runningboard:ttl] Assertion 18635-34932-3096 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.785 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3096 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.786 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-01 11:58:52.787 Df runningboardd[18635:1b80b] [com.apple.runningboard:ttl] Assertion 18635-34932-3097 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) will be created as inactive as start-time-defining assertions exist
+2027-01-01 11:58:52.791 Df runningboardd[18635:1bab8] [com.apple.runningboard:ttl] Invalidating assertion 18635-34932-3097 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:34932]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-01 11:58:52.824 Df runningboardd[18635:1bab8] [com.apple.runningboard:ttl] Invalidating assertion 18635-18630-3085 (target:[app<com.almseby.catkeyboard((null))>:34214]) from originator [osservice<com.apple.SpringBoard>:18630]
+2027-01-01 11:58:53.170 Df runningboardd[18635:1bab8] [com.apple.runningboard:monitor] Calculated state for app<com.almseby.catkeyboard((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>,
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:UIHostedWindow:6786655 payload: 5563247943744446693>,
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.almseby.catkeyboard-default payload: 5563247943744446693>
+)})
+2027-01-01 11:58:54.990 Df runningboardd[18635:1bc2e] [com.apple.runningboard:ttl] Acquiring assertion targeting osservice<com.apple.InputUI> from originator [app<com.almseby.catkeyboard((null))>:34214] with description <RBSAssertionDescriptor| "BSNSXPCTransport[C:13-1]" ID:18635-34214-3098 target:osservice<com.apple.InputUI> at
+	<RBSDomainAttribute| domain:"com.apple.common" name:"BasicAngelIPC" sourceEnvironment:"(null)">,
+	<RBSConstraintsAttribute| constraints:7>
+	]>
+2027-01-01 11:58:55.000 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Invalidating assertion 18635-34214-3098 (target:osservice<com.apple.InputUI>) from originator [app<com.almseby.catkeyboard((null))>:34214]
+2027-01-01 11:58:55.001 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.almseby.catkeyboard((null))>:34214] from originator [osservice<com.apple.SpringBoard>:18630] with description <RBSAssertionDescriptor| "com.apple.UIKit.KeyboardManagement.message" ID:18635-18630-3099 target:3
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2027-01-01 11:58:55.002 Df runningboardd[18635:19185] [com.apple.runningboard:ttl] Assertion 18635-18630-3099 (target:[app<com.almseby.catkeyboard((null))>:34214]) will be created as active
+2027-01-01 11:58:55.007 Df runningboardd[18635:1bab8] [com.apple.runningboard:ttl] Acquiring assertion targeting [osservice<com.apple.InputUI>:34933] from originator [osservice<com.apple.SpringBoard>:18630] with description <RBSAssertionDescriptor| "com.apple.UIKit.KeyboardManagement.message" ID:18635-18630-3100 target:34933 att
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
