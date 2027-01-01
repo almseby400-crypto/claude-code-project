@@ -1,197 +1,197 @@
-36138 /Users/runner/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/A3D3D9DC-BD2C-4154-AB09-F23B32FB0BC6/CatKeyboard.app/PlugIns/CatKeyb
-    688 Thread_102062   DispatchQueue_1: com.apple.main-thread  (serial)
-    + 688 start  (in dyld) + 3056  [0x10ed05530]
-    +   688 start_sim  (in dyld_sim) + 10  [0x10a3ab3dc]
-    +     688 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
-    +       688 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
-    +         688 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
-    +           688 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
-    +             688 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
-    +               688 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
-    +                 688 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
-    +                   688 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
-    +                     688 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
-    +                       688 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
-    +                         688 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
-    +                           688 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
-    +                             688 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
-    +                               688 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
-    +                                 688 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
-    +                                   688 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
-    +                                     688 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
-    +                                       688 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10a2e3e3b]
-    +                                         688 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10a2eabc3]
-    +                                           688 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10a2f26bc]
-    +                                             688 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10a2e3b4a]
-    688 Thread_102107
-    + 688 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10a26d834]
-    688 Thread_102108: com.apple.uikit.eventfetch-thread
-    + 688 thread_start  (in libsystem_pthread.dylib) + 15  [0x10a26d857]
-    +   688 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x10a271e05]
-    +     688 __NSThread__start__  (in Foundation) + 1014  [0x7ff80370c3c1]
-    +       688 -[UIEventFetcher threadMain]  (in UIKitCore) + 506  [0x7ff808f626de]
-    +         688 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 72  [0x7ff8036e168e]
-    +           688 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 213  [0x7ff8036e141b]
-    +             688 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
-    +               688 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
-    +                 688 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
-    +                   688 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10a2e3e3b]
-    +                     688 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10a2eabc3]
-    +                       688 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10a2f26bc]
-    +                         688 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10a2e3b4a]
-    688 Thread_102111
-    + 688 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10a26d834]
-    688 Thread_102768
-    + 688 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10a26d843]
-    +   688 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10a26e8ba]
-    +     688 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x10a2e5286]
-2027-01-01 02:48:47.384 Df runningboardd[21903:1ae9f] [com.apple.runningboard:ttl] Assertion 21903-22033-978 (target:[xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][client]}:39838
-2027-01-01 02:48:47.385 Df runningboardd[21903:1aea2] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][client]}: running-active
-2027-01-01 02:48:47.385 Df runningboardd[21903:1aea3] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extens
-2027-01-01 02:48:47.386 Df runningboardd[21903:1aea4] [com.apple.runningboard:ttl] Invalidating assertion 21903-22033-917 (target:[xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][c
-2027-01-01 02:48:47.392 Df runningboardd[21903:1aea4] [com.apple.runningboard:connection] Received termination request from [osservice<com.apple.chronod>:22033] on <RBSProcessPredicate <RBSProcessIdentifierPredicate| 39838>> with context <RBSTerminateContext| domain:20 code:0x000003E9 explanation:ChronodWidgetExtensionWatchdog r
-2027-01-01 02:48:47.392 Df runningboardd[21903:1aea4] [com.apple.runningboard:process] [xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][client]}:39838] Terminating with context: <R
-2027-01-01 02:48:47.392 Df runningboardd[21903:1aea4] [com.apple.runningboard:process] [xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][client]}:39838] terminate_with_reason() succ
-2027-01-01 02:48:47.393 Df runningboardd[21903:1aea4] [com.apple.runningboard:ttl] Invalidating assertion 21903-22033-916 (target:[xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][c
-2027-01-01 02:48:47.505 Df TestHost[35376:1b370] [com.apple.UIKit:ViewServiceConnectionRequest] Ignoring request to call completion handler for already finished session deputy shim: 'com.almseby.catkeyboard.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Disconnect requested}
-2027-01-01 02:48:47.506 Df runningboardd[21903:1aea4] [com.apple.runningboard:ttl] Invalidating assertion 21903-35376-933 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:36138]) from originator [app<com.almseby.testhost((null))>:35376]
-2027-01-01 02:48:47.506 Df TestHost[35376:1b370] [com.apple.UIKit:ViewServiceHostSession] View service session ended with error 'com.almseby.catkeyboard.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Invalidation requested}
-2027-01-01 02:48:47.506 Df runningboardd[21903:1aea4] [com.apple.runningboard:process] XPC connection invalidated: [xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][client]}:39838]
-2027-01-01 02:48:47.506 Df runningboardd[21903:1aea4] [com.apple.runningboard:ttl] Invalidating assertion 21903-35376-934 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:36138]) from originator [app<com.almseby.testhost((null))>:35376]
-2027-01-01 02:48:47.506 Df TestHost[35376:1b370] [com.apple.UIKit:ViewServiceConnectionRequest] Ignoring request to call completion handler for already finished session deputy shim: 'com.almseby.catkeyboard.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Invalidation requested}
-2027-01-01 02:48:47.601 Df TestHost[35376:187ca] [com.apple.UIKit:EventDeferring] [0x6000029156c0] [keyboardFocus] Disabling event deferring records requested: adding recreation reason: detachedContext; for reason: _UIEventDeferringManager: 0x6000029156c0: disabling keyboardFocus: context detached for window: 0x101c23c40; contex
-2027-01-01 02:48:47.609 Df TestHost[35376:187ca] [com.apple.UIKit:ViewServices] Disconnecting remote view controller for extension invalidation: <EXConcreteExtension: 0x6000039c5450> {id = com.almseby.catkeyboard.keyboard}; contextToken: 169DA50B-A9E0-481A-B4CF-F9F75FED70D5, rvc: (nil)
-2027-01-01 02:48:47.632 Df TestHost[35376:187ca] [com.apple.UIKit:BackgroundTask] Ending task with identifier 50 and description: <_UIBackgroundTaskInfo: 0x600001710080>: taskID = 50, taskName = _UIRemoteKeyboard XPC disconnection, creationTime = 1863 (elapsed = 2), _expireHandler: (null)
-2027-01-01 02:48:47.633 Df TestHost[35376:187ca] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002165a40> (used by background task with identifier 50: <_UIBackgroundTaskInfo: 0x600001710080>: taskID = 50, taskName = _UIRemoteKeyboard XPC disconnection, creationTime = 1863 
-2027-01-01 02:48:47.641 Df TestHost[35376:187ca] [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x600001703dc0> Presentation environment invalidated: <_UISceneKeyboardProxyLayerForwardingPresentationViewService: 0x600000232ce0> Tracking remote view controller: (null)
-2027-01-01 02:48:47.645 Df TestHost[35376:187ca] [com.apple.UIKit:ViewServiceConnectionRequest] Ignoring request to call completion handler for already finished session deputy shim: 'com.almseby.catkeyboard.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Disconnect requested}
-2027-01-01 02:48:48.165 Df runningboardd[21903:1aea3] [com.apple.runningboard:assertion] Removed last relative-start-date-defining assertion for process xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.Fitn
-2027-01-01 02:48:48.168 Df runningboardd[21903:1ae9d] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][client]}: none (role: No
-2027-01-01 02:48:48.168 Df runningboardd[21903:1aea1] [com.apple.runningboard:ttl] [xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][client]}:39838] termination reported by launchd 
-2027-01-01 02:48:48.168 Df runningboardd[21903:1aea3] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extens
-2027-01-01 02:48:48.169 Df runningboardd[21903:1aea1] [com.apple.runningboard:process] Removing process: [xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][client]}:39838]
-2027-01-01 02:48:48.189 Df runningboardd[21903:1ae9d] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}: running-active (role: UserInteractiveNonFocal) (endowments: (null))
-2027-01-01 02:48:48.191 Df runningboardd[21903:1aea1] [com.apple.runningboard:process] Removing assertions for terminated process: [xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][
-2027-01-01 02:48:48.206 Df runningboardd[21903:1ae9d] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.SpringBoard>:21899] that process [xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fi
-2027-01-01 02:48:48.206 Df runningboardd[21903:1ae9f] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][client]}: none (role: No
-2027-01-01 02:48:48.207 Df runningboardd[21903:1ae9d] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.chronod>:22033] that process [xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitnes
-2027-01-01 02:48:48.208 Df runningboardd[21903:1ae9d] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][client]}: none (role: No
-2027-01-01 02:48:48.242 Df runningboardd[21903:1aea4] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}:39848] from originator [osservice<
-	<RBSDomainAttribute| domain:"com.apple.chronod" name:"WaitForWidgetSuspension" sourceEnvironment:"(null)">
-	]>
-2027-01-01 02:48:48.242 Df runningboardd[21903:1aea4] [com.apple.runningboard:ttl] Assertion 21903-22033-979 (target:[xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}:39848]) will be created as act
-2027-01-01 02:48:48.244 Df runningboardd[21903:1ae9f] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}: running-active (role: UserInitiated) (e
-2027-01-01 02:48:48.244 Df runningboardd[21903:1aea3] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]} to xpcservi
-2027-01-01 02:48:48.337 Df runningboardd[21903:1ae9d] [com.apple.runningboard:ttl] Invalidating assertion 21903-22033-931 (target:[xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}:39848]) from orig
-2027-01-01 02:48:48.341 Df runningboardd[21903:1ae9d] [com.apple.runningboard:connection] Received termination request from [osservice<com.apple.chronod>:22033] on <RBSProcessPredicate <RBSProcessIdentifierPredicate| 39848>> with context <RBSTerminateContext| domain:20 code:0x000003E9 explanation:ChronodWidgetExtensionWatchdog r
-2027-01-01 02:48:48.342 Df runningboardd[21903:1ae9f] [com.apple.runningboard:process] [xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}:39848] Terminating with context: <RBSTerminateContext| domai
-2027-01-01 02:48:48.343 Df runningboardd[21903:1ae9f] [com.apple.runningboard:process] [xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}:39848] terminate_with_reason() success
-2027-01-01 02:48:48.343 Df runningboardd[21903:1aea4] [com.apple.runningboard:ttl] Invalidating assertion 21903-22033-930 (target:[xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}:39848]) from orig
-2027-01-01 02:48:48.717 Df runningboardd[21903:1aea3] [com.apple.runningboard:assertion] Removed last relative-start-date-defining assertion for process xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][clie
-2027-01-01 02:48:48.718 Df runningboardd[21903:1aea3] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]} to xpcservi
-2027-01-01 02:48:48.718 Df runningboardd[21903:1aea1] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}: none (role: None) (endowments: (null))
-2027-01-01 02:48:48.719 Df runningboardd[21903:1ae9d] [com.apple.runningboard:ttl] [xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}:39848] termination reported by launchd (20, 1001, 9)
-2027-01-01 02:48:48.726 Df runningboardd[21903:1ae9d] [com.apple.runningboard:process] Removing process: [xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}:39848]
-2027-01-01 02:48:48.728 Df runningboardd[21903:1ae9f] [com.apple.runningboard:process] XPC connection invalidated: [xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}:39848]
-2027-01-01 02:48:48.731 Df runningboardd[21903:1ae9d] [com.apple.runningboard:process] Removing assertions for terminated process: [xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}:39848]
-2027-01-01 02:48:48.745 Df runningboardd[21903:1aea1] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.chronod>:22033] that process [xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension
-2027-01-01 02:48:48.745 Df runningboardd[21903:199e3] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}: none (role: None) (endowments: (null))
-2027-01-01 02:48:48.748 Df runningboardd[21903:1aea1] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.news.tag([osservice<com.apple.chronod>:22033])>{vt hash: 206870429}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.news.tag[extension][client]}: none (role: None) (endowments: (null))
-2027-01-01 02:48:49.350 Df runningboardd[21903:1ae9f] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.almseby.catkeyboard((null))>:34985] from originator [osservice<com.apple.SpringBoard>:21899] with description <RBSAssertionDescriptor| "FBSceneSnapshotAction:sceneID:com.almseby.catkeyboard-default" ID:21903-
-	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"SceneSnapshotAction" sourceEnvironment:"(null)">,
-	<RBSDurationAttribute| invalidationDuration:5.00 warningDuration:0.00 startPolicy:Fixed endPolicy:Invalidate>
-	]>
-2027-01-01 02:48:49.351 Df runningboardd[21903:1ae9f] [com.apple.runningboard:ttl] Assertion 21903-21899-980 (target:[app<com.almseby.catkeyboard((null))>:34985]) will be created as active
-2027-01-01 02:48:49.353 Df runningboardd[21903:199e3] [com.apple.runningboard:monitor] Calculated state for app<com.almseby.catkeyboard((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
-    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>,
-    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.almseby.catkeyboard-default payload: 5563247943744446693>
-)})
-2027-01-01 02:48:49.356 Df runningboardd[21903:1ae9f] [com.apple.runningboard:ttl] Invalidating assertion 21903-21899-962 (target:[app<com.almseby.catkeyboard((null))>:34985](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.almseby.catkeyboard-default)) from originator [osservice<com.apple.SpringBoard>
-2027-01-01 02:48:49.379 Df runningboardd[21903:1ae9f] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.almseby.catkeyboard((null))>:34985] from originator [osservice<com.apple.SpringBoard>:21899] with description <RBSAssertionDescriptor| "FBWorkspace (FG-Active[90])" ID:21903-21899-981 target:34985 attributes:
-	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"SuspendableLPRunReason-Resume" sourceEnvironment:"(null)">,
-	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"SuspendableRole-NonUI" sourceEnvironment:"(null)">,
-	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"SuspendableJetsamPriority-ForegroundSupport" sourceEnvironment:"(null)">
-	]>
-2027-01-01 02:48:49.380 Df runningboardd[21903:1ae9f] [com.apple.runningboard:ttl] Assertion 21903-21899-981 (target:[app<com.almseby.catkeyboard((null))>:34985]) will be created as active
-2027-01-01 02:48:49.383 Df runningboardd[21903:199e3] [com.apple.runningboard:monitor] Calculated state for app<com.almseby.catkeyboard((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
-    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>,
-    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.almseby.catkeyboard-default payload: 5563247943744446693>
-)})
-2027-01-01 02:48:49.385 Df runningboardd[21903:1aea1] [com.apple.runningboard:ttl] Invalidating assertion 21903-21899-959 (target:[app<com.almseby.catkeyboard((null))>:34985]) from originator [osservice<com.apple.SpringBoard>:21899]
-2027-01-01 02:48:49.405 Df runningboardd[21903:1aea1] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.almseby.catkeyboard((null))>:34985] from originator [app<com.almseby.catkeyboard((null))>:34985] with description <RBSAssertionDescriptor| "Shared Background Assertion 8 for com.almseby.catkeyboard" ID:21903-
-	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( PreventTaskSuspend )>,
-	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
-	]>
-2027-01-01 02:48:49.405 Df runningboardd[21903:1aea1] [com.apple.runningboard:ttl] Assertion 21903-34985-982 (target:[app<com.almseby.catkeyboard((null))>:34985]) will be created as inactive as start-time-defining assertions exist
-2027-01-01 02:48:49.741 Df runningboardd[21903:199e3] [com.apple.runningboard:monitor] Calculated state for app<com.almseby.catkeyboard((null))>: running-active (role: NonUserInteractive) (endowments: (null))
-2027-01-01 02:48:49.741 Df runningboardd[21903:1aea1] [com.apple.runningboard:ttl] [app<com.almseby.catkeyboard((null))>:34985] Set darwin role to: NonUserInteractive
-2027-01-01 02:48:49.741 Df runningboardd[21903:1aea4] [com.apple.runningboard:connection] Inheritance changeset: <RBSInheritanceChangeSet| gained:(null) lost:{(
-    <RBSInheritance| environment:(none) name:com.apple.frontboard.visibility origID:21903-21899-959 0>,
-    <RBSInheritance| environment:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.almseby.catkeyboard-default name:com.apple.frontboard.visibility origID:21903-21899-962 payload 5563247943744446693>
-)}>
-2027-01-01 02:48:49.758 Df runningboardd[21903:1aea1] [com.apple.runningboard:ttl] [app<com.almseby.catkeyboard((null))>:34985] visiblity is no
-2027-01-01 02:48:51.067 Df TestHost[35376:187ca] [com.apple.UIKit:EventDeferring] [0x6000029156c0] [keyboardFocus] Recreation of event deferring records requested: removing recreation reason: detachedContext; for reason: _UIEventDeferringManager: 0x6000029156c0: recreating keyboardFocus: context attached for window: 0x101c23c40;
-2027-01-01 02:48:51.073 Df TestHost[35376:187ca] [com.apple.xpc:connection] [0x101e2cc60] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
-2027-01-01 02:48:51.087 Df TestHost[35376:187ca] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
-2027-01-01 02:48:51.369 Df TestHost[35376:187ca] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x101b271d0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.almseby.testhost-default
-2027-01-01 02:48:51.370 Df TestHost[35376:187ca] [com.apple.UIKit:EventDeferring] [0x6000029156c0] Scene target of event deferring environments did update: scene: 0x101b271d0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 0; eligibleForRecordRemoval: 1;
-2027-01-01 02:48:51.370 Df TestHost[35376:187ca] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x101b271d0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.almseby.testhost-default
-2027-01-01 02:48:51.427 Df runningboardd[21903:1aea1] [com.apple.runningboard:message] PERF: Received lookupHandleForPredicate request from [xpcservice<com.apple.extensionkitservice([osservice<com.apple.chronod>:22033])>{vt hash: 0}{definition:com.apple.extensionkitservice[standard][client]}:22072:22072] (euid 501, auid 501) (pe
-2027-01-01 02:48:51.439 Df runningboardd[21903:199e3] [com.apple.runningboard:ttl] Executing launch request for xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][client]} (Launching 
-2027-01-01 02:48:51.439 Df runningboardd[21903:199e3] [com.apple.runningboard:job] Creating and launching job for: xpcservice<com.apple.Fitness.FitnessWidget([osservice<com.apple.chronod>:22033])>{vt hash: 51029845}[uuid:8E5993FD-E4B6-4F75-80DE-6797E605A7D0]{definition:com.apple.Fitness.FitnessWidget[extension][client]}
-2027-01-01 02:48:51.439 Df runningboardd[21903:1aea1] [com.apple.runningboard:job_oversize] '8E5993FD-E4B6-4F75-80DE-6797E605A7D0' Submitting extension overlay (host PID 22033, path /Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeR
-<dictionary: 0x6000026234e0> { count = 2, transaction: 0, voucher = 0x0, contents =
-	"XPCService" => <dictionary: 0x600002622b20> { count = 16, transaction: 0, voucher = 0x0, contents =
-		"_ManagedBy" => <string: 0x600000c34000> { string cache = 0x0, length = 22, contents = "com.apple.runningboard" }
-		"RunLoopType" => <string: 0x600000c36f70> { string cache = 0x0, length = 9, contents = "NSRunLoop" }
-		"Platform" => <int64: 0x94010824d7d01492>: 7
-		"JoinExistingSession" => <bool: 0x7ff840008690>: false
-		"_SandboxProfile" => <string: 0x600000c35da0> { string cache = 0x0, length = 6, contents = "plugin" }
-		"_LaunchWatchdogTimeOut" => <int64: 0x94010824d7d01495>: 0
-		"_AdditionalSubServices" => <dictionary: 0x600002622e20> { count = 1, transaction: 0, voucher = 0x0, contents =
-			"xpc-session" => <bool: 0x7ff840008670>: true
-		}
-		"_ProcessType" => <string: 0x600000c36c70> { string cache = 0x0, length = 8, contents = "AppNonUI" }
-		"_AdditionalProperties" => <dictionary: 0x600002620000> { count = 1, transaction: 0, voucher = 0x0, contents =
-			"RunningBoard" => <dictionary: 0x600002622820> { count = 3, transaction: 0, voucher = 0x0, contents =
-				"RunningBoardLaunchedIdentity" => <dictionary: 0x6000026217a0> { count = 6, transaction: 0, voucher = 0x0, contents =
-					"TYPE" => <int64: 0x94010824d7d01491>: 4
-					"v" => <data: 0x600001795f00>: { length = 90 bytes, contents = 0x7b226164646974696f6e616c456e7669726f6e6d656e7456... }
-					"h" => <int64: 0x94010824d7d04284>: 22033
-					"i" => <string: 0x600000c36e50> { string cache = 0x0, length = 31, contents = "com.apple.Fitness.FitnessWidget" }
-					"r" => <int64: 0x94010824d7d01497>: 2
-					"H" => <dictionary: 0x600002621560> { count = 4, transaction: 0, voucher = 0x0, contents =
-						"l" => <string: 0x600000c362b0> { string cache = 0x0, length = 17, contents = "com.apple.chronod" }
-						"t" => <int64: 0x94010824d7d01497>: 2
-						"TYPE" => <int64: 0x94010824d7d01493>: 6
-						"p" => <int64: 0x94010824d7d01495>: 0
-					}
-				}
-				"RunningBoardLaunched" => <bool: 0x7ff840008670>: true
-				"LaunchRequestEndpointIdentifiers" => <dictionary: 0x600002620660> { count = 2, transaction: 0, voucher = 0x0, contents =
-					"com.apple.Fitness.FitnessWidget.xpc-session" => <bool: 0x7ff840008670>: true
-					"com.apple.Fitness.FitnessWidget" => <bool: 0x7ff840008670>: true
+27968 /Users/runner/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/064C7A5B-F6AB-4665-A990-72FBB631DF01/CatKeyboard.app/PlugIns/CatKeyb
+    1104 Thread_83747   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 1104 start  (in dyld) + 3056  [0x11ed26530]
+    +   1104 start_sim  (in dyld_sim) + 10  [0x10f72a3dc]
+    +     1104 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
+    +       1104 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
+    +         1104 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
+    +           1104 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
+    +             1104 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
+    +               1104 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
+    +                 1104 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
+    +                   1104 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
+    +                     1104 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
+    +                       1104 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
+    +                         1104 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
+    +                           1104 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
+    +                             1104 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
+    +                               1104 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
+    +                                 1104 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +                                   1104 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                                     1104 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                                       1104 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10f662e3b]
+    +                                         1104 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10f669bc3]
+    +                                           1104 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10f6716bc]
+    +                                             1104 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10f662b4a]
+    1104 Thread_83771
+    + 1104 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10f5ec834]
+    1104 Thread_83773
+    + 1104 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10f5ec834]
+    1104 Thread_83774   DispatchQueue_38: com.apple.runningboardservices.background-workloop  (serial)
+    + 1104 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10f5ec843]
+    +   1104 _pthread_wqthread  (in libsystem_pthread.dylib) + 298  [0x10f5ed861]
+    +     1104 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 814  [0x7ff8026a6606]
+    +       1104 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 290  [0x7ff8026a6ee6]
+    +         1104 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1648  [0x7ff80269cb14]
+    +           1104 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 234  [0x7ff8026957b2]
+    +             1104 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 404  [0x7ff802695639]
+    +               1104 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 86  [0x10f5ee142]
+    +                 1104 __bsdthread_ctl  (in libsystem_kernel.dylib) + 10  [0x10f6642e6]
+    1104 Thread_83775
+    + 1104 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10f5ec834]
+    1104 Thread_83778
+    + 1104 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10f5ec843]
+    +   1104 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10f5ed8ba]
+    +     1104 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x10f664286]
+    1104 Thread_83779: com.apple.uikit.eventfetch-thread
+    + 1104 thread_start  (in libsystem_pthread.dylib) + 15  [0x10f5ec857]
+					"com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension.xpc-session" => <bool: 0x7ff840008670>: true
 				}
 			}
 		}
-		"EnvironmentVariables" => <dictionary: 0x600002621b60> { count = 2, transaction: 0, voucher = 0x0, contents =
-			"EXTENSION_KIT_EXTENSION_TYPE" => <string: 0x600000c34f30> { string cache = 0x0, length = 1, contents = "1" }
-			"BSServiceDomains" => <string: 0x600000c36df0> { string cache = 0x0, length = 46, contents = "{"XPCService":{"Services":{"MainService":{}}}}" }
+		"EnvironmentVariables" => <dictionary: 0x60000262d080> { count = 2, transaction: 0, voucher = 0x0, contents =
+			"EXTENSION_KIT_EXTENSION_TYPE" => <string: 0x600000c2c570> { string cache = 0x0, length = 1, contents = "1" }
+			"BSServiceDomains" => <string: 0x600000c2c0c0> { string cache = 0x0, length = 46, contents = "{"XPCService":{"Services":{"MainService":{}}}}" }
 		}
 		"_OmitSandboxParameters" => <bool: 0x7ff840008690>: false
 		"_AbandonCoalition" => <bool: 0x7ff840008670>: true
 		"_MultipleInstances" => <bool: 0x7ff840008670>: true
-		"ServiceType" => <string: 0x600000c37360> { string cache = 0x0, length = 11, contents = "Application" }
-		"_ManagedBy_Services" => <array: 0x600000c35b30> { count = 2, capacity = 8, contents =
-			0: <string: 0x600000c34960> { string cache = 0x0, length = 31, contents = "com.apple.Fitness.FitnessWidget" }
-			1: <string: 0x600000c37de0> { string cache = 0x0, length = 43, contents = "com.apple.Fitness.FitnessWidget.xpc-session" }
+		"ServiceType" => <string: 0x600000c2c330> { string cache = 0x0, length = 11, contents = "Application" }
+		"_ManagedBy_Services" => <array: 0x600000c2c270> { count = 2, capacity = 8, contents =
+			0: <string: 0x600000c2c1b0> { string cache = 0x0, length = 63, contents = "com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension" }
+			1: <string: 0x600000c2c2d0> { string cache = 0x0, length = 75, contents = "com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension.xpc-session" }
 		}
-		"ProgramArguments" => <array: 0x600000c36220> { count = 3, capacity = 8, contents =
-			0: <string: 0x600000c364c0> { string cache = 0x0, length = 218, contents = "/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/Applications/Fitness.app/PlugIns/FitnessWidget.appex/FitnessWidget" }
-			1: <string: 0x600000c35380> { string cache = 0x0, length = 16, contents = "-LaunchArguments" }
-			2: <string: 0x600000c37d80> { string cache = 0x0, length = 112, contents = "eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5GaXRuZXNzLkZpdG5lc3NXaWRnZXQiLCJ0eXBlIjoxLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZX0=" }
+		"ProgramArguments" => <array: 0x600000c2c5a0> { count = 3, capacity = 8, contents =
+			0: <string: 0x600000c2c540> { string cache = 0x0, length = 246, contents = "/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/Applications/Screen Time.app/PlugIns/ScreenTimeWidgetExtension.appex/ScreenTimeWidgetExtension" }
+			1: <string: 0x600000c2c300> { string cache = 0x0, length = 16, contents = "-LaunchArguments" }
+			2: <string: 0x600000c2c150> { string cache = 0x0, length = 156, contents = "eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5TY3JlZW5UaW1lV2lkZ2V0QXBwbGljYXRpb24uU2NyZWVuVGltZVdpZGdldEV4dGVuc2lvbiIsImVuaGFuY2VkU2VjdXJpdHkiOmZhbHNlLCJ0eXBlIjoxfQ==" }
 		}
 	}
-	"CFBundlePackageType" => <string: 0x600000c37270> { string cache = 0x0, length = 4, contents = "XPC!" }
+	"CFBundlePackageType" => <string: 0x600000c2c090> { string cache = 0x0, length = 4, contents = "XPC!" }
 }
-2027-01-01 02:48:51.441 Df runningboardd[21903:199e3] [com.apple.libxpc.OSLaunchdJob:all] <OSLaunchdJob | handle=041FACA8-A5AA-4ED6-BF22-531774ED923B>: submitExtension created a job
+2027-01-01 03:29:34.668 Df runningboardd[13019:15537] [com.apple.libxpc.OSLaunchdJob:all] <OSLaunchdJob | handle=DF7794FA-F2B1-4265-9266-075D631C7519>: submitExtension created a job
+2027-01-01 03:29:34.692 Df runningboardd[13019:167a8] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.BatteriesAvocadoWidg
+	<RBSDomainAttribute| domain:"com.apple.chronod" name:"WaitForWidgetSuspension" sourceEnvironment:"(null)">
+	]>
+2027-01-01 03:29:34.693 Df runningboardd[13019:167a8] [com.apple.runningboard:ttl] Assertion 13019-13079-1794 (target:[xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.BatteriesAvocad
+2027-01-01 03:29:34.693 Df runningboardd[13019:167a8] [com.apple.runningboard:ttl] Invalidating assertion 13019-13079-1793 (target:[xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.Ba
+2027-01-01 03:29:34.693 Df runningboardd[13019:15535] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.BatteriesAvocadoWidgetExte
+2027-01-01 03:29:34.693 Df runningboardd[13019:167a9] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteri
+2027-01-01 03:29:34.737 Df runningboardd[13019:167a8] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.BatteriesAvocadoWidgetExte
+2027-01-01 03:29:34.738 Df runningboardd[13019:167a9] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteri
+2027-01-01 03:29:35.055 Df TestHost[27518:155c1] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-01 03:29:35.072 Df runningboardd[13019:15537] [com.apple.runningboard:general] Full encoding handle [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplica
+2027-01-01 03:29:35.072 Df runningboardd[13019:15537] [com.apple.runningboard:process] [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplication.ScreenTimeWidget
+ <RBJetsamProperties| tasklimit=0
+(null)>
+2027-01-01 03:29:35.072 Df runningboardd[13019:15537] [com.apple.runningboard:process] [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplication.ScreenTimeWidget
+2027-01-01 03:29:35.072 E  runningboardd[13019:15537] [com.apple.runningboard:process] [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplication.ScreenTimeWidget
+2027-01-01 03:29:35.072 Df runningboardd[13019:15537] [com.apple.runningboard:process] [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplication.ScreenTimeWidget
+2027-01-01 03:29:35.072 E  runningboardd[13019:15537] [com.apple.runningboard:process] [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplication.ScreenTimeWidget
+2027-01-01 03:29:35.072 Df runningboardd[13019:15537] [com.apple.runningboard:ttl] Now tracking process: [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplicatio
+2027-01-01 03:29:35.073 Df runningboardd[13019:167b4] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplicat
+2027-01-01 03:29:35.073 Df runningboardd[13019:167b2] [com.apple.runningboard:general] [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplication.ScreenTimeWidget
+2027-01-01 03:29:35.075 Df runningboardd[13019:15537] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetAp
+	<RBSDomainAttribute| domain:"com.apple.chronod" name:"WidgetExtensionRun-QOS-Utility" sourceEnvironment:"(null)">
+	]>
+2027-01-01 03:29:35.075 Df runningboardd[13019:15537] [com.apple.runningboard:ttl] Assertion 13019-13148-1796 (target:[xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWid
+2027-01-01 03:29:35.076 Df runningboardd[13019:167b4] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplicat
+2027-01-01 03:29:35.076 Df runningboardd[13019:15537] [com.apple.runningboard:ttl] [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExte
+2027-01-01 03:29:35.080 Df runningboardd[13019:167b2] [com.apple.runningboard:ttl] Invalidating assertion 13019-13148-1796 (target:[xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.
+2027-01-01 03:29:35.082 Df runningboardd[13019:167b2] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetAp
+	<RBSDomainAttribute| domain:"com.apple.chronod" name:"WidgetExtensionRun-QOS-Utility" sourceEnvironment:"(null)">
+	]>
+2027-01-01 03:29:35.082 Df runningboardd[13019:167b2] [com.apple.runningboard:ttl] Assertion 13019-13079-1797 (target:[xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWid
+2027-01-01 03:29:35.083 Df runningboardd[13019:167a9] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.a
+2027-01-01 03:29:35.086 Df runningboardd[13019:167b2] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetAp
+	<RBSDomainAttribute| domain:"com.apple.chronod" name:"WidgetExtensionRun-QOS-Utility" sourceEnvironment:"(null)">
+	]>
+2027-01-01 03:29:35.086 Df runningboardd[13019:167b2] [com.apple.runningboard:ttl] Assertion 13019-13079-1798 (target:[xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWid
+2027-01-01 03:29:35.087 Df runningboardd[13019:167b2] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplicat
+2027-01-01 03:29:35.087 Df runningboardd[13019:167a9] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.a
+2027-01-01 03:29:35.087 Df runningboardd[13019:167b4] [com.apple.runningboard:ttl] Invalidating assertion 13019-13079-1792 (target:[xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.Ba
+2027-01-01 03:29:35.092 Df runningboardd[13019:15537] [com.apple.runningboard:process] [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplication.ScreenTimeWidget
+2027-01-01 03:29:35.092 Df runningboardd[13019:15537] [com.apple.runningboard:ttl] [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExte
+2027-01-01 03:29:35.092 E  runningboardd[13019:15537] [com.apple.runningboard:process] [xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.ScreenTimeWidgetApplication.ScreenTimeWidget
+2027-01-01 03:29:35.188 Df runningboardd[13019:167a9] [com.apple.runningboard:assertion] Removed last relative-start-date-defining assertion for process xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:c
+2027-01-01 03:29:35.189 Df runningboardd[13019:15537] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.BatteriesAvocadoWidgetExte
+2027-01-01 03:29:35.189 Df runningboardd[13019:167b4] [com.apple.runningboard:ttl] [xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.BatteriesAvocadoWidgetExtension[extension][client]
+2027-01-01 03:29:35.189 Df runningboardd[13019:167a9] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteri
+2027-01-01 03:29:35.189 Df runningboardd[13019:167a9] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target xpcservice<com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 159773028}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.a
+2027-01-01 03:29:35.190 Df runningboardd[13019:15537] [com.apple.runningboard:ttl] Invalidating assertion 13019-13079-1794 (target:[xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.Ba
+2027-01-01 03:29:35.194 E  runningboardd[13019:167b4] [com.apple.runningboard:process] [xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.BatteriesAvocadoWidgetExtension[extension][cli
+2027-01-01 03:29:35.195 Df runningboardd[13019:167b4] [com.apple.runningboard:process] [xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.BatteriesAvocadoWidgetExtension[extension][cli
+2027-01-01 03:29:35.195 Df runningboardd[13019:167b4] [com.apple.runningboard:ttl] [xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.BatteriesAvocadoWidgetExtension[extension][client]
+2027-01-01 03:29:35.291 Df runningboardd[13019:167b4] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.Batteries.BatteriesAvocadoWidgetExtension([osservice<com.apple.chronod>:13079])>{vt hash: 224486580}[uuid:6F63366D-3AD6-489E-A98F-CAA8A2988E69]{definition:com.apple.Batteries.BatteriesAvocadoWidgetExte
+2027-01-01 03:29:35.326 Df TestHost[27518:142e0] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2027-01-01 03:29:36.087 Df TestHost[27518:155c1] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-01 03:29:36.771 Df TestHost[27518:147f9] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-01 03:29:36.842 Df TestHost[27518:147f9] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x105932840, pid: 27518 <App element pid: 27518>
+  Window (Main), 0x1059398f0 <AX element pid: 27518, elementOrHash.elementID: 4390438128.4>
+    Other, 0x10593b1f0 <AX element pid: 27518, elementOrHash.elementID: 4390617248.5>
+      Other, 0x105942920 <AX element pid: 27518, elementOrHash.elementID: 4387726112.6>
+        Other, 0x10593ba20 <AX element pid: 27518, elementOrHash.elementID: 4390627648.7>
+          TextField, 0x105938120, identifier: 'field', Keyboard Focused <AX element pid: 27518, elementOrHash.elementID: 4378923008.8>
+          StaticText, 0x105948cb0, identifier: 'kb' <AX element pid: 27518, elementOrHash.elementID: 4389434960.9>
+  Window, 0x1059485f0 <AX element pid: 27518, elementOrHash.elementID: 4404514816.10>
+    Other, 0x105b648f0 <AX element pid: 27518, elementOrHash.elementID: 4389623872.12>
+      Other, 0x105b73b10 <AX element pid: 27518, elementOrHash.elementID: 4389729248.14>
+      Other, 0x105b0ce30 <AX element pid: 27518, elementOrHash.elementID: 4389625392.15>
+        Other, 0x105b2b720, identifier: 'inputView' <AX element pid: 27518, elementOrHash.elementID: 4389844528.84>
+  Window, 0x105b47900 <AX element pid: 27518, elementOrHash.elementID: 4412517888.11>
+    Other, 0x105840080 <AX element pid: 27518, elementOrHash.elementID: 4388468256.13>
+      Other, 0x105864730 <AX element pid: 27518, elementOrHash.elementID: 4388397680.16>
+        Other, 0x105864030 <AX element pid: 27518, elementOrHash.elementID: 4387846528.85>
+          Other, 0x10585e890 <AX element pid: 27518, elementOrHash.elementID: 4388090848.86>
+            Other, 0x1058504b0 <AX element pid: 27518, elementOrHash.elementID: 4387558592.88>
+        Other, 0x10586b360 <AX element pid: 27518, elementOrHash.elementID: 4388562800.20>
+          Other, 0x1058462f0 <AX element pid: 27518, elementOrHash.elementID: 4388348160.87>
+            RemotePlaceholder, 0x105860230, pid: 27968 <AX element pid: 27968, elementOrHash.elementID: 2570265912282540902.9999>
+        Other, 0x105842980 <AX element pid: 27518, elementOrHash.elementID: 4387863552.21>
+          Button, 0x10586d960 <AX element pid: 27518, elementOrHash.elementID: 4390775440.25>
+            StaticText, 0x105845c40 <AX element pid: 27518, elementOrHash.elementID: 4390776752.30>
+          Button, 0x1058482b0, identifier: 'dictation' <AX element pid: 27518, elementOrHash.elementID: 4390413376.26>
+            StaticText, 0x10586c810 <AX element pid: 27518, elementOrHash.elementID: 4390758448.31>
+          Button, 0x105875210, identifier: 'dictation' <AX element pid: 27518, elementOrHash.elementID: 4390413376.26>
+            StaticText, 0x105841890 <AX element pid: 27518, elementOrHash.elementID: 4390758448.31>
+2027-01-01 03:29:37.027 Df TestHost[27518:155c1] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-01 03:29:37.166 Df TestHost[27518:155c1] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-01 03:29:37.264 Df TestHost[27518:147f9] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-01 03:29:37.424 Df TestHost[27518:142e0] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2027-01-01 03:29:37.964 Df TestHost[27518:147f9] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-01 03:29:38.529 Df TestHost[27518:147f9] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-01 03:29:38.661 Df TestHost[27518:147f9] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x105b46b40, pid: 27518 <App element pid: 27518>
+  Window (Main), 0x105b4c970 <AX element pid: 27518, elementOrHash.elementID: 4390438128.4>
+    Other, 0x105a6e5d0 <AX element pid: 27518, elementOrHash.elementID: 4390617248.5>
+      Other, 0x105a69a50 <AX element pid: 27518, elementOrHash.elementID: 4387726112.6>
+        Other, 0x105a6e170 <AX element pid: 27518, elementOrHash.elementID: 4390627648.7>
+          TextField, 0x105a188f0, identifier: 'field', Keyboard Focused <AX element pid: 27518, elementOrHash.elementID: 4378923008.8>
+          StaticText, 0x105a1beb0, identifier: 'kb' <AX element pid: 27518, elementOrHash.elementID: 4389434960.9>
+  Window, 0x105a32450 <AX element pid: 27518, elementOrHash.elementID: 4404514816.10>
+    Other, 0x1059485f0 <AX element pid: 27518, elementOrHash.elementID: 4389623872.12>
+      Other, 0x1059398f0 <AX element pid: 27518, elementOrHash.elementID: 4389729248.14>
+      Other, 0x10593b1f0 <AX element pid: 27518, elementOrHash.elementID: 4389625392.15>
+        Other, 0x10593ba20, identifier: 'inputView' <AX element pid: 27518, elementOrHash.elementID: 4389844528.84>
+  Window, 0x105942920 <AX element pid: 27518, elementOrHash.elementID: 4412517888.11>
+    Other, 0x105948cb0 <AX element pid: 27518, elementOrHash.elementID: 4388468256.13>
+      Other, 0x1059376f0 <AX element pid: 27518, elementOrHash.elementID: 4388397680.16>
+        Other, 0x105938120 <AX element pid: 27518, elementOrHash.elementID: 4387846528.85>
+          Other, 0x10595f5a0 <AX element pid: 27518, elementOrHash.elementID: 4388090848.86>
+            Other, 0x10592fcd0 <AX element pid: 27518, elementOrHash.elementID: 4387558592.88>
+        Other, 0x105927cb0 <AX element pid: 27518, elementOrHash.elementID: 4388562800.20>
+          Other, 0x105934ca0 <AX element pid: 27518, elementOrHash.elementID: 4388348160.87>
+            RemotePlaceholder, 0x105938380, pid: 27968 <AX element pid: 27968, elementOrHash.elementID: 2570265912282540902.9999>
+        Other, 0x105a68fb0 <AX element pid: 27518, elementOrHash.elementID: 4387863552.21>
+          Button, 0x105a290a0 <AX element pid: 27518, elementOrHash.elementID: 4390775440.25>
+            StaticText, 0x105a44ff0 <AX element pid: 27518, elementOrHash.elementID: 4390776752.30>
+          Button, 0x105a898e0, identifier: 'dictation' <AX element pid: 27518, elementOrHash.elementID: 4390413376.26>
+            StaticText, 0x105a305b0 <AX element pid: 27518, elementOrHash.elementID: 4390758448.31>
+          Button, 0x105a4b580, identifier: 'dictation' <AX element pid: 27518, elementOrHash.elementID: 4390413376.26>
+            StaticText, 0x105a06150 <AX element pid: 27518, elementOrHash.elementID: 4390758448.31>
+2027-01-01 03:29:38.841 Df TestHost[27518:147f9] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-01 03:29:38.910 Df TestHost[27518:147f9] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-01 03:29:39.033 Df TestHost[27518:155c1] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-01 03:29:39.190 Df TestHost[27518:142e0] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2027-01-01 03:29:39.493 Df TestHost[27518:155c1] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
