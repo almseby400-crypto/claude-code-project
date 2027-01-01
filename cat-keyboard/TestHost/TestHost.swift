@@ -113,6 +113,7 @@ final class BenchController: UIViewController, BoardDelegate {
             for (a, w) in [("كيف ", "حالك"), ("صباح ", "الخير"), ("ان ", "شاء")] { text = a; await wait(0.5); check("after \(a)\(round)", b.words.first == w && b.words.count >= 2, "\(b.words)") }
             text = "قلم "; await wait(0.5); let g1 = b.words; text = "جبل "; await wait(0.5); check("not always the same words \(round)", g1 != b.words, "\(g1) \(b.words)")
             text = "السل"; await wait(0.5); let g2 = b.words; text = "ذنبر"; await wait(0.5); check("two words while typing \(round)", g2.count >= 2 && !g2.contains("") && b.words.count >= 2 && !b.words.contains(""), "\(g2) \(b.words)")
+            text = "نبربنبينبرب"; await wait(0.9); check("two words even for nonsense \(round)", b.words.count == 2 && !b.words.contains(""), "\(b.words)")
             text = "كيف "; await wait(0.5); let g3 = b.words; typing = true; text = "السل"; typing = false; b.reread(marked: true); await wait(0.4); check("marking text leaves the words \(round)", b.words == g3, "\(b.words)"); await wait(0.2)
             text = ""; for k in [KeyKind.space, .char("ا"), .space] { let t = down(k); await wait(0.05); timed { b.touchesCancelled([t], with: nil) }; await wait(0.5) }
             check("taps iOS takes away \(round)", text == " ا ", "'\(text)'")

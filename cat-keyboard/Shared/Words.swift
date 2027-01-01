@@ -19,8 +19,8 @@ enum Words {
             let w = up ? e.word.prefix(1).uppercased() + e.word.dropFirst() : e.word
             if w != typed { out.append(w); if out.count == 3 { break } }
         }
-        // nothing, or only one: the nearest words with one or two letters fewer
-        var cut = p; while out.count < 2, cut.count > 2, p.count - cut.count < 2 { cut.removeLast(); for e in list(arabic) where e.plain.hasPrefix(cut) && !out.contains(e.word) && e.plain != p && abs(e.plain.count - p.count) < 2 { out.append(e.word); if out.count == 2 { break } } }
+        // nothing, or only one: the commonest words that begin the way this one does
+        var cut = p; while out.count < 2, cut.count > 1 { cut.removeLast(); for e in list(arabic) where e.plain.hasPrefix(cut) && !out.contains(e.word) && e.plain != p { out.append(e.word); if out.count == 2 { break } } }
         return out
     }
 
