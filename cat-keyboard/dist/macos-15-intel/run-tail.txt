@@ -1,69 +1,69 @@
-    t =    22.95s Find the "kb" StaticText
-    t =    23.07s Find the "kb" StaticText
-    t =    24.69s Find the "kb" StaticText
-    t =    26.41s Added attachment named 'words-left'
-    t =    26.42s Press Target Application 'com.almseby.testhost'[0.00, 0.00] -> (40.0, 567.0) for 0.8 seconds, then drag to Target Application 'com.almseby.testhost'[0.00, 0.00] -> (201.0, 567.0) with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
-    t =    26.42s     Wait for com.almseby.testhost to idle
-    t =    26.43s     Find the Target Application 'com.almseby.testhost'
-    t =    26.63s     Check for interrupting elements affecting "TestHost" Application
-    t =    26.81s     Synthesize event
-    t =    26.84s         Find the Target Application 'com.almseby.testhost'
-    t =    27.05s         Find the Target Application 'com.almseby.testhost'
-    t =    27.18s         Find the Target Application 'com.almseby.testhost'
-    t =    27.34s         Find the Target Application 'com.almseby.testhost'
-    t =    27.54s         Find the Target Application 'com.almseby.testhost'
-    t =    29.69s     Wait for com.almseby.testhost to idle
-    t =    31.37s Added attachment named 'words-middle'
-    t =    31.37s Press Target Application 'com.almseby.testhost'[0.00, 0.00] -> (201.0, 567.0) for 0.8 seconds, then drag to Target Application 'com.almseby.testhost'[0.00, 0.00] -> (362.0, 567.0) with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
-    t =    31.37s     Wait for com.almseby.testhost to idle
-    t =    31.38s     Find the Target Application 'com.almseby.testhost'
-    t =    31.53s     Check for interrupting elements affecting "TestHost" Application
-    t =    31.66s     Synthesize event
-    t =    31.67s         Find the Target Application 'com.almseby.testhost'
-    t =    31.79s         Find the Target Application 'com.almseby.testhost'
-    t =    31.93s         Find the Target Application 'com.almseby.testhost'
-    t =    32.06s         Find the Target Application 'com.almseby.testhost'
-    t =    32.26s         Find the Target Application 'com.almseby.testhost'
-    t =    34.50s     Wait for com.almseby.testhost to idle
-    t =    36.16s Added attachment named 'words-right'
-    t =    36.16s Press Target Application 'com.almseby.testhost'[0.00, 0.00] -> (362.0, 567.0) for 0.8 seconds, then drag to Target Application 'com.almseby.testhost'[0.00, 0.00] -> (201.0, 567.0) with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
-    t =    36.16s     Wait for com.almseby.testhost to idle
-    t =    36.19s     Find the Target Application 'com.almseby.testhost'
-    t =    36.31s     Check for interrupting elements affecting "TestHost" Application
-    t =    36.47s     Synthesize event
-    t =    36.51s         Find the Target Application 'com.almseby.testhost'
-    t =    36.72s         Find the Target Application 'com.almseby.testhost'
-    t =    36.85s         Find the Target Application 'com.almseby.testhost'
-    t =    37.13s         Find the Target Application 'com.almseby.testhost'
-    t =    37.39s         Find the Target Application 'com.almseby.testhost'
-    t =    39.66s     Wait for com.almseby.testhost to idle
-    t =    41.40s Added attachment named 'words-middle-again'
-    t =    41.40s Press Target Application 'com.almseby.testhost'[0.00, 0.00] -> (201.0, 567.0) for 0.8 seconds, then drag to Target Application 'com.almseby.testhost'[0.00, 0.00] -> (40.0, 567.0) with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
-    t =    41.40s     Wait for com.almseby.testhost to idle
-    t =    41.41s     Find the Target Application 'com.almseby.testhost'
-    t =    41.65s     Check for interrupting elements affecting "TestHost" Application
-    t =    41.80s     Synthesize event
-    t =    41.83s         Find the Target Application 'com.almseby.testhost'
-    t =    42.10s         Find the Target Application 'com.almseby.testhost'
-    t =    42.37s         Find the Target Application 'com.almseby.testhost'
-    t =    42.57s         Find the Target Application 'com.almseby.testhost'
-    t =    42.72s         Find the Target Application 'com.almseby.testhost'
-    t =    44.92s     Wait for com.almseby.testhost to idle
-    t =    46.49s Added attachment named 'words-left-again'
-    t =    46.50s Tear Down
-Test Case '-[UITests.UITests test7WordsMakeRoomForTheCat]' passed (47.299 seconds).
-Test Suite 'UITests' failed at 2027-01-01 21:28:03.840.
-	 Executed 4 tests, with 1 failure (0 unexpected) in 796.968 (797.002) seconds
-Test Suite 'UITests.xctest' failed at 2027-01-01 21:28:03.842.
-	 Executed 4 tests, with 1 failure (0 unexpected) in 796.968 (797.005) seconds
-Test Suite 'Selected tests' failed at 2027-01-01 21:28:03.844.
-	 Executed 4 tests, with 1 failure (0 unexpected) in 796.968 (797.007) seconds
-2027-01-01 21:29:36.407 xcodebuild[17243:57182] [MT] IDETestOperationsObserverDebug: 1020.514 elapsed -- Testing started completed.
-2027-01-01 21:29:36.408 xcodebuild[17243:57182] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2027-01-01 21:29:36.408 xcodebuild[17243:57182] [MT] IDETestOperationsObserverDebug: 1020.514 sec, +1020.514 sec -- end
+    t =   246.58s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (71.5, 772.0)
+    t =   246.58s     Wait for com.almseby.testhost to idle
+    t =   246.60s     Find the Target Application 'com.almseby.testhost'
+    t =   246.75s     Check for interrupting elements affecting "TestHost" Application
+    t =   246.86s     Synthesize event
+    t =   246.88s         Find the Target Application 'com.almseby.testhost'
+    t =   246.99s         Find the Target Application 'com.almseby.testhost'
+    t =   247.13s         Find the Target Application 'com.almseby.testhost'
+    t =   247.53s     Wait for com.almseby.testhost to idle
+    t =   247.54s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (189.3, 772.0)
+    t =   247.54s     Wait for com.almseby.testhost to idle
+    t =   247.55s     Find the Target Application 'com.almseby.testhost'
+    t =   247.69s     Check for interrupting elements affecting "TestHost" Application
+    t =   247.86s     Synthesize event
+    t =   247.87s         Find the Target Application 'com.almseby.testhost'
+    t =   248.31s         Find the Target Application 'com.almseby.testhost'
+    t =   248.71s         Find the Target Application 'com.almseby.testhost'
+    t =   249.14s     Wait for com.almseby.testhost to idle
+    t =   249.76s Added attachment named 'typing'
+    t =   249.76s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (114.7, 772.0)
+    t =   249.76s     Wait for com.almseby.testhost to idle
+    t =   249.78s     Find the Target Application 'com.almseby.testhost'
+    t =   249.89s     Check for interrupting elements affecting "TestHost" Application
+    t =   250.04s     Synthesize event
+    t =   250.06s         Find the Target Application 'com.almseby.testhost'
+    t =   250.15s         Find the Target Application 'com.almseby.testhost'
+    t =   250.25s         Find the Target Application 'com.almseby.testhost'
+    t =   250.65s     Wait for com.almseby.testhost to idle
+    t =   253.70s Added attachment named 'emoji-recent'
+    t =   253.71s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (134.1, 772.0)
+    t =   253.72s     Wait for com.almseby.testhost to idle
+    t =   253.78s     Find the Target Application 'com.almseby.testhost'
+    t =   254.12s     Check for interrupting elements affecting "TestHost" Application
+    t =   254.44s     Synthesize event
+    t =   254.48s         Find the Target Application 'com.almseby.testhost'
+    t =   254.67s         Find the Target Application 'com.almseby.testhost'
+    t =   255.08s         Find the Target Application 'com.almseby.testhost'
+    t =   255.82s     Wait for com.almseby.testhost to idle
+    t =   257.71s Added attachment named 'emoji-animals'
+    t =   257.71s Find the "field" TextField
+    t =   258.02s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (30.0, 610.0)
+    t =   258.02s     Wait for com.almseby.testhost to idle
+    t =   258.03s     Find the Target Application 'com.almseby.testhost'
+    t =   258.43s     Check for interrupting elements affecting "TestHost" Application
+    t =   258.86s     Synthesize event
+    t =   258.90s         Find the Target Application 'com.almseby.testhost'
+    t =   259.06s         Find the Target Application 'com.almseby.testhost'
+    t =   259.35s         Find the Target Application 'com.almseby.testhost'
+    t =   259.94s     Wait for com.almseby.testhost to idle
+    t =   260.95s Find the "field" TextField
+UITEST emoji typed:  🐵
+    t =   261.17s Find the "field" TextField
+    t =   261.44s Tear Down
+Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' failed (264.309 seconds).
+Test Suite 'UITests' failed at 2027-01-01 22:05:56.785.
+	 Executed 2 tests, with 7 failures (0 unexpected) in 563.513 (563.518) seconds
+Test Suite 'UITests.xctest' failed at 2027-01-01 22:05:56.786.
+	 Executed 2 tests, with 7 failures (0 unexpected) in 563.513 (563.520) seconds
+Test Suite 'Selected tests' failed at 2027-01-01 22:05:56.788.
+	 Executed 2 tests, with 7 failures (0 unexpected) in 563.513 (563.524) seconds
+2027-01-01 22:07:35.696 xcodebuild[17500:57730] [MT] IDETestOperationsObserverDebug: 818.865 elapsed -- Testing started completed.
+2027-01-01 22:07:35.697 xcodebuild[17500:57730] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 22:07:35.697 xcodebuild[17500:57730] [MT] IDETestOperationsObserverDebug: 818.866 sec, +818.865 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2027.01.01_21-10-40-+0000.xcresult
+	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2027.01.01_21-51-19-+0000.xcresult
 
 ** TEST FAILED **
 
