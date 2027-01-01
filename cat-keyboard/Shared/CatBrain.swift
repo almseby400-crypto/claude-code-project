@@ -31,7 +31,7 @@ final class CatBrain {
     private(set) var kind = min(1, max(0, UserDefaults.standard.integer(forKey: "cat")))
     private let cache = NSCache<NSString, UIImage>()
     private var pops: [Pop] = [], hits: [Double] = [], clip: Clip?, now = CACurrentMediaTime(), last = CACurrentMediaTime()
-    private var key = 0, keyUntil = 0.0, mouse = 7, mouseUntil = 0.0, blinkFrom = -100.0, nextBlink = 0.0, restFrom = 0.0, strokes = 0
+    private var key = 0, keyUntil = 0.0, mouse = 7, mouseUntil = 0.0, blinkFrom = -100.0, nextBlink = 0.0, restFrom = 0.0, strokes = 0, turnLeft = false
     private(set) var shown = "", dirty = true
     /// Seconds without typing or touch before Murhaf falls asleep and Tota takes up her knitting.
     static let restAfter = 4.0
@@ -65,9 +65,9 @@ final class CatBrain {
         hits.append(t); hits.removeAll { t - $0 > 1 }
         if hits.count > 10 { hits = []; play("mad", 10, 4.5) }
         guard !label.isEmpty else { return }
-        // letters fly off to the sides, past the ears, never over the face
-        let x: CGFloat = key >= 33 ? 0.5 : 0.86 - 0.62 * CGFloat(key % 11) / 10, side: CGFloat = x < 0.42 ? 0.08 : 0.84
-        let p = Pop(text: label, x: x, born: t, dx: side - x + .random(in: -0.06...0.06), turn: .random(in: -0.3...0.3))
+        // letters leave from his paws in turn, one to the left and one to the right, and fly outwards, clear of his tie and face
+        turnLeft.toggle(); let x: CGFloat = turnLeft ? 0.17 : 0.74, side: CGFloat = turnLeft ? 0.07 : 0.88
+        let p = Pop(text: label, x: x, born: t, dx: side - x + .random(in: -0.04...0.04), turn: .random(in: -0.3...0.3))
         if let f = onPop { f(p.text, p.x, p.dx, p.turn); return }
         pops.append(p); if pops.count > 6 { pops.removeFirst() }
     }
@@ -148,11 +148,11 @@ final class CatBrain {
         picture()?.draw(in: box)
         let ink = UIColor(hex: 0x1d1a20), u = box.height / 100
         for p in pops {
-            let k = CGFloat(max(0, now - p.born) / 0.95), up = 1 - (1 - k) * (1 - k)
+            let k = CGFloat(max(0, now - p.born) / 0.95), up = k
             let attr: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 10 * u, weight: .bold), .foregroundColor: ink]
             let t = p.text as NSString, ts = t.size(withAttributes: attr), w = max(15 * u, ts.width + 6 * u), h = 14.5 * u
             c.saveGState(); c.setAlpha(min(1, (1 - k) * 2.6))
-            c.translateBy(x: min(max(box.minX + (p.x + p.dx * up) * box.width, w / 2 + 2), size.width - w / 2 - 2), y: box.minY + (0.72 - 0.5 * up) * box.height); c.rotate(by: p.turn * up)
+            c.translateBy(x: min(max(box.minX + (p.x + p.dx * up) * box.width, w / 2 + 2), size.width - w / 2 - 2), y: box.minY + (0.72 - 0.56 * up) * box.height); c.rotate(by: p.turn * up)
             let grow = min(1, 0.5 + k * 5); c.scaleBy(x: grow, y: grow)
             func plate(_ dy: CGFloat) -> CGPath { CGPath(roundedRect: CGRect(x: -w / 2, y: -h / 2 + dy, width: w, height: h), cornerWidth: 4 * u, cornerHeight: 4 * u, transform: nil) }
             c.setFillColor(ink.cgColor); c.addPath(plate(1.5 * u)); c.fillPath()

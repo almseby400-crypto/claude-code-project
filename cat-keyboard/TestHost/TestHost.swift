@@ -34,12 +34,14 @@ final class FakeTouch: UITouch { var p = CGPoint.zero, stamp = 0.0; override var
 
 final class BenchController: UIViewController, BoardDelegate {
     private let b = BoardView(), out = UITextView()
-    private var text = "", moves = 0, lines: [String] = [], bad = 0, link: CADisplayLink?, lastTick = 0.0, gap = 0.0, worst = 0.0, spent = 0.0, count = 0, slowest = ""
-    func insert(_ s: String) { text += s }
-    func deleteBackward() { _ = text.popLast() }
+    private var text = "" { didSet { if !typing { b.reread() } } }
+    private var typing = false, lag = 0.0, reads = 0
+    private var moves = 0, lines: [String] = [], bad = 0, link: CADisplayLink?, lastTick = 0.0, gap = 0.0, worst = 0.0, spent = 0.0, count = 0, slowest = ""
+    func insert(_ s: String) { typing = true; text += s; typing = false }
+    func deleteBackward() { typing = true; _ = text.popLast(); typing = false }
     func moveCursor(_ n: Int) { moves += n }
     func nextKeyboard() {}
-    var textBefore: String { text }
+    var textBefore: String { reads += 1; if lag > 0 { Thread.sleep(forTimeInterval: lag) }; return text }
 
     override func viewDidLoad() {
         super.viewDidLoad(); view.backgroundColor = UIColor(white: 0.82, alpha: 1)
@@ -104,6 +106,14 @@ final class BenchController: UIViewController, BoardDelegate {
                 await press(.char("ا")); let t = down(.space); await wait(h / 2); t.p.x += dx; b.touchesMoved([t], with: nil); await wait(h / 2); up(t); want += "ا "; await wait(0.5)
             }
             check("space held or smudged \(round)", text == want, "'\(text)'")
+            reset(); reads = 0; lag = 0.25                                  // an app that answers slowly
+            for c in ar + ar { await press(kind(c)); await wait(0.03) }
+            check("slow app, no key waits \(round)", text == ar + ar && reads == 0 && worst < 0.1, String(format: "%d questions, worst %.0f ms", reads, worst * 1000)); lag = 0
+            text = ""; await press(.char("ا")); let sp = down(.space); check("space is there at once \(round)", text == "ا ", "'\(text)'"); up(sp); await wait(0.5)
+            for (a, w) in [("كيف ", "حالك"), ("صباح ", "الخير"), ("ان ", "شاء")] { text = a; await wait(0.5); check("after \(a)\(round)", b.words.first == w && b.words.count >= 2, "\(b.words)") }
+            text = "قلم "; await wait(0.5); let g1 = b.words; text = "جبل "; await wait(0.5); check("not always the same words \(round)", g1 != b.words, "\(g1) \(b.words)")
+            text = "السل"; await wait(0.5); let g2 = b.words; text = "ذنبر"; await wait(0.5); check("two words while typing \(round)", g2.count >= 2 && !g2.contains("") && b.words.count >= 2 && !b.words.contains(""), "\(g2) \(b.words)")
+            text = "كيف "; await wait(0.5); let g3 = b.words; typing = true; text = "السل"; typing = false; b.reread(marked: true); await wait(0.4); check("marking text leaves the words \(round)", b.words == g3, "\(b.words)"); await wait(0.2)
             text = ""; for k in [KeyKind.space, .char("ا"), .space] { let t = down(k); await wait(0.05); timed { b.touchesCancelled([t], with: nil) }; await wait(0.5) }
             check("taps iOS takes away \(round)", text == " ا ", "'\(text)'")
             text = ""; let gone = down(.space); gone.p.y -= 160; b.touchesCancelled([gone], with: nil); check("a swipe away types nothing \(round)", text.isEmpty, "'\(text)'"); text = want
@@ -125,13 +135,13 @@ final class BenchController: UIViewController, BoardDelegate {
                 size(z, cat: round % 2); let first = b.point(of: .char("ض"))?.y ?? 0, m = b.mini.frame
                 check("size \(z) \(round)", b.bounds.height == h && m.size == Settings.sizes[z] && m.maxY <= first - 21, "\(b.bounds.height) \(m)")
             }
-            for x in [0.0, 0.35, 0.5, 0.65, 1.0] { for z in 0...2 { UserDefaults.standard.set(x, forKey: "catX"); size(z, cat: 0); b.setNeedsLayout(); check("words clear of the cat \(x) \(z)", b.wordsClearOfCat) } }
+            for x in [0.0, 0.35, 0.5, 0.65, 1.0] { for z in 0...2 { UserDefaults.standard.set(x, forKey: "catX"); size(z, cat: 0); b.setNeedsLayout(); let p = b.wordPlaces, c = b.mini.frame, l = p.filter { $0.midX < c.midX }.count, want = x == 0 ? 0 : x == 1 ? 2 : l; check("words clear of the cat \(x) \(z)", b.wordsClearOfCat && p.count == 2 && l == want && (x != 0.5 || l == 1) && !p.contains { $0.width < 44 }, "\(l) of \(p.count) on his left \(p.map { Int($0.width) })") } }
             UserDefaults.standard.removeObject(forKey: "catX"); size(2, cat: 0)
             b.toggleChoices(); check("choices open \(round)", b.isChoosing); await wait(0.2); b.toggleChoices(); check("choices close \(round)", !b.isChoosing && b.point(of: .char("ض")) != nil)
             for (cat, name) in [(0, "sleep"), (1, "knit")] {
                 size(2, cat: cat); await press(.char("ا")); await wait(3.5); let early = b.mini.brain.shown; await wait(1.0); let late = b.mini.brain.shown
                 check("cat \(cat) rests after 4 s \(round)", !early.hasPrefix(name) && late.hasPrefix(name), "\(early) then \(late)")
-                await wait(2); let t = down(.char("ا")); await wait(0.03); up(t); await wait(0.09); check("cat \(cat) back to typing \(round)", !b.mini.brain.shown.hasPrefix(name), b.mini.brain.shown)
+                await wait(2); let t = down(.char("ا")); await wait(0.03); up(t); await wait(0.09); check("no z when awake \(cat) \(round)", b.mini.snoring == 0); check("cat \(cat) back to typing \(round)", !b.mini.brain.shown.hasPrefix(name), b.mini.brain.shown)
             }
         }
         out.text = (["DONE \(bad) failed"] + lines).joined(separator: "\n"); print("BENCH DONE \(bad) failed")

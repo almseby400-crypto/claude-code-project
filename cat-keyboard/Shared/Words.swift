@@ -19,6 +19,23 @@ enum Words {
             let w = up ? e.word.prefix(1).uppercased() + e.word.dropFirst() : e.word
             if w != typed { out.append(w); if out.count == 3 { break } }
         }
+        // nothing, or only one: the nearest words with one or two letters fewer
+        var cut = p; while out.count < 2, cut.count > 2, p.count - cut.count < 2 { cut.removeLast(); for e in list(arabic) where e.plain.hasPrefix(cut) && !out.contains(e.word) && e.plain != p && abs(e.plain.count - p.count) < 2 { out.append(e.word); if out.count == 2 { break } } }
+        return out
+    }
+
+    private static var after: [Bool: [String: [String]]] = [:]
+    private static let usual: [Bool: [String]] = [true: ["في", "على", "من", "اللي", "مع", "بس", "ما", "إن", "عشان", "هذا"], false: ["the", "and", "to", "is", "in", "for", "with", "I", "that", "a"]]
+    /// What often comes after the word just finished. A word that is not in the list gets common words, but not the same ones every time.
+    static func next(after last: String, arabic: Bool) -> [String] {
+        if after[arabic] == nil, let u = Bundle.main.url(forResource: arabic ? "next-ar" : "next-en", withExtension: "txt"), let t = try? String(contentsOf: u, encoding: .utf8) {
+            var d: [String: [String]] = [:]
+            for l in t.split(separator: "\n") { let w = l.split(separator: " ").map(String.init); if w.count > 1, d[plain(w[0])] == nil { var n: [String] = []; for x in w.dropFirst() where !n.contains(x) { n.append(x) }; d[plain(w[0])] = n } }
+            after = [arabic: d]
+        }
+        let p = plain(last), pool = (usual[arabic] ?? []).filter { plain($0) != p }; var out = after[arabic]?[p] ?? []
+        let start = p.unicodeScalars.reduce(0) { $0 &+ Int($1.value) } % max(1, pool.count)
+        for i in 0..<pool.count where out.count < 3 { let w = pool[(start + i * 3) % pool.count]; if !out.contains(w) { out.append(w) } }
         return out
     }
 }

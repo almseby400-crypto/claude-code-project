@@ -73,13 +73,13 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     private var emojiGrid: UICollectionView?
     var showsGlobe = false { didSet { if oldValue != showsGlobe { rebuild() } } }
 
-    private final class Press { var cap: KeyCap?; var timer: Timer?; var alts: [UILabel] = []; var pick = 0; var choosing = false; var startX: CGFloat = 0; var cursorX: CGFloat?; var slid = false; var done = false; var began = 0.0 }
+    private final class Press { var cap: KeyCap?; var timer: Timer?; var alts: [UILabel] = []; var pick = 0; var choosing = false; var startX: CGFloat = 0; var cursorX: CGFloat?; var slid = false; var done = false; var typed = false; var began = 0.0 }
     private var presses: [UITouch: Press] = [:]
 
     override init(frame: CGRect) {
         super.init(frame: frame); Symbols.warm()
         isMultipleTouchEnabled = true; backgroundColor = .clear; semanticContentAttribute = .forceLeftToRight
-        bar.choose = { [weak self] w in self?.complete(w) }; addSubview(bar); addSubview(mini); mini.moved = { [weak self] in self?.setNeedsLayout() }; mini.held = { [weak self] in self?.showPanel() }
+        bar.choose = { [weak self] w in self?.complete(w) }; addSubview(bar); addSubview(mini); mini.dragging = { [weak self] in self?.placeWords(moving: true) }; mini.moved = { [weak self] in self?.setNeedsLayout() }; mini.held = { [weak self] in self?.showPanel() }
         mini.swapped = { [weak self] in guard let self = self else { return }; var s = self.settings; s.cat = 1 - s.cat; self.choose(s) }
         bubble.isHidden = true; bubble.isUserInteractionEnabled = false; bubble.layer.cornerRadius = 11; bubble.layer.cornerCurve = .continuous
         bubble.layer.shadowOpacity = 0.3; bubble.layer.shadowRadius = 5; bubble.layer.shadowOffset = CGSize(width: 0, height: 2)
@@ -104,7 +104,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     func open(for type: UIKeyboardType) {
         let saved = UserDefaults.standard.object(forKey: "arabic") as? Bool ?? true, latin: [UIKeyboardType] = [.emailAddress, .URL, .asciiCapable, .twitter], digits: [UIKeyboardType] = [.numberPad, .decimalPad, .phonePad, .numbersAndPunctuation, .asciiCapableNumberPad]
         arabic = saved && !latin.contains(type); page = digits.contains(type) ? .numbers : .letters; shift = 0; panel?.removeFromSuperview(); panel = nil
-        rebuild(); autoShift(); refreshSuggestions()
+        rebuild(); reread()
     }
 
     static func height(landscape: Bool, _ s: Settings) -> CGFloat { landscape ? 194 : 262 + s.extra }
@@ -166,10 +166,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         let W = bounds.width, m: CGFloat = 3.6, k = wide ? 1.35 : W / 390, gap: CGFloat = 6.1, pitch: CGFloat = wide ? 39 : 54, h: CGFloat = wide ? 32 : 42.7
         mini.size = Settings.sizes[wide ? 0 : settings.size]
         if !mini.isHidden { mini.settle(in: bounds) }
-        // on the suggestion row the cat takes his place and the words share the rest,
-        // on whichever side of him has more room, so that he never sits on a word
-        let docked = !mini.isHidden && mini.frame.midY < top, before = mini.frame.minX - 4, after = W - mini.frame.maxX - 4, room = docked ? max(before, after) : W
-        bar.frame = CGRect(x: docked && after >= before ? W - after : 0, y: extra, width: room, height: top - extra); bar.count = !docked ? 3 : room > 170 ? 2 : 1
+        placeWords(moving: false)
         let columns = CGFloat(arabic && page == .letters ? 11 : 10), P = (W - 2 * m) / columns
         for (i, row) in caps.enumerated() {
             let y = top + CGFloat(i + 4 - caps.count) * pitch, left = m + gap / 2, right = W - m - gap / 2
@@ -189,6 +186,18 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         let from: CGFloat = mini.isHidden ? 6 : top
         emojiGrid?.frame = CGRect(x: 0, y: from, width: W, height: top + 3 * pitch - 4 - from)
         if page == .emoji, let c = caps.last?.first(where: { $0.key.kind == .tabs }) { tabs.frame = c.frame; markTab() }
+    }
+    /// The suggestions make room for the cat wherever he sits: both on his wide side, or one on each side when he is in the middle.
+    /// They move along while he is being dragged, so he never covers a word.
+    private func placeWords(moving: Bool) {
+        let W = bounds.width, f = mini.frame, docked = !mini.isHidden && f.midY < top && f.maxY > extra, left = max(0, f.minX - 4), right = max(0, W - f.maxX - 4)
+        bar.frame = CGRect(x: 0, y: extra, width: W, height: max(0, top - extra))
+        let spots: [ClosedRange<CGFloat>]
+        func halves(_ a: CGFloat, _ b: CGFloat) -> [ClosedRange<CGFloat>] { [a...((a + b) / 2), ((a + b) / 2)...b] }
+        if !docked { spots = (0..<3).map { W / 3 * CGFloat($0)...(W / 3 * CGFloat($0 + 1)) } }
+        else if min(left, right) > 62, max(left, right) < min(left, right) * 1.8 { spots = [0...left, (W - right)...W] }
+        else if right >= left { spots = halves(W - right, W) } else { spots = halves(0, left) }
+        bar.place(spots, moving: moving)
     }
     func setDark(_ d: Bool) { if d != dark { dark = d; paint() } }
     /// The outlined face, as on the iPhone's own keyboard: iOS swaps the two drawings by itself in dark mode.
@@ -213,9 +222,20 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     }
 
     // MARK: suggestions
-    private func lastWord() -> String { let b = delegate?.textBefore ?? ""; return String(b.reversed().prefix { $0.isLetter || $0 == "'" }.reversed()) }
-    func refreshSuggestions() { let w = lastWord(), b = w.isEmpty ? (delegate?.textBefore ?? "").trimmingCharacters(in: .whitespaces) : ""; bar.update(word: w, fresh: b.isEmpty || b.last.map { ".?!؟\n".contains($0) } ?? true, arabic: arabic) }
-    private func complete(_ shown: String) { let w = shown.trimmingCharacters(in: CharacterSet(charactersIn: "“”")); for _ in lastWord() { delegate?.deleteBackward() }; delegate?.insert(w + " "); refreshSuggestions(); autoShift() }
+    /// What stands before the cursor, kept here. Asking the other app for it can take long, and the next key would wait for the answer;
+    /// so typing only ever uses this copy, and the keyboard reads the real text again once typing pauses.
+    private var before = ""
+    /// Words are marked in the text: the suggestions stay as they are, and choosing one replaces the marked words.
+    private var marked = false
+    func reread(marked m: Bool = false) { before = delegate?.textBefore ?? ""; marked = m; if !m { refreshSuggestions(); autoShift() } }
+    private func write(_ s: String) { delegate?.insert(s); before += s; if before.count > 400 { before = String(before.suffix(200)) }; marked = false }
+    private func unwrite() { delegate?.deleteBackward(); if !before.isEmpty && !marked { before.removeLast() }; marked = false }
+    private func lastWord() -> String { String(before.reversed().prefix { $0.isLetter || $0 == "'" }.reversed()) }
+    func refreshSuggestions() {
+        let w = lastWord(), b = w.isEmpty ? before.trimmingCharacters(in: .whitespaces) : "", fresh = b.isEmpty || b.last.map { ".?!؟\n".contains($0) } ?? true || before.hasSuffix("\n")
+        bar.update(word: w, last: fresh ? "" : String(b.reversed().prefix { $0.isLetter || $0 == "'" }.reversed()), fresh: fresh, arabic: arabic)
+    }
+    private func complete(_ shown: String) { let w = shown.trimmingCharacters(in: CharacterSet(charactersIn: "“”")); if !marked { for _ in lastWord() { unwrite() } }; write(w + " "); refreshSuggestions(); autoShift() }
 
     // MARK: touches
     private func d(_ r: CGRect, _ p: CGPoint) -> CGFloat { hypot(max(r.minX - p.x, 0, p.x - r.maxX), max(r.minY - p.y, 0, p.y - r.maxY) * 1.4) }
@@ -226,8 +246,8 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         if n != cell { cell = n; CatLink.finger(n); mini.brain.finger(n) }
     }
     private func show(_ s: String) { CatLink.pressed(s); let n = CatLink.name(for: s); if let k = CatLink.table[n] { mini.brain.press(slot: k.slot, label: n == "other" && s.count == 1 ? s : k.label) } }
-    private func put(_ s: String) { delegate?.insert(s); show(s) }
-    private func erase() { delegate?.deleteBackward(); show("⌫") }
+    private func put(_ s: String) { write(s); show(s) }
+    private func erase() { unwrite(); show("⌫") }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         if panel != nil { return }
@@ -241,12 +261,13 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
                 erase(); p.done = true; let since = CACurrentMediaTime(); var n = 0
                 p.timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
                     guard CACurrentMediaTime() - since > 0.45, let self = self else { return }; n += 1
-                    self.erase(); if n > 20 { self.delegate?.deleteBackward(); self.delegate?.deleteBackward() }
+                    self.erase(); if n > 20 { self.unwrite(); self.unwrite() }
                 }
-            case .space:                                                // hold, then slide to move the cursor
+            case .space:                                                // types at once, the moment it is touched; hold, then slide to move the cursor
+                p.done = true; p.typed = true; space(); refreshSuggestions()
                 p.timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { [weak self, weak p] _ in
-                    guard let self = self, let p = p, !p.done else { return }
-                    p.done = true; p.cursorX = .nan; self.caps.flatMap { $0 }.forEach { $0.label.alpha = 0.15; $0.icon.alpha = 0.15 }
+                    guard let self = self, let p = p, self.presses.values.contains(where: { $0 === p }) else { return }
+                    p.cursorX = .nan; self.caps.flatMap { $0 }.forEach { $0.label.alpha = 0.15; $0.icon.alpha = 0.15 }
                 }
             case .char: showBubble(p, [c.key.label]); hold(p)
             default: break
@@ -267,7 +288,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
             guard let p = presses[t] else { continue }
             if let x = p.cursorX {
                 if x.isNaN { p.cursorX = at.x; continue }
-                let n = Int((at.x - x) / 9); if n != 0 { p.slid = true; p.cursorX = x + CGFloat(n) * 9; delegate?.moveCursor(arabic ? -n : n) }
+                let n = Int((at.x - x) / 9); if n != 0 { takeBack(p); p.slid = true; p.cursorX = x + CGFloat(n) * 9; delegate?.moveCursor(arabic ? -n : n) }
                 continue
             }
             guard !p.done, let c = p.cap else { continue }
@@ -278,11 +299,13 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     }
     /// A short tap stays a tap even if the phone was busy for a moment: what counts is when the finger really lifted.
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { if t.timestamp - p.began < 0.3 { p.choosing = false }; finish(p); endCursor(p) }; presses[t] = nil } }
-    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { if !stays(t, p) { p.done = true }; p.slid = true; finish(p); endCursor(p); bubble.isHidden = true }; presses[t] = nil } }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { if !stays(t, p) { p.done = true; if p.cursorX == nil { takeBack(p) } }; p.slid = true; finish(p); endCursor(p); bubble.isHidden = true }; presses[t] = nil } }
     /// iOS sometimes takes a tap away for a gesture of its own. A finger still resting on its key meant that key.
     private func stays(_ t: UITouch, _ p: Press) -> Bool { !p.choosing && (p.cap?.frame.insetBy(dx: -8, dy: -8).contains(t.location(in: self)) ?? false) }
-    private func endCursor(_ p: Press) { if p.cursorX != nil { p.cursorX = nil; if !p.slid { space() }; caps.flatMap { $0 }.forEach { $0.label.alpha = 1; $0.icon.alpha = 1 } } }
-    private func setArabic(_ a: Bool) { arabic = a; UserDefaults.standard.set(a, forKey: "arabic"); page = .letters; shift = 0; rebuild(); autoShift(); refreshSuggestions() }
+    /// The press on the space bar turned out to be for moving the cursor, or a swipe: the space it typed goes away again.
+    private func takeBack(_ p: Press) { if p.typed { p.typed = false; if before.hasSuffix(" ") { unwrite() } } }
+    private func endCursor(_ p: Press) { if p.cursorX != nil { p.cursorX = nil; caps.flatMap { $0 }.forEach { $0.label.alpha = 1; $0.icon.alpha = 1 } } }
+    private func setArabic(_ a: Bool) { arabic = a; UserDefaults.standard.set(a, forKey: "arabic"); page = .letters; shift = 0; rebuild(); reread() }
 
     private func finish(_ p: Press) {
         p.timer?.invalidate(); p.timer = nil
@@ -293,9 +316,8 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         case .char(let s):
             bubble.isHidden = true; put(p.choosing ? (p.alts[p.pick].accessibilityLabel ?? s) : s)
             if shift == 1 { shift = 0; showCase() }
-        case .space:
-            space()
-        case .ret: delegate?.insert("\n"); show("↵"); autoShift()
+        case .space: break
+        case .ret: write("\n"); show("↵"); autoShift()
         case .shift:
             let now = CACurrentMediaTime(); shift = shift == 0 ? 1 : (shift == 1 && now - lastShift < 0.35 ? 2 : 0); lastShift = now; showCase()
         case .letters: page = .letters; rebuild()
@@ -310,8 +332,8 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         refreshSuggestions()
     }
     private func space() {
-        let now = CACurrentMediaTime(), b = delegate?.textBefore ?? ""
-        if now - lastSpace < 0.4, b.hasSuffix(" "), let l = b.dropLast().last, l.isLetter || l.isNumber { delegate?.deleteBackward(); delegate?.insert(". "); show(" "); lastSpace = 0 }
+        let now = CACurrentMediaTime(), b = before
+        if now - lastSpace < 0.4, b.hasSuffix(" "), let l = b.dropLast().last, l.isLetter || l.isNumber { unwrite(); write(". "); show(" "); lastSpace = 0 }
         else { put(" "); lastSpace = now }
         if page == .numbers || page == .symbols { page = .letters; rebuild() }
         autoShift()
@@ -319,7 +341,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     private func showCase() { if page == .letters && !arabic { caps.flatMap { $0 }.forEach { $0.setCase(shift > 0) }; paint() } }
     func autoShift() {
         guard !arabic, page == .letters, shift != 2 else { return }
-        let b = delegate?.textBefore ?? "", t = b.trimmingCharacters(in: .whitespaces)
+        let b = before, t = b.trimmingCharacters(in: .whitespaces)
         let want = t.isEmpty || b.hasSuffix("\n") || (b.hasSuffix(" ") && (t.last.map { ".?!".contains($0) } ?? false)) ? 1 : 0
         if want != shift { shift = want; showCase() }
     }
@@ -394,7 +416,9 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     }
 
     /// For the tests: the suggestions and the cat never share a place.
-    var wordsClearOfCat: Bool { layoutIfNeeded(); return mini.isHidden || !bar.frame.insetBy(dx: 2, dy: 2).intersects(mini.frame) }
+var wordPlaces: [CGRect] { layoutIfNeeded(); return bar.places.map { $0.offsetBy(dx: bar.frame.minX, dy: bar.frame.minY) } }
+    var words: [String] { bar.words }
+    var wordsClearOfCat: Bool { let w = wordPlaces; return mini.isHidden || !w.contains { $0.insetBy(dx: 1, dy: 2).intersects(mini.frame) } }
     var emojiTab: Int { tab }
     /// Where a key is; the tests press there.
     func point(of k: KeyKind) -> CGPoint? { layoutIfNeeded(); return caps.flatMap { $0 }.first { $0.key.kind == k }.map { CGPoint(x: $0.frame.midX, y: $0.frame.midY) } }
@@ -403,7 +427,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
 /// Word suggestions above the keys. Nothing typed is kept.
 final class SuggestionBar: UIView {
     var choose: ((String) -> Void)?
-    var count = 3 { didSet { if count != oldValue { setNeedsLayout() } } }
+    private var spots: [ClosedRange<CGFloat>] = []
     private var arabic = true
     private let buttons = (0..<3).map { _ in UIButton(type: .system) }, lines = (0..<2).map { _ in UIView() }
     override init(frame: CGRect) {
@@ -414,23 +438,35 @@ final class SuggestionBar: UIView {
     required init?(coder: NSCoder) { fatalError() }
     @objc private func tap(_ b: UIButton) { if let t = b.title(for: .normal), !t.isEmpty { choose?(t) } }
     func setInk(_ c: UIColor) { buttons.forEach { $0.setTitleColor(c.withAlphaComponent(0.72), for: .normal) }; lines.forEach { $0.backgroundColor = c.withAlphaComponent(0.18) } }
-    override func layoutSubviews() {
-        super.layoutSubviews(); let w = bounds.width / CGFloat(count)
-        for (i, b) in buttons.enumerated() { b.isHidden = i >= count; b.frame = CGRect(x: CGFloat(arabic ? count - 1 - i : i) * w, y: 0, width: w, height: bounds.height - 4).insetBy(dx: 6, dy: 0) }
-        for (i, l) in lines.enumerated() { l.isHidden = i >= count - 1; l.frame = CGRect(x: CGFloat(i + 1) * w, y: bounds.height * 0.26, width: 1, height: bounds.height * 0.44) }
+    /// Only the words themselves take taps; the room between them belongs to the cat and the keys.
+    override func hitTest(_ p: CGPoint, with e: UIEvent?) -> UIView? { let v = super.hitTest(p, with: e); return v === self ? nil : v }
+    /// One stretch of the row for each word, from left to right.
+    func place(_ s: [ClosedRange<CGFloat>], moving: Bool) {
+        guard s != spots || bounds.height != laid else { return }
+        let jump = moving && !spots.isEmpty && (s.count != spots.count || zip(s, spots).contains { abs($0.lowerBound - $1.lowerBound) > 24 })
+        spots = s; if jump { UIView.animate(withDuration: 0.2, delay: 0, options: [.allowUserInteraction, .beginFromCurrentState]) { self.arrange() } } else { arrange() }
     }
+    private var laid: CGFloat = -1
+    private func arrange() {
+        let n = spots.count, H = bounds.height; laid = H
+        for (i, b) in buttons.enumerated() { b.isHidden = i >= n; if i < n { let s = spots[arabic ? n - 1 - i : i]; b.frame = CGRect(x: s.lowerBound, y: 0, width: s.upperBound - s.lowerBound, height: max(0, H - 4)).insetBy(dx: min(6, (s.upperBound - s.lowerBound) / 2), dy: 0) } }
+        for (i, l) in lines.enumerated() { let on = i + 1 < n && abs(spots[i].upperBound - spots[i + 1].lowerBound) < 1; l.isHidden = !on; if on { l.frame = CGRect(x: spots[i].upperBound, y: H * 0.26, width: 1, height: H * 0.44) } }
+    }
+    override func layoutSubviews() { super.layoutSubviews(); arrange() }
+    var places: [CGRect] { buttons.filter { !$0.isHidden }.map(\.frame) }
+    var words: [String] { buttons.filter { !$0.isHidden }.map { $0.title(for: .normal) ?? "" } }
     private static let desk = DispatchQueue(label: "cat.words", qos: .utility)
     private var asked = 0
     /// Looks words up on another thread once typing pauses for a moment; keys never wait for the dictionary.
-    func update(word: String, fresh: Bool, arabic: Bool) {
+    func update(word: String, last: String, fresh: Bool, arabic: Bool) {
         if arabic != self.arabic { self.arabic = arabic; setNeedsLayout() }
         asked += 1; let n = asked
-        // nothing typed yet: the commonest words, as on the iPhone's own keyboard
-        if word.isEmpty { show(arabic ? (fresh ? ["السلام", "أنا", "كيف"] : ["من", "في", "على"]) : (fresh ? ["I", "The", "I'm"] : ["the", "to", "and"])); return }
+        // nothing typed yet: words people start with
+        if word.isEmpty && fresh { show(arabic ? ["السلام", "أنا", "كيف"] : ["I", "The", "I'm"]); return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.07) { [weak self] in
             guard let self = self, self.asked == n else { return }
             SuggestionBar.desk.async { [weak self] in
-                var list = Words.starting(with: word, arabic: arabic); if list.isEmpty { list = ["“\(word)”"] }
+                var list = word.isEmpty ? Words.next(after: last, arabic: arabic) : Words.starting(with: word, arabic: arabic); if list.count < 2 { list.append("“\(word)”") }
                 DispatchQueue.main.async { if let s = self, s.asked == n { s.show(list) } }
             }
         }

@@ -32,6 +32,7 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
     override func viewDidAppear(_ a: Bool) {
         super.viewDidAppear(a); settled = true; fitHeight(); sync()
         // iOS holds back touches near the screen's edges to look for its own swipes, which makes the outer and bottom keys feel stuck
+        var v: UIView? = view; while let u = v { u.gestureRecognizers?.forEach { $0.delaysTouchesBegan = false; $0.delaysTouchesEnded = false }; v = u.superview }
         view.window?.gestureRecognizers?.forEach { $0.delaysTouchesBegan = false; $0.delaysTouchesEnded = false }
         setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
     }
@@ -44,7 +45,14 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
         if let h = height, h.constant != want { h.constant = want; view.superview?.setNeedsLayout() }
     }
     override func traitCollectionDidChange(_ p: UITraitCollection?) { super.traitCollectionDidChange(p); refresh() }
-    override func textDidChange(_ t: UITextInput?) { refresh(); board?.refreshSuggestions(); sync() }
+    override func textDidChange(_ t: UITextInput?) { refresh(); readLater() }
+    override func selectionDidChange(_ t: UITextInput?) { readLater() }
+    private var reading: DispatchWorkItem?
+    /// Asks the app for its text only once typing pauses: the answer can be slow, and keys must never wait for it.
+    private func readLater() {
+        reading?.cancel(); let w = DispatchWorkItem { [weak self] in guard let self = self, let b = self.board else { return }; b.reread(marked: !(self.textDocumentProxy.selectedText ?? "").isEmpty); self.sync() }
+        reading = w; DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: w)
+    }
     private var answered = -1
     /// In the app's own field: take over what was chosen there, or tell it what was chosen here. Everywhere else this does nothing.
     private func sync() {
@@ -56,9 +64,9 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
     }
     private func refresh() { board?.setDark(textDocumentProxy.keyboardAppearance == .dark || traitCollection.userInterfaceStyle == .dark) }
 
-    func insert(_ s: String) { textDocumentProxy.insertText(s) }
-    func deleteBackward() { textDocumentProxy.deleteBackward() }
-    func moveCursor(_ n: Int) { textDocumentProxy.adjustTextPosition(byCharacterOffset: n) }
+    func insert(_ s: String) { textDocumentProxy.insertText(s); readLater() }
+    func deleteBackward() { textDocumentProxy.deleteBackward(); readLater() }
+    func moveCursor(_ n: Int) { textDocumentProxy.adjustTextPosition(byCharacterOffset: n); readLater() }
     func nextKeyboard() { advanceToNextInputMode() }
     var textBefore: String { Note.clean(textDocumentProxy.documentContextBeforeInput ?? "") }
 }

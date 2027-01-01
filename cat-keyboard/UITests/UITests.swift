@@ -68,6 +68,15 @@ final class UITests: XCTestCase {
         }
     }
 
+    /// Drags him along the row as he does, and looks at where the words go.
+    func test7WordsMakeRoomForTheCat() {
+        app.activate(); set(["مرهف", "صغير"]); host.launchArguments = []; host.launch(); openField(); let k = keyboard(), W = k.2, y = k.0 + k.1 - 337 + 30; var x: CGFloat = 40
+        func at(_ x: CGFloat) -> XCUICoordinate { host.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)) }
+        for (n, to) in [("left", 40), ("middle", W / 2), ("right", W - 40), ("middle-again", W / 2), ("left-again", 40)] as [(String, CGFloat)] {
+            if to != x { at(x).press(forDuration: 0.8, thenDragTo: at(to), withVelocity: .slow, thenHoldForDuration: 0.3); x = to }; sleep(1); shot("words-\(n)")
+        }
+    }
+
     func test3TypingOnTheRealKeyboard() {
         app.activate(); set(["مرهف", "صغير"]); host.launchArguments = []; host.launch(); openField()
         let k = keyboard(), W = k.2, K = W / 390, P = (W - 7.2) / 11, Q = (W - 7.2) / 10

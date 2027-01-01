@@ -5,7 +5,7 @@ import UIKit
 final class MiniCat: UIView {
     var size = Settings.sizes[1] { didSet { if size != oldValue { fit() } } }
     let brain = CatBrain(pixels: 285, cached: 24)
-    var moved: (() -> Void)?, held: (() -> Void)?, swapped: (() -> Void)?
+    var moved: (() -> Void)?, dragging: (() -> Void)?, held: (() -> Void)?, swapped: (() -> Void)?
     var dark = false { didSet { brain.rim = dark } }
     private let pic = CALayer()
     private var link: CADisplayLink?, at = CGPoint.zero, rubbed: CGFloat = 0, grab = CGPoint.zero, from = CGPoint.zero, plates: [String: CGImage] = [:], flying = 0
@@ -34,9 +34,11 @@ final class MiniCat: UIView {
         brain.greet()
     }
     func stop() { link?.invalidate(); link = nil; brain.forgetPictures(); plates = [:] }
-    private func tick() { if !isHidden, brain.shown.hasPrefix("sleep"), CACurrentMediaTime() - lastZ > 1.4 { lastZ = CACurrentMediaTime(); snore() }; if !isHidden, brain.step(), let i = brain.picture()?.cgImage { pic.contents = i } }
+    private func tick() { if !zs.isEmpty, !brain.shown.hasPrefix("sleep") { zs.forEach { $0.removeFromSuperlayer() }; zs = [] }; if !isHidden, brain.shown.hasPrefix("sleep"), CACurrentMediaTime() - lastZ > 1.4 { lastZ = CACurrentMediaTime(); snore() }; if !isHidden, brain.step(), let i = brain.picture()?.cgImage { pic.contents = i } }
 
-    private var lastZ = 0.0
+    private var lastZ = 0.0, zs: [CALayer] = []
+    /// For the tests.
+    var snoring: Int { zs.count }
     /// A clear z that grows as it floats up from his ear.
     private func snore() {
         let id = dark ? "zd" : "zl", u = size.height * 0.24
@@ -49,8 +51,8 @@ final class MiniCat: UIView {
         let go = CABasicAnimation(keyPath: "position"); go.fromValue = CGPoint(x: size.width * 0.62, y: size.height * 0.26); go.toValue = CGPoint(x: size.width * 0.78, y: size.height * 0.1)
         let grow = CABasicAnimation(keyPath: "transform.scale"); grow.fromValue = 0.5; grow.toValue = 1
         let fade = CAKeyframeAnimation(keyPath: "opacity"); fade.values = [0, 1, 1, 0]; fade.keyTimes = [0, 0.2, 0.7, 1]
-        let all = CAAnimationGroup(); all.animations = [go, grow, fade]; all.duration = 2.2; layer.addSublayer(l)
-        CATransaction.begin(); CATransaction.setCompletionBlock { l.removeFromSuperlayer() }; l.add(all, forKey: "z"); CATransaction.commit()
+        let all = CAAnimationGroup(); all.animations = [go, grow, fade]; all.duration = 2.2; layer.addSublayer(l); zs.append(l)
+        CATransaction.begin(); CATransaction.setCompletionBlock { [weak self] in l.removeFromSuperlayer(); self?.zs.removeAll { $0 === l } }; l.add(all, forKey: "z"); CATransaction.commit()
     }
     private func plate(_ t: String) -> CGImage? {
         if let i = plates[t] { return i }
@@ -65,14 +67,14 @@ final class MiniCat: UIView {
         plates[t] = i; return i
     }
     private func fly(_ t: String, _ x: CGFloat, _ dx: CGFloat, _ turn: CGFloat) {
-        guard !isHidden, link != nil, flying < 5, let i = plate(t) else { return }
+        guard !isHidden, link != nil, flying < 8, let i = plate(t) else { return }
         let l = CALayer(), w = CGFloat(i.width) / 3, h = CGFloat(i.height) / 3; l.contents = i; l.bounds = CGRect(x: 0, y: 0, width: w, height: h); l.opacity = 0
-        func p(_ k: CGFloat) -> CGPoint { CGPoint(x: min(max((x + dx * k) * size.width, w / 2), size.width - w / 2), y: (0.72 - 0.5 * k) * size.height) }
-        let go = CABasicAnimation(keyPath: "position"); go.fromValue = p(0); go.toValue = p(1); go.timingFunction = CAMediaTimingFunction(name: .easeOut)
+        func p(_ k: CGFloat) -> CGPoint { CGPoint(x: min(max((x + dx * k) * size.width, w / 2 - min(5, frame.minX)), size.width - w / 2 + 5), y: (0.72 - 0.56 * k) * size.height) }
+        let go = CABasicAnimation(keyPath: "position"); go.fromValue = p(0); go.toValue = p(1); go.timingFunction = CAMediaTimingFunction(name: .linear)      // even speed keeps the letters apart
         let spin = CABasicAnimation(keyPath: "transform.rotation.z"); spin.fromValue = 0; spin.toValue = turn; spin.timingFunction = go.timingFunction
         let grow = CAKeyframeAnimation(keyPath: "transform.scale"); grow.values = [0.5, 1, 1]; grow.keyTimes = [0, 0.1, 1]
         let fade = CAKeyframeAnimation(keyPath: "opacity"); fade.values = [1, 1, 0]; fade.keyTimes = [0, 0.6, 1]
-        let all = CAAnimationGroup(); all.animations = [go, spin, grow, fade]; all.duration = 0.95
+        let all = CAAnimationGroup(); all.animations = [go, spin, grow, fade]; all.duration = flying > 2 ? 0.7 : 0.9
         flying += 1; layer.addSublayer(l)
         CATransaction.begin(); CATransaction.setCompletionBlock { [weak self] in l.removeFromSuperlayer(); self?.flying -= 1 }; l.add(all, forKey: "fly"); CATransaction.commit()
     }
@@ -87,7 +89,7 @@ final class MiniCat: UIView {
         let p = g.location(in: s)
         switch g.state {
         case .began: from = p; grab = CGPoint(x: center.x - p.x, y: center.y - p.y); UIView.animate(withDuration: 0.15) { self.transform = CGAffineTransform(scaleX: 1.12, y: 1.12) }
-        case .changed: center = CGPoint(x: p.x + grab.x, y: p.y + grab.y)
+        case .changed: center = CGPoint(x: p.x + grab.x, y: p.y + grab.y); dragging?()
         default:
             UIView.animate(withDuration: 0.15) { self.transform = .identity }
             if hypot(p.x - from.x, p.y - from.y) < 8 { moved?(); if g.state == .ended { held?() }; return }
