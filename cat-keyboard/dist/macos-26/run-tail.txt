@@ -1,69 +1,69 @@
-    t =   291.19s     Check for interrupting elements affecting "field" TextField
-    t =   291.22s     Synthesize event
-    t =   291.70s     Wait for com.almseby.testhost to idle
-    t =   293.90s Find the "kb" StaticText
-    t =   294.97s Find the "kb" StaticText
-    t =   295.04s Pressing Home button
-    t =   296.54s Open com.almseby.testhost
-    t =   296.54s     Activate com.almseby.testhost
-    t =   296.71s         Wait for com.almseby.testhost to idle
-    t =   296.96s Waiting 30.0s for "field" TextField to exist
-    t =   298.03s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
-    t =   298.04s         Checking existence of `"field" TextField`
-    t =   299.07s Tap "field" TextField
-    t =   299.07s     Wait for com.almseby.testhost to idle
-    t =   299.07s     Find the "field" TextField
-    t =   299.09s     Check for interrupting elements affecting "field" TextField
-    t =   299.12s     Synthesize event
-    t =   299.61s     Wait for com.almseby.testhost to idle
-    t =   301.72s Find the "kb" StaticText
-    t =   302.82s Find the "kb" StaticText
-    t =   302.93s Pressing Home button
-    t =   304.39s Open com.almseby.testhost
-    t =   304.39s     Activate com.almseby.testhost
-    t =   304.55s         Wait for com.almseby.testhost to idle
-    t =   304.98s Waiting 30.0s for "field" TextField to exist
-    t =   306.02s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
-    t =   306.02s         Checking existence of `"field" TextField`
-    t =   307.05s Tap "field" TextField
-    t =   307.05s     Wait for com.almseby.testhost to idle
-    t =   307.05s     Find the "field" TextField
-    t =   307.06s     Check for interrupting elements affecting "field" TextField
-    t =   307.08s     Synthesize event
-    t =   307.43s     Wait for com.almseby.testhost to idle
-    t =   309.65s Find the "kb" StaticText
-    t =   310.73s Find the "kb" StaticText
-    t =   310.80s Pressing Home button
-    t =   312.31s Open com.almseby.testhost
-    t =   312.31s     Activate com.almseby.testhost
-    t =   312.37s         Wait for com.almseby.testhost to idle
-    t =   312.37s Waiting 30.0s for "field" TextField to exist
-    t =   313.38s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
-    t =   313.38s         Checking existence of `"field" TextField`
-    t =   314.42s Tap "field" TextField
-    t =   314.42s     Wait for com.almseby.testhost to idle
-    t =   314.43s     Find the "field" TextField
-    t =   314.45s     Check for interrupting elements affecting "field" TextField
-    t =   314.47s     Synthesize event
-    t =   314.78s     Wait for com.almseby.testhost to idle
-    t =   317.11s Find the "kb" StaticText
-    t =   318.20s Find the "kb" StaticText
+    t =   235.62s     Check for interrupting elements affecting "field" TextField
+    t =   235.67s     Synthesize event
+    t =   236.12s     Wait for com.almseby.testhost to idle
+    t =   238.33s Find the "kb" StaticText
+    t =   239.44s Find the "kb" StaticText
+    t =   239.50s Pressing Home button
+    t =   241.02s Open com.almseby.testhost
+    t =   241.02s     Activate com.almseby.testhost
+    t =   241.10s         Wait for com.almseby.testhost to idle
+    t =   241.34s Waiting 30.0s for "field" TextField to exist
+    t =   242.40s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
+    t =   242.40s         Checking existence of `"field" TextField`
+    t =   243.41s Tap "field" TextField
+    t =   243.42s     Wait for com.almseby.testhost to idle
+    t =   243.42s     Find the "field" TextField
+    t =   243.45s     Check for interrupting elements affecting "field" TextField
+    t =   243.50s     Synthesize event
+    t =   243.83s     Wait for com.almseby.testhost to idle
+    t =   246.16s Find the "kb" StaticText
+    t =   247.26s Find the "kb" StaticText
+    t =   247.34s Pressing Home button
+    t =   248.85s Open com.almseby.testhost
+    t =   248.85s     Activate com.almseby.testhost
+    t =   248.90s         Wait for com.almseby.testhost to idle
+    t =   248.96s Waiting 30.0s for "field" TextField to exist
+    t =   250.04s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
+    t =   250.05s         Checking existence of `"field" TextField`
+    t =   251.09s Tap "field" TextField
+    t =   251.09s     Wait for com.almseby.testhost to idle
+    t =   251.09s     Find the "field" TextField
+    t =   251.11s     Check for interrupting elements affecting "field" TextField
+    t =   251.18s     Synthesize event
+    t =   251.58s     Wait for com.almseby.testhost to idle
+    t =   253.78s Find the "kb" StaticText
+    t =   254.88s Find the "kb" StaticText
+    t =   254.98s Pressing Home button
+    t =   256.46s Open com.almseby.testhost
+    t =   256.46s     Activate com.almseby.testhost
+    t =   256.53s         Wait for com.almseby.testhost to idle
+    t =   256.54s Waiting 30.0s for "field" TextField to exist
+    t =   257.61s     Checking `Expect predicate `existsNoRetry == 1` for object "field" TextField`
+    t =   257.61s         Checking existence of `"field" TextField`
+    t =   258.65s Tap "field" TextField
+    t =   258.65s     Wait for com.almseby.testhost to idle
+    t =   258.65s     Find the "field" TextField
+    t =   258.68s     Check for interrupting elements affecting "field" TextField
+    t =   258.72s     Synthesize event
+    t =   259.15s     Wait for com.almseby.testhost to idle
+    t =   261.33s Find the "kb" StaticText
+    t =   262.39s Find the "kb" StaticText
 UITEST heights ours: ["484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402"]
 UITEST heights control: []
-    t =   318.45s Tear Down
-Test Case '-[UITests.UITests test5OpenAgainAndAgain]' passed (319.172 seconds).
-Test Suite 'UITests' passed at 2027-01-01 03:31:15.754.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 686.133 (686.138) seconds
-Test Suite 'UITests.xctest' passed at 2027-01-01 03:31:15.756.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 686.133 (686.140) seconds
-Test Suite 'Selected tests' passed at 2027-01-01 03:31:15.757.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 686.133 (686.141) seconds
-2027-01-01 03:31:17.409 xcodebuild[14597:48229] [MT] IDETestOperationsObserverDebug: 725.845 elapsed -- Testing started completed.
-2027-01-01 03:31:17.409 xcodebuild[14597:48229] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2027-01-01 03:31:17.409 xcodebuild[14597:48229] [MT] IDETestOperationsObserverDebug: 725.845 sec, +725.845 sec -- end
+    t =   262.56s Tear Down
+Test Case '-[UITests.UITests test5OpenAgainAndAgain]' passed (263.182 seconds).
+Test Suite 'UITests' passed at 2027-01-01 04:09:48.075.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 799.543 (799.558) seconds
+Test Suite 'UITests.xctest' passed at 2027-01-01 04:09:48.077.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 799.543 (799.560) seconds
+Test Suite 'All tests' passed at 2027-01-01 04:09:48.078.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 799.543 (799.562) seconds
+2027-01-01 04:10:11.633 xcodebuild[14904:48150] [MT] IDETestOperationsObserverDebug: 854.026 elapsed -- Testing started completed.
+2027-01-01 04:10:11.634 xcodebuild[14904:48150] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 04:10:11.634 xcodebuild[14904:48150] [MT] IDETestOperationsObserverDebug: 854.026 sec, +854.026 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2027.01.01_03-17-17-+0000.xcresult
+	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2027.01.01_03-54-12-+0000.xcresult
 
 ** TEST SUCCEEDED **
 

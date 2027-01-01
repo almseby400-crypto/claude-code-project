@@ -1,20 +1,20 @@
 Test Case '-[UITests.UITests test1Bench]' started.
 UITEST DONE 0 failed
 UITEST PASS nothing stays after closing 0 of 40 slow to go
-UITEST PASS memory steady 44.6 MB after 10 openings, 44.4 MB after 40
-UITEST PASS words for انا ["أنا", "أناس", "آنا"] in 61 ms
+UITEST PASS memory steady 48.8 MB after 10 openings, 48.9 MB after 40
+UITEST PASS words for انا ["أنا", "أناس", "آنا"] in 65 ms
 UITEST PASS words for السل ["السلام", "السلطة", "السلطات"] in 0 ms
-UITEST PASS words for hel ["help", "held", "hell"] in 20 ms
+UITEST PASS words for hel ["help", "held", "hell"] in 27 ms
 UITEST PASS words for Wor ["Work", "World", "Working"] in 0 ms
 UITEST PASS fast arabic 1 
-UITEST INFO arabic 1: key handling avg 0.86 ms, worst 14.3 ms (char("ي")), longest frame gap 127 ms
+UITEST INFO arabic 1: key handling avg 0.78 ms, worst 18.7 ms (char("ا")), longest frame gap 159 ms
 UITEST PASS overlapping fingers 1 
 UITEST PASS space held or smudged 1 'ا ا ا ا ا ا ا '
 UITEST PASS taps iOS takes away 1 ' ا '
 UITEST PASS a swipe away types nothing 1 ''
 UITEST PASS space slides cursor 1 -6
 UITEST PASS english 1 Hello world i am here
-UITEST INFO english 1: key handling avg 1.33 ms, worst 30.9 ms (language), longest frame gap 45 ms
+UITEST INFO english 1: key handling avg 1.25 ms, worst 13.2 ms (language), longest frame gap 90 ms
 UITEST PASS shift 1 Hello world i am hereK
 UITEST PASS back to arabic 1 
 UITEST PASS delete repeats 1 22 to 13
@@ -28,19 +28,19 @@ UITEST PASS size 1 1 298.0 (5.0, 1.0, 95.0, 85.0)
 UITEST PASS size 2 1 339.0 (5.0, 1.0, 140.0, 126.0)
 UITEST PASS choices open 1 
 UITEST PASS choices close 1 
-UITEST PASS cat 0 rests after 4 s 1 idle8 then sleep1
+UITEST PASS cat 0 rests after 4 s 1 idle2 then sleep2
 UITEST PASS cat 0 back to typing 1 key16
-UITEST PASS cat 1 rests after 4 s 1 idle4 then knit4
+UITEST PASS cat 1 rests after 4 s 1 idle7 then knit4
 UITEST PASS cat 1 back to typing 1 key16
 UITEST PASS fast arabic 2 
-UITEST INFO arabic 2: key handling avg 0.58 ms, worst 2.7 ms (char("ف")), longest frame gap 67 ms
+UITEST INFO arabic 2: key handling avg 0.50 ms, worst 1.9 ms (char("ب")), longest frame gap 75 ms
 UITEST PASS overlapping fingers 2 
 UITEST PASS space held or smudged 2 'ا ا ا ا ا ا ا '
 UITEST PASS taps iOS takes away 2 ' ا '
 UITEST PASS a swipe away types nothing 2 ''
 UITEST PASS space slides cursor 2 -6
 UITEST PASS english 2 Hello world i am here
-UITEST INFO english 2: key handling avg 1.15 ms, worst 15.6 ms (language), longest frame gap 42 ms
+UITEST INFO english 2: key handling avg 0.66 ms, worst 8.6 ms (language), longest frame gap 54 ms
 UITEST PASS shift 2 Hello world i am hereK
 UITEST PASS back to arabic 2 
 UITEST PASS delete repeats 2 22 to 13
@@ -54,19 +54,19 @@ UITEST PASS size 1 2 298.0 (5.0, 1.0, 95.0, 85.0)
 UITEST PASS size 2 2 339.0 (5.0, 1.0, 140.0, 126.0)
 UITEST PASS choices open 2 
 UITEST PASS choices close 2 
-UITEST PASS cat 0 rests after 4 s 2 idle3 then sleep1
+UITEST PASS cat 0 rests after 4 s 2 blink4 then sleep1
 UITEST PASS cat 0 back to typing 2 key16
-UITEST PASS cat 1 rests after 4 s 2 idle1 then knit3
+UITEST PASS cat 1 rests after 4 s 2 idle14 then knit5
 UITEST PASS cat 1 back to typing 2 key16
 UITEST PASS fast arabic 3 
-UITEST INFO arabic 3: key handling avg 0.71 ms, worst 2.7 ms (char("ع")), longest frame gap 90 ms
+UITEST INFO arabic 3: key handling avg 0.58 ms, worst 2.0 ms (char("ح")), longest frame gap 67 ms
 UITEST PASS overlapping fingers 3 
 UITEST PASS space held or smudged 3 'ا ا ا ا ا ا ا '
 UITEST PASS taps iOS takes away 3 ' ا '
 UITEST PASS a swipe away types nothing 3 ''
 UITEST PASS space slides cursor 3 -6
 UITEST PASS english 3 Hello world i am here
-UITEST INFO english 3: key handling avg 1.60 ms, worst 22.6 ms (language), longest frame gap 83 ms
+UITEST INFO english 3: key handling avg 0.52 ms, worst 7.1 ms (language), longest frame gap 35 ms
 UITEST PASS shift 3 Hello world i am hereK
 UITEST PASS back to arabic 3 
 UITEST PASS delete repeats 3 22 to 13
@@ -80,25 +80,44 @@ UITEST PASS size 1 3 298.0 (5.0, 1.0, 95.0, 85.0)
 UITEST PASS size 2 3 339.0 (5.0, 1.0, 140.0, 126.0)
 UITEST PASS choices open 3 
 UITEST PASS choices close 3 
-UITEST PASS cat 0 rests after 4 s 3 idle8 then sleep1
+UITEST PASS cat 0 rests after 4 s 3 idle15 then sleep1
 UITEST PASS cat 0 back to typing 3 key16
-UITEST PASS cat 1 rests after 4 s 3 idle13 then knit4
+UITEST PASS cat 1 rests after 4 s 3 idle11 then knit3
 UITEST PASS cat 1 back to typing 3 key16
-Test Case '-[UITests.UITests test1Bench]' passed (154.154 seconds).
+Test Case '-[UITests.UITests test1Bench]' passed (160.429 seconds).
+Test Case '-[UITests.UITests test2SizesReachTheKeyboard]' started.
+UITEST size كبير round 1: height 431.0
+UITEST size صغير round 1: height 354.0
+UITEST size وسط round 1: height 390.0
+UITEST size كبير round 2: height 431.0
+UITEST size صغير round 2: height 354.0
+UITEST size وسط round 2: height 390.0
+UITEST size كبير round 3: height 431.0
+UITEST size صغير round 3: height 354.0
+UITEST size وسط round 3: height 390.0
+UITEST colour وردي: (484.0, 390.0, 402.0)
+UITEST colour سماوي: (484.0, 390.0, 402.0)
+UITEST colour بنفسجي: (484.0, 390.0, 402.0)
+UITEST colour نعناعي: (484.0, 390.0, 402.0)
+UITEST after quick changes: 431.0
+Test Case '-[UITests.UITests test2SizesReachTheKeyboard]' passed (212.187 seconds).
 Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' started.
-UITEST arabic 1: 'سلام كيف حالك ' in 24.26219391822815 s
+UITEST arabic 1: 'سلام كيف حالك ' in 8.84679901599884 s
 UITEST english 1: 'سلام كيف حالك hello world '
-UITEST arabic 2: 'سلام كيف حالك hello world سلام كيف حالك ' in 30.873430013656616 s
+UITEST arabic 2: 'سلام كيف حالك hello world سلام كيف حالك ' in 8.494773983955383 s
 UITEST english 2: 'سلام كيف حالك hello world سلام كيف حالك hello world '
-UITEST arabic 3: 'سلام كيف حالك hello world سلام كيف حالك hello world سلام كيف حالك ' in 7.96247398853302 s
+UITEST arabic 3: 'سلام كيف حالك hello world سلام كيف حالك hello world سلام كيف حالك ' in 8.147717952728271 s
 UITEST english 3: 'سلام كيف حالك hello world سلام كيف حالك hello world سلام كيف حالك hello world '
-Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' passed (212.807 seconds).
+Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' passed (73.758 seconds).
+Test Case '-[UITests.UITests test4RestAndChoices]' started.
+UITEST chosen on keyboard: 431.0 to 354.0
+UITEST chosen on keyboard: 431.0 to 354.0
+Test Case '-[UITests.UITests test4RestAndChoices]' passed (89.986 seconds).
 Test Case '-[UITests.UITests test5OpenAgainAndAgain]' started.
-UITEST keyboard took 6.511800050735474 s to come up
 UITEST heights ours: ["484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "484 390 402", "48
 UITEST heights control: []
-Test Case '-[UITests.UITests test5OpenAgainAndAgain]' passed (319.172 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 686.133 (686.138) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 686.133 (686.140) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 686.133 (686.141) seconds
+Test Case '-[UITests.UITests test5OpenAgainAndAgain]' passed (263.182 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 799.543 (799.558) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 799.543 (799.560) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 799.543 (799.562) seconds
 ** TEST SUCCEEDED **
