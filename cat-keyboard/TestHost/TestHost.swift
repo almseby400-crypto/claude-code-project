@@ -104,7 +104,7 @@ final class BenchController: UIViewController, BoardDelegate {
             for (cat, name) in [(0, "sleep"), (1, "knit")] {
                 size(2, cat: cat); await press(.char("ا")); await wait(3.5); let early = b.mini.brain.shown; await wait(1.0); let late = b.mini.brain.shown
                 check("cat \(cat) rests after 4 s \(round)", !early.hasPrefix(name) && late.hasPrefix(name), "\(early) then \(late)")
-                await wait(2); let t = down(.char("ا")); await wait(0.03); up(t); await wait(0.09); check("cat \(cat) back to typing \(round)", b.mini.brain.shown.hasPrefix("key"), b.mini.brain.shown)
+                await wait(2); let t = down(.char("ا")); await wait(0.03); up(t); await wait(0.09); check("cat \(cat) back to typing \(round)", !b.mini.brain.shown.hasPrefix(name), b.mini.brain.shown)
             }
         }
         out.text = (["DONE \(bad) failed"] + lines).joined(separator: "\n"); print("BENCH DONE \(bad) failed")

@@ -49,7 +49,7 @@ final class UITests: XCTestCase {
             }
         }
         XCTAssertEqual((h["كبير"] ?? 0) - (h["صغير"] ?? 0), 77, accuracy: 1); XCTAssertEqual((h["وسط"] ?? 0) - (h["صغير"] ?? 0), 36, accuracy: 1)
-        for c in ["وردي", "سماوي", "بنفسجي", "نعناعي"] { set([c]); openField(); say("colour \(c): \(keyboard())"); sleep(2); shot("color-\(["وردي": "1", "سماوي": "2", "بنفسجي": "3", "نعناعي": "4"][c] ?? c)") }
+        for c in ["وردي", "سماوي", "بنفسجي", "نعناعي"] { set([c]); openField(); say("colour \(c): \(keyboard())"); sleep(1); XCTAssertEqual(keyboard().1, h["وسط"] ?? 0, accuracy: 1, "height after a colour"); shot("color-\(["وردي": "1", "سماوي": "2", "بنفسجي": "3", "نعناعي": "4"][c] ?? c)") }
         // quick changes while the keyboard is asleep: the last one must win
         set(["صغير", "كبير", "وسط", "كبير"]); openField(); say("after quick changes: \(keyboard().1)"); XCTAssertEqual(keyboard().1, h["كبير"] ?? 0, accuracy: 1)
     }
@@ -79,16 +79,17 @@ final class UITests: XCTestCase {
         tapAt(space, y(3) ); shot("typing")
     }
 
-    /// Opens each keyboard in a freshly started app, again and again. Our own is compared with the plainest one possible.
-    func test5FirstOpen() {
-        app.launch(); set(["صغير"]); var tally: [String: [String]] = [:]
-        for _ in 1...8 { for who in ["ours", "control"] {
-            if who == "ours" { app.launch(); sleep(1); XCUIDevice.shared.press(.home); sleep(1) }      // starts our keyboard from nothing, too
-            host.launchArguments = who == "ours" ? [] : ["-control"]; host.launch(); openField(); var got = "none"; let t = Date()
-            for _ in 0..<24 { let n = host.staticTexts["kb"].label.split(separator: " ").compactMap { Double($0) }; if n.count == 3, n[1] > 336 { got = "ok"; break }; usleep(500_000) }
-            tally[who, default: []].append(got == "ok" ? { let s = String(format: "%.1f", Date().timeIntervalSince(t)); sleep(2); return s + " s (" + host.staticTexts["kb"].label + ")" }() : "FALLBACK(\(host.staticTexts["kb"].label))")
+    private func label() -> String { host.staticTexts["kb"].label }
+    /// Opens each keyboard in a freshly started app, then again and again in the same app, at an unchanged size. What iOS tells the app
+    /// about the height must be right every time. Our own is compared with the plainest keyboard possible.
+    func test5OpenAgainAndAgain() {
+        app.activate(); set(["وسط"]); host.launchArguments = []; host.launch(); openField(); _ = keyboard(); var tally: [String: [String]] = [:]
+        for _ in 1...4 { for who in ["ours", "control"] {
+            host.launchArguments = who == "ours" ? [] : ["-control"]; host.launch()
+            for n in 1...3 { if n > 1 { XCUIDevice.shared.press(.home); sleep(1) }; openField(); sleep(3); tally[who, default: []].append(label()) }
         } }
-        say("first open ours: \(tally["ours"] ?? [])"); say("first open control: \(tally["control"] ?? [])"); XCTAssertFalse((tally["ours"] ?? []).contains { $0.hasPrefix("FALLBACK") }, "opens at the first try")
+        say("heights ours: \(tally["ours"] ?? [])"); say("heights control: \(tally["control"] ?? [])")
+        XCTAssertTrue((tally["ours"] ?? []).allSatisfy { $0 == "484 390 402" }, "right height every time")
     }
 
     func test4RestAndChoices() {
