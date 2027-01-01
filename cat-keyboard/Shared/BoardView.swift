@@ -376,18 +376,19 @@ final class SuggestionBar: UIView {
         for (i, l) in lines.enumerated() { l.isHidden = i >= count - 1; l.frame = CGRect(x: CGFloat(i + 1) * w, y: bounds.height * 0.26, width: 1, height: bounds.height * 0.44) }
     }
     private static let desk = DispatchQueue(label: "cat.words", qos: .utility)
-    private var job: DispatchWorkItem?
+    private var asked = 0
     /// Looks words up on another thread once typing pauses for a moment; keys never wait for the dictionary.
     func update(word: String, arabic: Bool) {
         if arabic != self.arabic { self.arabic = arabic; setNeedsLayout() }
-        job?.cancel()
+        asked += 1; let n = asked
         guard word.count > 1 else { show([]); return }
-        var j: DispatchWorkItem?
-        j = DispatchWorkItem { [weak self] in
-            let list = Words.starting(with: word, arabic: arabic)
-            DispatchQueue.main.async { if let j = j, !j.isCancelled { self?.show(list) }; j = nil }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.07) { [weak self] in
+            guard let self = self, self.asked == n else { return }
+            SuggestionBar.desk.async { [weak self] in
+                let list = Words.starting(with: word, arabic: arabic)
+                DispatchQueue.main.async { if let s = self, s.asked == n { s.show(list) } }
+            }
         }
-        job = j; SuggestionBar.desk.asyncAfter(deadline: .now() + 0.07, execute: j!)
     }
     private func show(_ list: [String]) {      // laid out in reading order: Arabic starts on the right
         UIView.performWithoutAnimation { for i in 0..<3 { let w = i < list.count ? list[i] : ""; if buttons[i].title(for: .normal) ?? "" != w { buttons[i].setTitle(w, for: .normal); buttons[i].layoutIfNeeded() } } }

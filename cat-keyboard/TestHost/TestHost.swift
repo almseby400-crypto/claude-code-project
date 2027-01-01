@@ -65,8 +65,26 @@ final class BenchController: UIViewController, BoardDelegate {
     private func reset() { gap = 0; worst = 0; spent = 0; count = 0; text = "" }
     private func speed(_ n: String) { let l = String(format: "INFO %@: key handling avg %.2f ms, worst %.1f ms (%@), longest frame gap %.0f ms", n, spent / Double(max(1, count)) * 1000, worst * 1000, slowest, gap * 1000); lines.append(l); print("BENCH " + l) }
 
+    private func megabytes() -> Double {
+        var i = task_vm_info_data_t(), c = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
+        let r = withUnsafeMutablePointer(to: &i) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(c)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &c) } }
+        return r == KERN_SUCCESS ? Double(i.phys_footprint) / 1_048_576 : 0
+    }
+    /// Opens and closes the keyboard many times; nothing may stay behind.
+    @MainActor private func openAndClose() async {
+        var left = 0, start = 0.0; weak var old: BoardView?
+        for n in 1...40 {
+            autoreleasepool {
+                let k = BoardView(frame: CGRect(x: 0, y: 400, width: view.bounds.width, height: 339)); k.delegate = self; k.use(Settings(cat: n % 2, color: n % 5, size: 2)); view.addSubview(k)
+                k.open(for: .default); k.layoutIfNeeded(); k.mini.start(); old = k
+            }
+            await wait(0.35); autoreleasepool { old?.mini.stop(); old?.removeFromSuperview() }
+            await wait(0.15); if old != nil { left += 1 }; if n == 10 { start = megabytes() }
+        }
+        await wait(1); check("nothing stays after closing", left < 3 && old == nil, "\(left) of 40 slow to go"); check("memory steady", megabytes() - start < 8, String(format: "%.1f MB after 10 openings, %.1f MB after 40", start, megabytes()))
+    }
     @MainActor private func run() async {
-        await wait(3)
+        await wait(3); await openAndClose()
         for (t, ar, w) in [("انا", true, "أنا"), ("السل", true, "السلام"), ("hel", false, "help"), ("Wor", false, "Work")] {
             let t0 = CACurrentMediaTime(), l = Words.starting(with: t, arabic: ar); check("words for \(t)", l.contains(w), "\(l) in \(Int((CACurrentMediaTime() - t0) * 1000)) ms")
         }

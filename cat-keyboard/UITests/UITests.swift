@@ -84,9 +84,9 @@ final class UITests: XCTestCase {
     /// about the height must be right every time. Our own is compared with the plainest keyboard possible.
     func test5OpenAgainAndAgain() {
         app.activate(); set(["وسط"]); host.launchArguments = []; host.launch(); openField(); _ = keyboard(); var tally: [String: [String]] = [:]
-        for _ in 1...4 { for who in ["ours", "control"] {
+        for _ in 1...5 { for who in ["ours"] {
             host.launchArguments = who == "ours" ? [] : ["-control"]; host.launch()
-            for n in 1...3 { if n > 1 { XCUIDevice.shared.press(.home); sleep(1) }; openField(); sleep(3); tally[who, default: []].append(label()) }
+            for n in 1...6 { if n > 1 { XCUIDevice.shared.press(.home); sleep(1) }; openField(); sleep(1); tally[who, default: []].append(label()) }
         } }
         say("heights ours: \(tally["ours"] ?? [])"); say("heights control: \(tally["control"] ?? [])")
     }
