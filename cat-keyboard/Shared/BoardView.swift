@@ -8,7 +8,7 @@ protocol BoardDelegate: AnyObject {
     var textBefore: String { get }
 }
 
-enum KeyKind: Hashable { case char(String), delete, shift, space, ret, letters, numbers, symbols, emoji, globe, language }
+enum KeyKind: Hashable { case char(String), delete, shift, space, ret, letters, numbers, symbols, emoji, globe, language, tabs }
 
 /// `fixed` is a width in points on a 390 pt wide phone; without it a letter takes one column.
 struct Key {
@@ -26,7 +26,7 @@ enum Symbols {
         guard let i = UIImage(systemName: n, withConfiguration: UIImage.SymbolConfiguration(pointSize: 19, weight: .regular)) else { return nil }
         lock.lock(); kept[n] = i; lock.unlock(); return i
     }
-    static func warm() { DispatchQueue.global(qos: .userInitiated).async { for n in ["shift", "shift.fill", "capslock.fill", "delete.left", "delete.right", "return", "return.right", "face.smiling.inverse", "face.smiling", "globe"] { _ = get(n) } } }
+    static func warm() { DispatchQueue.global(qos: .userInitiated).async { for n in ["shift", "shift.fill", "capslock.fill", "delete.left", "delete.right", "return", "return.right", "face.smiling", "globe"] { _ = get(n) } } }
 }
 
 final class KeyCap: UIView {
@@ -39,7 +39,7 @@ final class KeyCap: UIView {
         label.textAlignment = .center; label.adjustsFontSizeToFitWidth = true; label.minimumScaleFactor = 0.5; label.text = k.label
         label.font = .systemFont(ofSize: small ? 17 : landscape ? 21 : 25)
         icon.contentMode = .center
-        let names: [KeyKind: [String]] = [.delete: [arabic ? "delete.right" : "delete.left"], .shift: ["shift"], .ret: arabic ? ["return.right", "arrow.turn.down.right"] : ["return"], .globe: ["globe"], .emoji: ["face.smiling.inverse", "face.smiling"]]
+        let names: [KeyKind: [String]] = [.delete: [arabic ? "delete.right" : "delete.left"], .shift: ["shift"], .ret: arabic ? ["return.right", "arrow.turn.down.right"] : ["return"], .globe: ["globe"], .emoji: ["face.smiling"]]
         if let list = names[k.kind] {
             icon.image = list.lazy.compactMap { Symbols.get($0) }.first; label.text = nil
         }
@@ -134,7 +134,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         var last = [Key(page == .letters ? .numbers : .letters, page == .letters ? (arabic ? "١٢٣" : "123") : (arabic ? "أ ب ت" : "ABC"), fixed: 39)]
         if page == .letters { last.append(Key(.language, arabic ? "EN" : "ع", fixed: 36)) }
         if showsGlobe { last.append(Key(.globe, "", fixed: 36)) }
-        if page == .emoji { last += [Key(.space, ""), Key(.delete, "", fixed: 42.7)] }
+        if page == .emoji { last += [Key(.tabs, ""), Key(.delete, "", fixed: 42.7)] }
         else {
             last += [Key(.emoji, "", fixed: 36), Key(.space, "")]
             if arabic && page == .letters { last.append(Key(.char("\u{64B}"), "\u{25CC}\u{64B}", fixed: 34, alts: marks)) }
@@ -153,6 +153,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         caps = rows().map { $0.map { KeyCap($0, arabic: arabic, landscape: wide) } }
         caps.flatMap { $0 }.forEach(addSubview)
         if page == .emoji { showEmoji() } else { emojiGrid?.removeFromSuperview(); emojiGrid = nil }
+        if page == .emoji && panel == nil { addSubview(dot); addSubview(tabs) } else { dot.removeFromSuperview(); tabs.removeFromSuperview() }
         bar.isHidden = page == .emoji || panel != nil
         if let p = panel { caps.flatMap { $0 }.forEach { $0.isHidden = true }; emojiGrid?.isHidden = true; addSubview(p) }
         bringSubviewToFront(mini); addSubview(bubble); paint(); setNeedsLayout()
@@ -163,13 +164,14 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         let W = bounds.width, m: CGFloat = 3.6, k = wide ? 1.35 : W / 390, gap: CGFloat = 6.1, pitch: CGFloat = wide ? 39 : 54, h: CGFloat = wide ? 32 : 42.7
         mini.size = Settings.sizes[wide ? 0 : settings.size]
         if !mini.isHidden { mini.settle(in: bounds) }
-        // on the suggestion row the cat takes one end and the words share the rest
-        let docked = !mini.isHidden && mini.frame.midY < top, room: CGFloat = docked ? mini.frame.width + 9 : 0, leftSide = mini.center.x < W / 2
-        bar.frame = CGRect(x: leftSide ? room : 0, y: extra, width: W - room, height: top - extra); bar.count = docked ? 2 : 3
+        // on the suggestion row the cat takes his place and the words share the rest,
+        // on whichever side of him has more room, so that he never sits on a word
+        let docked = !mini.isHidden && mini.frame.midY < top, before = mini.frame.minX - 4, after = W - mini.frame.maxX - 4, room = docked ? max(before, after) : W
+        bar.frame = CGRect(x: docked && after >= before ? W - after : 0, y: extra, width: room, height: top - extra); bar.count = !docked ? 3 : room > 170 ? 2 : 1
         let columns = CGFloat(arabic && page == .letters ? 11 : 10), P = (W - 2 * m) / columns
         for (i, row) in caps.enumerated() {
             let y = top + CGFloat(i + 4 - caps.count) * pitch, left = m + gap / 2, right = W - m - gap / 2
-            if row.contains(where: { $0.key.kind == .space }) {
+            if row.contains(where: { $0.key.kind == .space || $0.key.kind == .tabs }) {
                 let fixed = row.reduce(0) { $0 + ($1.key.fixed ?? 0) * k }, free = right - left - fixed - gap * CGFloat(row.count - 1); var x = left
                 for c in row { let w = c.key.fixed.map { $0 * k } ?? free; c.frame = CGRect(x: x, y: y, width: w, height: h); x += w + gap }
                 continue
@@ -183,7 +185,8 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         }
         panel?.frame = CGRect(x: 0, y: top, width: W, height: bounds.height - top)
         let from: CGFloat = mini.isHidden ? 6 : top
-        emojiGrid?.frame = CGRect(x: 0, y: from, width: W, height: top + 3 * pitch - 6 - from)
+        emojiGrid?.frame = CGRect(x: 0, y: from, width: W, height: top + 3 * pitch - 4 - from)
+        if page == .emoji, let c = caps.last?.first(where: { $0.key.kind == .tabs }) { tabs.frame = c.frame; markTab() }
     }
     func setDark(_ d: Bool) { if d != dark { dark = d; paint() } }
     private func paint() {
@@ -191,7 +194,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         mini.dark = dark
         for c in caps.flatMap({ $0 }) {
             color(c, on: false); c.label.textColor = ink; c.icon.tintColor = ink; c.corner.textColor = ink.withAlphaComponent(0.4)
-            c.layer.shadowOpacity = dark ? 0 : 0.22; c.layer.shadowRadius = 0; c.layer.shadowOffset = CGSize(width: 0, height: 1)
+            c.layer.shadowOpacity = dark || c.key.kind == .tabs ? 0 : 0.22; c.layer.shadowRadius = 0; c.layer.shadowOffset = CGSize(width: 0, height: 1)
             if c.key.kind == .shift { c.icon.image = Symbols.get(shift == 2 ? "capslock.fill" : shift == 1 ? "shift.fill" : "shift") }
         }
         bubble.backgroundColor = dark ? UIColor(white: 0.42, alpha: 1) : .white; bar.setInk(ink)
@@ -199,13 +202,14 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     private func color(_ c: KeyCap, on: Bool) {
         var letter = false; if case .char = c.key.kind { letter = true }
         let down = on && !letter      // letters answer with their bubble, the rest by changing shade
+        if c.key.kind == .tabs { c.backgroundColor = .clear; c.layer.shadowOpacity = 0; return }
         c.backgroundColor = dark ? UIColor(white: 1, alpha: down ? 0.36 : 0.18) : UIColor(white: down ? 0.78 : 1, alpha: 1)
     }
 
     // MARK: suggestions
     private func lastWord() -> String { let b = delegate?.textBefore ?? ""; return String(b.reversed().prefix { $0.isLetter || $0 == "'" }.reversed()) }
-    func refreshSuggestions() { bar.update(word: lastWord(), arabic: arabic) }
-    private func complete(_ w: String) { for _ in lastWord() { delegate?.deleteBackward() }; delegate?.insert(w + " "); refreshSuggestions(); autoShift() }
+    func refreshSuggestions() { let w = lastWord(), b = w.isEmpty ? (delegate?.textBefore ?? "").trimmingCharacters(in: .whitespaces) : ""; bar.update(word: w, fresh: b.isEmpty || b.last.map { ".?!؟\n".contains($0) } ?? true, arabic: arabic) }
+    private func complete(_ shown: String) { let w = shown.trimmingCharacters(in: CharacterSet(charactersIn: "“”")); for _ in lastWord() { delegate?.deleteBackward() }; delegate?.insert(w + " "); refreshSuggestions(); autoShift() }
 
     // MARK: touches
     private func d(_ r: CGRect, _ p: CGPoint) -> CGFloat { hypot(max(r.minX - p.x, 0, p.x - r.maxX), max(r.minY - p.y, 0, p.y - r.maxY) * 1.4) }
@@ -215,7 +219,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         let n = min(2, max(0, Int(p.y / bounds.height * 3))) * 5 + min(4, max(0, Int(p.x / bounds.width * 5)))
         if n != cell { cell = n; CatLink.finger(n); mini.brain.finger(n) }
     }
-    private func show(_ s: String) { CatLink.pressed(s); if let k = CatLink.table[CatLink.name(for: s)] { mini.brain.press(slot: k.slot, label: k.label) } }
+    private func show(_ s: String) { CatLink.pressed(s); let n = CatLink.name(for: s); if let k = CatLink.table[n] { mini.brain.press(slot: k.slot, label: n == "other" && s.count == 1 ? s : k.label) } }
     private func put(_ s: String) { delegate?.insert(s); show(s) }
     private func erase() { delegate?.deleteBackward(); show("⌫") }
 
@@ -294,6 +298,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         case .emoji: page = .emoji; rebuild()
         case .globe: delegate?.nextKeyboard()
         case .language: setArabic(!arabic); return
+        case .tabs: jump(p.startX)
         case .delete: break
         }
         refreshSuggestions()
@@ -333,25 +338,57 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     }
 
     // MARK: emoji
-    private static let emojis: [String] = {
-        let ranges: [ClosedRange<UInt32>] = [0x1F600...0x1F64F, 0x1F910...0x1F93A, 0x1F970...0x1F97A, 0x1F440...0x1F4FF, 0x1F980...0x1F9FF, 0x1F300...0x1F393, 0x1F3A0...0x1F3FA, 0x1F400...0x1F43F, 0x1F500...0x1F53D, 0x1F680...0x1F6C5]
-        let first = ["❤️", "😂", "😭", "🥺", "😍", "🙏", "🔥", "🌹", "👍", "✨"]
-        return first + ranges.flatMap { $0 }.compactMap { UnicodeScalar($0) }.filter { $0.properties.isEmojiPresentation && !$0.properties.isEmojiModifier }.map { String($0) }.filter { !first.contains($0) }
+    /// Apple's own groups in Apple's order: faces and people, animals, food, sport, travel, things, signs, flags.
+    private static let groups: [[String]] = {
+        guard let u = Bundle.main.url(forResource: "emoji", withExtension: "txt"), let t = try? String(contentsOf: u, encoding: .utf8) else { return [] }
+        return t.split(separator: "\n").map { $0.split(separator: " ").map(String.init) }
     }()
+    private static let tabNames = [["clock"], ["face.smiling"], ["pawprint"], ["fork.knife", "cart"], ["soccerball", "sportscourt"], ["car"], ["lightbulb"], ["heart"], ["flag"]]
+    private var recent: [String] = [], tab = 1
+    private let tabs = UIStackView(), dot = UIView()
     private func showEmoji() {
         guard emojiGrid == nil else { return }
-        let f = UICollectionViewFlowLayout(); f.itemSize = CGSize(width: 44, height: 44); f.minimumInteritemSpacing = 2; f.minimumLineSpacing = 2; f.scrollDirection = .horizontal
-        let g = UICollectionView(frame: bounds, collectionViewLayout: f); g.backgroundColor = .clear; g.dataSource = self; g.delegate = self; g.showsHorizontalScrollIndicator = false
-        g.contentInset = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 8); g.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "e"); addSubview(g); emojiGrid = g
+        recent = UserDefaults.standard.stringArray(forKey: "recent") ?? ["😂", "❤️", "😭", "🥺", "😍", "🙏", "🔥", "🌹", "👍", "✨", "🤍", "😅"]
+        let f = UICollectionViewFlowLayout(); f.itemSize = CGSize(width: 43, height: 38); f.minimumInteritemSpacing = 0; f.minimumLineSpacing = 3; f.scrollDirection = .horizontal; f.sectionInset = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 14)
+        let g = UICollectionView(frame: bounds, collectionViewLayout: f); g.backgroundColor = .clear; g.dataSource = self; g.delegate = self; g.showsHorizontalScrollIndicator = false; g.accessibilityIdentifier = "emoji"
+        g.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "e"); addSubview(g); emojiGrid = g
+        if tabs.arrangedSubviews.isEmpty {
+            tabs.distribution = .fillEqually; tabs.isUserInteractionEnabled = false; dot.isUserInteractionEnabled = false; dot.layer.cornerRadius = 14
+            for n in BoardView.tabNames { let v = UIImageView(image: n.lazy.compactMap { UIImage(systemName: $0, withConfiguration: UIImage.SymbolConfiguration(pointSize: 15)) }.first); v.contentMode = .center; tabs.addArrangedSubview(v) }
+        }
+        tab = 0
     }
-    func collectionView(_ v: UICollectionView, numberOfItemsInSection s: Int) -> Int { BoardView.emojis.count }
+    private func jump(_ x: CGFloat) {
+        guard let g = emojiGrid, tabs.bounds.width > 0 else { return }
+        let n = min(BoardView.groups.count, max(0, Int((x - tabs.frame.minX) / tabs.bounds.width * CGFloat(BoardView.tabNames.count))))
+        guard let a = g.layoutAttributesForItem(at: IndexPath(item: 0, section: n)) else { return }
+        g.setContentOffset(CGPoint(x: min(a.frame.minX - 8, max(0, g.contentSize.width - g.bounds.width)), y: 0), animated: false); tab = n; markTab()
+    }
+    private func markTab() {
+        for (i, v) in tabs.arrangedSubviews.enumerated() { v.tintColor = (dark ? UIColor.white : .black).withAlphaComponent(i == tab ? 0.9 : 0.5) }
+        dot.backgroundColor = (dark ? UIColor.white : .black).withAlphaComponent(0.12)
+        let w = tabs.bounds.width / CGFloat(BoardView.tabNames.count); dot.frame = CGRect(x: tabs.frame.minX + w * (CGFloat(tab) + 0.5) - 14, y: tabs.frame.midY - 14, width: 28, height: 28)
+    }
+    func scrollViewDidScroll(_ s: UIScrollView) {
+        guard let g = emojiGrid, s === g, s.isDragging || s.isDecelerating, let p = g.indexPathForItem(at: CGPoint(x: s.contentOffset.x + 60, y: 20)), p.section != tab else { return }
+        tab = p.section; markTab()
+    }
+    private func emoji(_ i: IndexPath) -> String { i.section == 0 ? recent[i.item] : BoardView.groups[i.section - 1][i.item] }
+    func numberOfSections(in v: UICollectionView) -> Int { BoardView.groups.count + 1 }
+    func collectionView(_ v: UICollectionView, numberOfItemsInSection s: Int) -> Int { s == 0 ? recent.count : BoardView.groups[s - 1].count }
     func collectionView(_ v: UICollectionView, cellForItemAt i: IndexPath) -> UICollectionViewCell {
         let c = v.dequeueReusableCell(withReuseIdentifier: "e", for: i)
-        let l = c.contentView.subviews.first as? UILabel ?? { let l = UILabel(frame: c.contentView.bounds); l.font = .systemFont(ofSize: 32); l.textAlignment = .center; c.contentView.addSubview(l); return l }()
-        l.text = BoardView.emojis[i.item]; return c
+        let l = c.contentView.subviews.first as? UILabel ?? { let l = UILabel(frame: c.contentView.bounds); l.font = .systemFont(ofSize: 30); l.textAlignment = .center; l.adjustsFontSizeToFitWidth = true; c.contentView.addSubview(l); return l }()
+        l.text = emoji(i); return c
     }
-    func collectionView(_ v: UICollectionView, didSelectItemAt i: IndexPath) { put(BoardView.emojis[i.item]) }
+    func collectionView(_ v: UICollectionView, didSelectItemAt i: IndexPath) {
+        let e = emoji(i); UIDevice.current.playInputClick(); put(e)
+        var r = UserDefaults.standard.stringArray(forKey: "recent") ?? recent; r.removeAll { $0 == e }; r.insert(e, at: 0); UserDefaults.standard.set(Array(r.prefix(32)), forKey: "recent")      // shown from the next time on, as on the iPhone's own
+    }
 
+    /// For the tests: the suggestions and the cat never share a place.
+    var wordsClearOfCat: Bool { layoutIfNeeded(); return mini.isHidden || !bar.frame.insetBy(dx: 2, dy: 2).intersects(mini.frame) }
+    var emojiTab: Int { tab }
     /// Where a key is; the tests press there.
     func point(of k: KeyKind) -> CGPoint? { layoutIfNeeded(); return caps.flatMap { $0 }.first { $0.key.kind == k }.map { CGPoint(x: $0.frame.midX, y: $0.frame.midY) } }
 }
@@ -378,14 +415,15 @@ final class SuggestionBar: UIView {
     private static let desk = DispatchQueue(label: "cat.words", qos: .utility)
     private var asked = 0
     /// Looks words up on another thread once typing pauses for a moment; keys never wait for the dictionary.
-    func update(word: String, arabic: Bool) {
+    func update(word: String, fresh: Bool, arabic: Bool) {
         if arabic != self.arabic { self.arabic = arabic; setNeedsLayout() }
         asked += 1; let n = asked
-        guard word.count > 1 else { show([]); return }
+        // nothing typed yet: the commonest words, as on the iPhone's own keyboard
+        if word.isEmpty { show(arabic ? (fresh ? ["السلام", "أنا", "كيف"] : ["من", "في", "على"]) : (fresh ? ["I", "The", "I'm"] : ["the", "to", "and"])); return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.07) { [weak self] in
             guard let self = self, self.asked == n else { return }
             SuggestionBar.desk.async { [weak self] in
-                let list = Words.starting(with: word, arabic: arabic)
+                var list = Words.starting(with: word, arabic: arabic); if list.isEmpty { list = ["“\(word)”"] }
                 DispatchQueue.main.async { if let s = self, s.asked == n { s.show(list) } }
             }
         }

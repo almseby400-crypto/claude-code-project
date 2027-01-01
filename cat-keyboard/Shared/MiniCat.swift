@@ -34,8 +34,24 @@ final class MiniCat: UIView {
         brain.greet()
     }
     func stop() { link?.invalidate(); link = nil; brain.forgetPictures(); plates = [:] }
-    private func tick() { if !isHidden, brain.step(), let i = brain.picture()?.cgImage { pic.contents = i } }
+    private func tick() { if !isHidden, brain.shown.hasPrefix("sleep"), CACurrentMediaTime() - lastZ > 1.4 { lastZ = CACurrentMediaTime(); snore() }; if !isHidden, brain.step(), let i = brain.picture()?.cgImage { pic.contents = i } }
 
+    private var lastZ = 0.0
+    /// A clear z that grows as it floats up from his ear.
+    private func snore() {
+        let id = dark ? "zd" : "zl", u = size.height * 0.24
+        if plates[id] == nil {
+            let a: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: u, weight: .heavy), .foregroundColor: dark ? UIColor.white : UIColor(hex: 0x1d1a20)], f = UIGraphicsImageRendererFormat(); f.scale = 3; f.preferredRange = .standard
+            let t = "z" as NSString, s = t.size(withAttributes: a); plates[id] = UIGraphicsImageRenderer(size: s, format: f).image { _ in t.draw(at: .zero, withAttributes: a) }.cgImage
+        }
+        guard let i = plates[id] else { return }
+        let l = CALayer(); l.contents = i; l.bounds = CGRect(x: 0, y: 0, width: CGFloat(i.width) / 3, height: CGFloat(i.height) / 3); l.opacity = 0
+        let go = CABasicAnimation(keyPath: "position"); go.fromValue = CGPoint(x: size.width * 0.62, y: size.height * 0.26); go.toValue = CGPoint(x: size.width * 0.78, y: size.height * 0.1)
+        let grow = CABasicAnimation(keyPath: "transform.scale"); grow.fromValue = 0.5; grow.toValue = 1
+        let fade = CAKeyframeAnimation(keyPath: "opacity"); fade.values = [0, 1, 1, 0]; fade.keyTimes = [0, 0.2, 0.7, 1]
+        let all = CAAnimationGroup(); all.animations = [go, grow, fade]; all.duration = 2.2; layer.addSublayer(l)
+        CATransaction.begin(); CATransaction.setCompletionBlock { l.removeFromSuperlayer() }; l.add(all, forKey: "z"); CATransaction.commit()
+    }
     private func plate(_ t: String) -> CGImage? {
         if let i = plates[t] { return i }
         let u = size.height / 100, ink = UIColor(hex: 0x1d1a20), attr: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 11 * u, weight: .bold), .foregroundColor: ink]
@@ -49,7 +65,7 @@ final class MiniCat: UIView {
         plates[t] = i; return i
     }
     private func fly(_ t: String, _ x: CGFloat, _ dx: CGFloat, _ turn: CGFloat) {
-        guard !isHidden, link != nil, flying < 6, let i = plate(t) else { return }
+        guard !isHidden, link != nil, flying < 5, let i = plate(t) else { return }
         let l = CALayer(), w = CGFloat(i.width) / 3, h = CGFloat(i.height) / 3; l.contents = i; l.bounds = CGRect(x: 0, y: 0, width: w, height: h); l.opacity = 0
         func p(_ k: CGFloat) -> CGPoint { CGPoint(x: min(max((x + dx * k) * size.width, w / 2), size.width - w / 2), y: (0.72 - 0.5 * k) * size.height) }
         let go = CABasicAnimation(keyPath: "position"); go.fromValue = p(0); go.toValue = p(1); go.timingFunction = CAMediaTimingFunction(name: .easeOut)

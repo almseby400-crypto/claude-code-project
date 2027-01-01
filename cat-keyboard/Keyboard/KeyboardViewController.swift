@@ -12,7 +12,6 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        Share.begin(app: false) { [weak self] s in self?.board?.use(s); self?.fitHeight() }
         let h = view.heightAnchor.constraint(equalToConstant: BoardView.height(landscape: false, Settings.load()) - 1); h.priority = UILayoutPriority(999); h.isActive = true; height = h
     }
     /// iOS keeps old keyboard controllers in memory after they close. So the keys and the cat are made when the keyboard opens and let go
@@ -20,18 +19,18 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
     private func open() -> BoardView {
         if let b = board { return b }
         let b = BoardView(); board = b
-        b.use(Settings.load()); b.changed = { [weak self] s in Share.publish(s); self?.fitHeight() }
+        b.use(Settings.load()); b.changed = { [weak self] s in s.save(); self?.fitHeight(); self?.sync() }
         b.delegate = self; b.translatesAutoresizingMaskIntoConstraints = false; view.addSubview(b)
         NSLayoutConstraint.activate([b.leftAnchor.constraint(equalTo: view.leftAnchor), b.rightAnchor.constraint(equalTo: view.rightAnchor),
                                      b.topAnchor.constraint(equalTo: view.topAnchor), b.bottomAnchor.constraint(equalTo: view.bottomAnchor)])
         return b
     }
     override func viewWillAppear(_ a: Bool) {
-        super.viewWillAppear(a); Share.check(); let b = open(); b.use(Settings.load()); CatLink.post("hello"); fitHeight(); refresh()
+        super.viewWillAppear(a); CatLink.allowed = hasFullAccess; answered = -1; let b = open(); b.use(Settings.load()); fitHeight(); refresh()
         b.open(for: textDocumentProxy.keyboardType ?? .default); b.mini.start()
     }
     override func viewDidAppear(_ a: Bool) {
-        super.viewDidAppear(a); settled = true; fitHeight()
+        super.viewDidAppear(a); settled = true; fitHeight(); sync()
         // iOS holds back touches near the screen's edges to look for its own swipes, which makes the outer and bottom keys feel stuck
         view.window?.gestureRecognizers?.forEach { $0.delaysTouchesBegan = false; $0.delaysTouchesEnded = false }
         setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
@@ -45,12 +44,21 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
         if let h = height, h.constant != want { h.constant = want; view.superview?.setNeedsLayout() }
     }
     override func traitCollectionDidChange(_ p: UITraitCollection?) { super.traitCollectionDidChange(p); refresh() }
-    override func textDidChange(_ t: UITextInput?) { refresh(); board?.refreshSuggestions() }
+    override func textDidChange(_ t: UITextInput?) { refresh(); board?.refreshSuggestions(); sync() }
+    private var answered = -1
+    /// In the app's own field: take over what was chosen there, or tell it what was chosen here. Everywhere else this does nothing.
+    private func sync() {
+        guard let b = board, let n = Note.tag(in: textDocumentProxy.documentContextBeforeInput ?? "") else { return }
+        let d = UserDefaults.standard
+        if d.object(forKey: "seen") as? Int != n { d.set(n, forKey: "seen"); let s = Settings(code: n & 127); s.save(); b.use(s); fitHeight() }
+        let mine = Settings.load().code, now = n << 7 | mine
+        if now != answered { answered = now; DispatchQueue.main.async { [weak self] in self?.textDocumentProxy.insertText(Note.message(mine)) } }
+    }
     private func refresh() { board?.setDark(textDocumentProxy.keyboardAppearance == .dark || traitCollection.userInterfaceStyle == .dark) }
 
     func insert(_ s: String) { textDocumentProxy.insertText(s) }
     func deleteBackward() { textDocumentProxy.deleteBackward() }
     func moveCursor(_ n: Int) { textDocumentProxy.adjustTextPosition(byCharacterOffset: n) }
     func nextKeyboard() { advanceToNextInputMode() }
-    var textBefore: String { textDocumentProxy.documentContextBeforeInput ?? "" }
+    var textBefore: String { Note.clean(textDocumentProxy.documentContextBeforeInput ?? "") }
 }

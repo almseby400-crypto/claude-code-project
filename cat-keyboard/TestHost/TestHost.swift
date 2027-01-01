@@ -85,6 +85,9 @@ final class BenchController: UIViewController, BoardDelegate {
     }
     @MainActor private func run() async {
         await wait(3); await openAndClose()
+        var right = true
+        for c in Settings.codes { let t = Note.tag(c, c + 3) + "مرحبا hello", m = "ab" + Note.message(c); if Note.tag(in: t).map({ $0 & 127 }) != c || Note.clean(t) != "مرحبا hello" || Note.message(in: m) != c || Note.clean(m) != "ab" { right = false } }
+        check("notes between app and keyboard", right && Note.tag(in: "hello") == nil)
         for (t, ar, w) in [("انا", true, "أنا"), ("السل", true, "السلام"), ("hel", false, "help"), ("Wor", false, "Work")] {
             let t0 = CACurrentMediaTime(), l = Words.starting(with: t, arabic: ar); check("words for \(t)", l.contains(w), "\(l) in \(Int((CACurrentMediaTime() - t0) * 1000)) ms")
         }
@@ -116,11 +119,14 @@ final class BenchController: UIViewController, BoardDelegate {
             text = ""; let slow = down(.char("ا")); Thread.sleep(forTimeInterval: 0.5); await wait(0.1); up(slow, after: 0.06); check("busy phone, short tap \(round)", text == "ا", text)
             text = ""; let one = down(.char("ي")); Thread.sleep(forTimeInterval: 0.5); await wait(0.1); let next = down(.char("و")); up(one); up(next); check("busy phone, two fingers \(round)", text == "يو", text)
             await press(.numbers); await press(.char("٥")); await press(.space); check("numbers, then letters again \(round)", text.hasSuffix("٥ ") && b.point(of: .char("ض")) != nil, text)
-            await press(.emoji); await wait(0.4); await press(.letters); check("emoji and back \(round)", b.point(of: .char("ض")) != nil)
+            await press(.emoji); await wait(0.4)
+            let tp = FakeTouch(); if let c = b.point(of: .tabs) { tp.p = c; b.touchesBegan([tp], with: nil); b.touchesEnded([tp], with: nil) }; await wait(0.2); check("emoji groups \(round)", b.emojiTab == 4, "\(b.emojiTab)"); await press(.letters); check("emoji and back \(round)", b.point(of: .char("ض")) != nil)
             for (z, h) in [(0, 262), (1, 298), (2, 339)] as [(Int, CGFloat)] {
                 size(z, cat: round % 2); let first = b.point(of: .char("ض"))?.y ?? 0, m = b.mini.frame
                 check("size \(z) \(round)", b.bounds.height == h && m.size == Settings.sizes[z] && m.maxY <= first - 21, "\(b.bounds.height) \(m)")
             }
+            for x in [0.0, 0.35, 0.5, 0.65, 1.0] { for z in 0...2 { UserDefaults.standard.set(x, forKey: "catX"); size(z, cat: 0); b.setNeedsLayout(); check("words clear of the cat \(x) \(z)", b.wordsClearOfCat) } }
+            UserDefaults.standard.removeObject(forKey: "catX"); size(2, cat: 0)
             b.toggleChoices(); check("choices open \(round)", b.isChoosing); await wait(0.2); b.toggleChoices(); check("choices close \(round)", !b.isChoosing && b.point(of: .char("ض")) != nil)
             for (cat, name) in [(0, "sleep"), (1, "knit")] {
                 size(2, cat: cat); await press(.char("ا")); await wait(3.5); let early = b.mini.brain.shown; await wait(1.0); let late = b.mini.brain.shown

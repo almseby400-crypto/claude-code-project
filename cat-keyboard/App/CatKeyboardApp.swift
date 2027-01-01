@@ -13,10 +13,9 @@ struct CatStage: UIViewRepresentable {
 
 struct HomeScreen: View {
     @ObservedObject private var cat = FloatingCat.shared
-    @State private var text = ""
-    @FocusState private var focused: Bool
+    @State private var installed = TryTextField.ours != nil
     private let ink = Color(red: 0.11, green: 0.1, blue: 0.13), hot = Color(red: 0.97, green: 0.66, blue: 0.24)
-    private let steps = ["اضغط \"افتح الإعدادات\"، ثم لوحات المفاتيح، وشغّل \"CatKeyboard\". ما يحتاج الوصول الكامل.", "المس مربع التجربة هنا، واضغط الكرة الأرضية مطوّل واختر \"CatKeyboard\".", "تقدر تغير القط وحجمه ولونه من الكيبورد نفسه: اضغط على القط ثانية واترك إصبعك.", "للإنجليزي اضغط زر EN جنب زر الأرقام، وللعربي زر ع."]
+    private let steps = ["اضغط \"افتح الإعدادات\"، ثم لوحات المفاتيح، وشغّل \"CatKeyboard\".", "المس مربع التجربة هنا، واضغط الكرة الأرضية مطوّل واختر \"CatKeyboard\".", "تقدر تغير القط وحجمه ولونه من الكيبورد نفسه: اضغط على القط ثانية واترك إصبعك.", "للإنجليزي اضغط زر EN جنب زر الأرقام، وللعربي زر ع."]
     private func title(_ t: String) -> some View { Text(t).font(.headline) }
     var body: some View {
         ScrollView {
@@ -30,6 +29,7 @@ struct HomeScreen: View {
                 if cat.settings.style == .floating {
                     Button { cat.toggle() } label: { Text(cat.floating ? "رجّع القط للتطبيق" : "شغّل القط العائم").bold().frame(maxWidth: .infinity).padding(15).background(hot).foregroundColor(ink).cornerRadius(14) }
                     Text("اسحبه وين ما تبي وكبّره وصغّره بإصبعين. زر التشغيل في النافذة يمسح عليه، وأزرار التقديم تبدّل القط.").font(.subheadline)
+                    Text("عشان يتحرك مع كتابتك في التطبيقات الثانية: افتح الإعدادات، لوحات المفاتيح، وشغّل السماح بالوصول الكامل. الكيبورد ما يرسل ولا يحفظ اللي تكتبه. والقط اللي بالكيبورد ما يحتاجه.").font(.subheadline)
                 } else {
                     title("حجمه")
                     Picker("حجمه", selection: $cat.settings.size) { Text("صغير").tag(0); Text("وسط").tag(1); Text("كبير").tag(2) }.pickerStyle(.segmented)
@@ -52,7 +52,9 @@ struct HomeScreen: View {
                 }
                 Group {
                 if cat.settings.style == .floating, !cat.problem.isEmpty { Text(cat.problem).font(.subheadline) }
-                TextField("جرب الكتابة هنا", text: $text).focused($focused).padding(14).background(Color.white).cornerRadius(14)
+                if installed {
+                    Text(cat.told ? "✓ الكيبورد عليه نفس اختياراتك" : "المس مربع التجربة تحت عشان يوصل اختيارك للكيبورد").font(.subheadline.bold()).accessibilityIdentifier(cat.told ? "told" : "waiting")
+                }
                 ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
                     HStack(alignment: .top, spacing: 10) {
                         Text("\(i + 1)").bold().frame(width: 30, height: 30).background(hot).clipShape(Circle())
@@ -65,7 +67,11 @@ struct HomeScreen: View {
                 }
             }.foregroundColor(ink).padding(20)
         }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            TryField().frame(height: 50).padding(.horizontal, 20).padding(.vertical, 10).background(Color(red: 0.89, green: 0.85, blue: 0.8).ignoresSafeArea(edges: .bottom))
+        }
         .background(Color(red: 0.94, green: 0.91, blue: 0.87).ignoresSafeArea())
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in installed = TryTextField.ours != nil }
         .environment(\.layoutDirection, .rightToLeft).preferredColorScheme(.light)
     }
 }

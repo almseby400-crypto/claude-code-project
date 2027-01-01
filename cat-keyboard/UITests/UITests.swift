@@ -24,7 +24,13 @@ final class UITests: XCTestCase {
         say("still not up after reopening"); XCTFail("keyboard stuck"); return (0, 0, 0)
     }
     private func tapAt(_ x: CGFloat, _ y: CGFloat) { host.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)).tap() }
-    private func set(_ labels: [String]) { app.activate(); for l in labels { let b = app.buttons[l].firstMatch; XCTAssertTrue(b.waitForExistence(timeout: 20), l); b.tap(); if !chosen(b) { say("tap on \(l) did not register in the app"); b.tap(); XCTAssertTrue(chosen(b), "\(l) can be chosen") } }; XCUIDevice.shared.press(.home); sleep(1) }
+    private func set(_ labels: [String]) { app.activate(); for l in labels { let b = app.buttons[l].firstMatch; XCTAssertTrue(b.waitForExistence(timeout: 20), l); b.tap(); if !chosen(b) { say("tap on \(l) did not register in the app"); b.tap(); XCTAssertTrue(chosen(b), "\(l) can be chosen") } }; told(); XCUIDevice.shared.press(.home); sleep(1) }
+    /// The app says so itself once the keyboard has answered, through the text field alone, as on a real iPhone.
+    private func told() {
+        if app.staticTexts["told"].waitForExistence(timeout: 12) { return }
+        say("no answer from the keyboard at first"); shot("waiting"); XCUIDevice.shared.press(.home); sleep(1); app.activate(); app.textFields["try"].tap()
+        XCTAssertTrue(app.staticTexts["told"].waitForExistence(timeout: 20), "choices reach the keyboard")
+    }
     private func chosen(_ b: XCUIElement) -> Bool { for _ in 0..<15 { if b.isSelected { return true }; usleep(200_000) }; return false }
     private func openField() { host.activate(); let f = host.textFields["field"]; XCTAssertTrue(f.waitForExistence(timeout: 30)); sleep(1)
         for n in 1...4 { f.tap(); sleep(2); if host.staticTexts["kb"].label != "none" { if n > 1 { say("field needed \(n) taps") }; return } } }
@@ -54,6 +60,14 @@ final class UITests: XCTestCase {
         set(["صغير", "كبير", "وسط", "كبير"]); openField(); say("after quick changes: \(keyboard().1)"); XCTAssertEqual(keyboard().1, h["كبير"] ?? 0, accuracy: 1)
     }
 
+    /// What he did in his recording: the keyboard open in the app, sizes and colours tapped one after the other.
+    func test6LiveInTheApp() {
+        app.launch(); sleep(2); app.textFields["try"].tap(); sleep(4)
+        for (l, n) in [("صغير", "small"), ("كبير", "large"), ("وردي", "pink"), ("توته", "tota"), ("مرهف", "murhaf"), ("نعناعي", "mint"), ("الأصلي", "original"), ("وسط", "medium")] {
+            let b = app.buttons[l].firstMatch; b.tap(); XCTAssertTrue(chosen(b), l); let t = Date(); told(); say("live \(l): answered after \(String(format: "%.1f", Date().timeIntervalSince(t))) s"); sleep(1); shot("live-\(n)")
+        }
+    }
+
     func test3TypingOnTheRealKeyboard() {
         app.activate(); set(["مرهف", "صغير"]); host.launchArguments = []; host.launch(); openField()
         let k = keyboard(), W = k.2, K = W / 390, P = (W - 7.2) / 11, Q = (W - 7.2) / 10
@@ -76,7 +90,10 @@ final class UITests: XCTestCase {
             say("english \(round): '\(f.value as? String ?? "")'"); XCTAssertEqual((f.value as? String)?.lowercased(), want)
             tapAt(language, y(3))
         }
-        tapAt(space, y(3) ); shot("typing")
+        tapAt(space, y(3)); shot("typing")
+        tapAt(6.6 + 93 * K + 12.2, y(3)); sleep(2); shot("emoji-recent"); let from = 12.7 + 39 * K, width = W - 25.4 - 81.7 * K
+        tapAt(from + width * 2.5 / 9, y(3)); sleep(1); shot("emoji-animals"); let was = f.value as? String ?? ""; tapAt(30, y(0)); sleep(1)
+        say("emoji typed: \((f.value as? String ?? "").suffix(2))"); XCTAssertEqual((f.value as? String ?? "").count, was.count + 1, "an emoji is typed")
     }
 
     private func label() -> String { host.staticTexts["kb"].label }
@@ -100,7 +117,7 @@ final class UITests: XCTestCase {
             let top = k.0 + pad + 129, seg = k.2 - 36; tapAt(18 + seg * 0.85, top + 74); sleep(2); let s = keyboard(); say("chosen on keyboard: \(k.1) to \(s.1)"); shot("choices-small-\(n)")
             XCTAssertEqual(k.1 - s.1, 77, accuracy: 1)
             // the app must show what was chosen on the keyboard, and the next keyboard too
-            app.activate(); sleep(2); XCTAssertTrue(app.buttons["صغير"].firstMatch.isSelected, "app follows the keyboard"); shot("app-after-\(n)")
+            app.activate(); sleep(1); app.textFields["try"].tap(); sleep(4); XCTAssertTrue(app.buttons["صغير"].firstMatch.isSelected, "app follows the keyboard"); shot("app-after-\(n)")
             XCUIDevice.shared.press(.home); sleep(1); openField(); XCTAssertEqual(keyboard().1, s.1, accuracy: 1)
         }
     }

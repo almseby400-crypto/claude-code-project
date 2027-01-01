@@ -23,7 +23,10 @@ enum CatLink {
     }()
     static func code(_ s: String) -> String { s.unicodeScalars.map { String($0.value, radix: 16) }.joined(separator: "_") }
 
+    /// iOS lets signals out of a keyboard only with full access. Without it the floating cat cannot see typing in other apps.
+    static var allowed = false
     static func post(_ n: String) {
+        guard allowed else { return }
         CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), CFNotificationName((prefix + n) as CFString), nil, nil, true)
     }
     /// The table entry for something typed.

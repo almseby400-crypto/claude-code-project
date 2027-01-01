@@ -45,13 +45,13 @@ targets:
             IsASCIICapable: true
             PrefersRightToLeft: true
             PrimaryLanguage: ar
-            RequestsOpenAccess: false
+            RequestsOpenAccess: true      # optional, off unless he turns it on; only the floating cat needs it
     settings:
       base: {PRODUCT_BUNDLE_IDENTIFIER: com.almseby.catkeyboard.keyboard}
   TestHost:
     type: application
     platform: iOS
-    sources: [TestHost, Shared, Keyboard/cats.pack]
+    sources: [TestHost, Shared, Keyboard/cats.pack, Keyboard/emoji.txt]
     info: {path: TestHost/Info.plist, properties: {UILaunchScreen: {}, UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]}}
     settings:
       base: {PRODUCT_BUNDLE_IDENTIFIER: com.almseby.testhost, ASSETCATALOG_COMPILER_APPICON_NAME: ""}

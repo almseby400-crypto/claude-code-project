@@ -65,7 +65,9 @@ final class CatBrain {
         hits.append(t); hits.removeAll { t - $0 > 1 }
         if hits.count > 10 { hits = []; play("mad", 10, 4.5) }
         guard !label.isEmpty else { return }
-        let p = Pop(text: label, x: key >= 33 ? 0.5 : 0.86 - 0.62 * CGFloat(key % 11) / 10, born: t, dx: .random(in: -0.12...0.12), turn: .random(in: -0.3...0.3))
+        // letters fly off to the sides, past the ears, never over the face
+        let x: CGFloat = key >= 33 ? 0.5 : 0.86 - 0.62 * CGFloat(key % 11) / 10, side: CGFloat = x < 0.42 ? 0.08 : 0.84
+        let p = Pop(text: label, x: x, born: t, dx: side - x + .random(in: -0.06...0.06), turn: .random(in: -0.3...0.3))
         if let f = onPop { f(p.text, p.x, p.dx, p.turn); return }
         pops.append(p); if pops.count > 6 { pops.removeFirst() }
     }

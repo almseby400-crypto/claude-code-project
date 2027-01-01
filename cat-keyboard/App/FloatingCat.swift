@@ -5,7 +5,10 @@ import UIKit
 /// Shows the cat in the app and, through Picture in Picture, in a window that floats over every other app.
 final class FloatingCat: NSObject, ObservableObject, AVPictureInPictureControllerDelegate, AVPictureInPictureSampleBufferPlaybackDelegate {
     static let shared = FloatingCat()
-    @Published var settings = Settings.load() { didSet { guard settings != oldValue else { return }; apply(); if !adopting { Share.publish(settings) } } }
+    @Published var settings = Settings.load() { didSet { guard settings != oldValue else { return }; settings.save(); apply(); if !adopting { told = false; field.changed(); if TryTextField.ours != nil { field.becomeFirstResponder() } } } }
+    /// True once the keyboard has answered that it has these choices.
+    @Published var told = UserDefaults.standard.bool(forKey: "told") { didSet { UserDefaults.standard.set(told, forKey: "told") } }
+    let field = TryTextField()
     private var adopting = false
     var kind: Int { get { settings.cat } set { settings.cat = newValue } }
     private func apply() {
@@ -79,11 +82,12 @@ final class FloatingCat: NSObject, ObservableObject, AVPictureInPictureControlle
     // MARK: signals from the keyboard
     private func listen() {
         CatLink.listen(CatLink.allNames) { [weak self] n in self?.heard(n) }
-        Share.begin(app: true) { [weak self] s in guard let self = self else { return }; self.adopting = true; self.settings = s; self.adopting = false }
-        if UserDefaults.standard.integer(forKey: "stamp") == 0 { Share.publish(settings) }
-        NotificationCenter.default.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { _ in Share.check() }
+        field.code = { [weak self] in self?.settings.code ?? 0 }
+        field.heard = { [weak self] c in guard let self = self else { return }; self.adopting = true; self.settings = Settings(code: c); self.adopting = false; self.told = true }
+        field.typed = { [weak self] s in if let k = CatLink.table[CatLink.name(for: s)] { self?.brain.press(slot: k.slot, label: k.label) } }
     }
     private func heard(_ n: String) {
+        if field.isFirstResponder { return }          // typing here is seen directly
         if let k = CatLink.table[n] { brain.press(slot: k.slot, label: k.label) }
         else if n.hasPrefix("m"), let c = Int(n.dropFirst()) { brain.finger(c) }
     }
