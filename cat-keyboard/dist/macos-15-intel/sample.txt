@@ -1,102 +1,96 @@
-Analysis of sampling CatKeyboardExt (pid 56325) every 1 millisecond
-Process:         CatKeyboardExt [56325]
-Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/D7290F25-16C1-4BE9-82AC-073AE7DBCC2C/CatKeyboard.app/PlugIns/CatKeyboardExt.appex/CatKeyboardExt
-Load Address:    0x10595f000
+Analysis of sampling CatKeyboardExt (pid 32825) every 1 millisecond
+Process:         CatKeyboardExt [32825]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/EA23C415-9A08-46B8-B4F1-CFD9AD5810AD/CatKeyboard.app/PlugIns/CatKeyboardExt.appex/CatKeyboardExt
+Load Address:    0x10a0df000
 Identifier:      CatKeyboardExt
 Version:         ???
 Code Type:       X86-64
 Platform:        iOS Simulator
-Parent Process:  launchd_sim [35552]
+Parent Process:  launchd_sim [16228]
 Target Type:     live task
 
-Date/Time:       2027-01-01 20:52:53.714 +0000
-Launch Time:     2027-01-01 20:48:34.106 +0000
+Date/Time:       2027-01-01 21:29:48.856 +0000
+Launch Time:     2027-01-01 21:21:14.071 +0000
 OS Version:      macOS 15.8.3 (24H241)
 Report Version:  7
 Analysis Tool:   /usr/bin/sample
 
-Physical footprint:         32.8M
-Physical footprint (peak):  34.8M
+Physical footprint:         38.2M
+Physical footprint (peak):  46.0M
 Idle exit:                  untracked
 ----
 
 Call graph:
-    1364 Thread_149966   DispatchQueue_1: com.apple.main-thread  (serial)
-    + 1364 start  (in dyld) + 3056  [0x1156d7530]
-    +   1364 start_sim  (in dyld_sim) + 10  [0x105b1d3dc]
-    +     1364 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
-    +       1364 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
-    +         1364 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
-    +           1364 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
-    +             1364 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
-    +               1364 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
-    +                 1364 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
-    +                   1364 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
-    +                     1364 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
-    +                       1364 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
-    +                         1364 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
-    +                           1364 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
-    +                             1364 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
-    +                               1364 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
-    +                                 1364 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
-    +                                   1364 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
-    +                                     1364 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
-    +                                       1364 mach_msg  (in libsystem_kernel.dylib) + 19  [0x105a55e3b]
-    +                                         1364 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x105a5cbc3]
-    +                                           1364 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x105a646bc]
-    +                                             1364 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x105a55b4a]
-    1364 Thread_149983: com.apple.uikit.eventfetch-thread
-    + 1364 thread_start  (in libsystem_pthread.dylib) + 15  [0x1059df857]
-    +   1364 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x1059e3e05]
-    +     1364 __NSThread__start__  (in Foundation) + 1014  [0x7ff80370c3c1]
-    +       1364 -[UIEventFetcher threadMain]  (in UIKitCore) + 506  [0x7ff808f626de]
-    +         1364 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 72  [0x7ff8036e168e]
-    +           1364 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 213  [0x7ff8036e141b]
-    +             1364 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
-    +               1364 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
-    +                 1364 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
-    +                   1364 mach_msg  (in libsystem_kernel.dylib) + 19  [0x105a55e3b]
-    +                     1364 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x105a5cbc3]
-    +                       1364 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x105a646bc]
-    +                         1364 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x105a55b4a]
-    1364 Thread_153855
-    + 1364 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x1059df843]
-    +   1364 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x1059e08ba]
-    +     1364 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x105a57286]
-    1364 Thread_156224
-    + 1364 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x1059df843]
-    +   1364 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x1059e08ba]
-    +     1364 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x105a57286]
-    1364 Thread_158329
-    + 1364 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x1059df843]
-    +   1364 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x1059e08ba]
-    +     1364 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x105a57286]
-    1364 Thread_158330
-    + 1364 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x1059df834]
-    1364 Thread_158331
-    + 1364 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x1059df834]
-    1364 Thread_158332
-    + 1364 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x1059df843]
-    +   1364 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x1059e08ba]
-    +     1364 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x105a57286]
-    1364 Thread_158334
-      1364 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x1059df834]
+    932 Thread_96410   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 932 start  (in dyld) + 3056  [0x1182a5530]
+    +   932 start_sim  (in dyld_sim) + 10  [0x10a29d3dc]
+    +     932 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
+    +       932 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
+    +         932 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
+    +           932 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
+    +             932 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
+    +               932 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
+    +                 932 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
+    +                   932 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
+    +                     932 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
+    +                       932 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
+    +                         932 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
+    +                           932 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
+    +                             932 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
+    +                               932 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
+    +                                 932 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +                                   932 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                                     932 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                                       932 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10a1d5e3b]
+    +                                         932 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10a1dcbc3]
+    +                                           932 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10a1e46bc]
+    +                                             932 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10a1d5b4a]
+    932 Thread_96456: com.apple.uikit.eventfetch-thread
+    + 932 thread_start  (in libsystem_pthread.dylib) + 15  [0x10a15f857]
+    +   932 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x10a163e05]
+    +     932 __NSThread__start__  (in Foundation) + 1014  [0x7ff80370c3c1]
+    +       932 -[UIEventFetcher threadMain]  (in UIKitCore) + 506  [0x7ff808f626de]
+    +         932 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 72  [0x7ff8036e168e]
+    +           932 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 213  [0x7ff8036e141b]
+    +             932 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +               932 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                 932 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                   932 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10a1d5e3b]
+    +                     932 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10a1dcbc3]
+    +                       932 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10a1e46bc]
+    +                         932 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10a1d5b4a]
+    932 Thread_116281
+    + 932 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10a15f834]
+    932 Thread_118099
+    + 932 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10a15f843]
+    +   932 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10a1608ba]
+    +     932 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x10a1d7286]
+    932 Thread_119634
+    + 932 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10a15f834]
+    932 Thread_119635
+    + 932 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10a15f834]
+    932 Thread_119643
+    + 932 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x10a15f834]
+    932 Thread_119644
+      932 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10a15f843]
+        932 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10a1608ba]
+          932 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x10a1d7286]
 
 Total number in stack (recursive counted multiple, when >=5):
 
 Sort by top of stack, same collapsed (when >= 5):
-        __workq_kernreturn  (in libsystem_kernel.dylib)        5456
-        start_wqthread  (in libsystem_pthread.dylib)        4092
-        mach_msg2_trap  (in libsystem_kernel.dylib)        2728
+        start_wqthread  (in libsystem_pthread.dylib)        3728
+        __workq_kernreturn  (in libsystem_kernel.dylib)        1864
+        mach_msg2_trap  (in libsystem_kernel.dylib)        1864
 
 Binary Images:
-       0x10595f000 -        0x105997d7f +com.almseby.catkeyboard.keyboard (1.0 - 1) <0A8A02FA-D42E-349F-9F81-15B438372912> /Users/*/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/D7290F25-16C1-4BE9-82AC-073AE7DBCC2C/CatKeyboard.app/PlugIns/CatKeyboardExt.appex/CatKeyboardExt
-       0x1059de000 -        0x1059e9fd7  libsystem_pthread.dylib (536.0.0.702.1) <2410DCD3-4D92-30B2-96EC-4BD6F78139D4> /usr/lib/system/libsystem_pthread.dylib
-       0x105a3c000 -        0x105a4593f  libsystem_platform.dylib (349.140.6) <308F812C-0A9C-39F7-B900-E26DAAD2DEF2> /usr/lib/system/libsystem_platform.dylib
-       0x105a55000 -        0x105a91b1f  libsystem_kernel.dylib (11417.140.69.713.47) <42669B25-D200-3F98-924A-47C1135D8BF4> /usr/lib/system/libsystem_kernel.dylib
-       0x105b1c000 -        0x105b7e1b7 +dyld_sim (1335) <95D56A6F-2DEC-3CC9-96C6-F03863B0BDB0> /Volumes/*/dyld_sim
-       0x105bdf000 -        0x105beb03f +libobjc-trampolines.dylib (951.1) <E342B54B-F579-3233-A2BD-05FCBE29449C> /Volumes/*/libobjc-trampolines.dylib
-       0x1156d1000 -        0x11576b6e7  dyld (1.0.0 - 1286.12) <8B636E0C-5B59-33D2-8753-547C3A7FA74F> /usr/lib/dyld
+       0x10a0df000 -        0x10a117cef +com.almseby.catkeyboard.keyboard (1.0 - 1) <C6B500DF-69B0-3FEB-A77E-6E4FE592A0CC> /Users/*/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/EA23C415-9A08-46B8-B4F1-CFD9AD5810AD/CatKeyboard.app/PlugIns/CatKeyboardExt.appex/CatKeyboardExt
+       0x10a15e000 -        0x10a169fd7  libsystem_pthread.dylib (536.0.0.702.1) <2410DCD3-4D92-30B2-96EC-4BD6F78139D4> /usr/lib/system/libsystem_pthread.dylib
+       0x10a1bc000 -        0x10a1c593f  libsystem_platform.dylib (349.140.6) <308F812C-0A9C-39F7-B900-E26DAAD2DEF2> /usr/lib/system/libsystem_platform.dylib
+       0x10a1d5000 -        0x10a211b1f  libsystem_kernel.dylib (11417.140.69.713.47) <42669B25-D200-3F98-924A-47C1135D8BF4> /usr/lib/system/libsystem_kernel.dylib
+       0x10a29c000 -        0x10a2fe1b7 +dyld_sim (1335) <95D56A6F-2DEC-3CC9-96C6-F03863B0BDB0> /Volumes/*/dyld_sim
+       0x10a3ce000 -        0x10a3da03f +libobjc-trampolines.dylib (951.1) <E342B54B-F579-3233-A2BD-05FCBE29449C> /Volumes/*/libobjc-trampolines.dylib
+       0x11829f000 -        0x1183396e7  dyld (1.0.0 - 1286.12) <8B636E0C-5B59-33D2-8753-547C3A7FA74F> /usr/lib/dyld
     0x7ff802539000 -     0x7ff8025741a0 +libobjc.A.dylib (951.1) <B6C5F541-EB9A-30FA-8B48-5A06501D5867> /Volumes/*/libobjc.A.dylib
     0x7ff802575000 -     0x7ff8025a3903 +libdyld.dylib (1335) <D605623A-F7E5-3FCA-9A89-D78CFB0DF709> /Volumes/*/libdyld.dylib
     0x7ff8025a4000 -     0x7ff8025c168d +libsystem_trace.dylib (1815.62.1) <AB003E68-00D3-3735-AB7F-DFC9213DC12D> /Volumes/*/libsystem_trace.dylib
@@ -416,4 +410,7 @@ Binary Images:
     0x7ff916ee7000 -     0x7ff916ef8bdc  com.apple.SpotlightReceiver (1.0 - 2400.18.100) <034BE529-ECAB-3B49-A587-2FBC8301B660> /Volumes/*/SpotlightReceiver.framework/SpotlightReceiver
     0x7ff916ef9000 -     0x7ff916efb7c7  com.apple.InternationalTextSearch (1.0 - 1) <9D25C8BA-B724-3793-8C87-61BED3E600C6> /Volumes/*/InternationalTextSearch.framework/InternationalTextSearch
     0x7ff916efc000 -     0x7ff916f1b2a3  com.apple.AssetCacheServices (140.1.2 - 140.1.2) <1A9279CE-B058-304A-9BBB-E8028B89335A> /Volumes/*/AssetCacheServices.framework/AssetCacheServices
-    0x7ff917756000 -     0x7ff917fee1c0  com.apple.AVConference (3.0 - 2180.4.1.2) <C16C6AE5-3C71-3505-A0E4-92A6A487BA17> /Volumes/*/AVC
+    0x7ff917756000 -     0x7ff917fee1c0  com.apple.AVConference (3.0 - 2180.4.1.2) <C16C6AE5-3C71-3505-A0E4-92A6A487BA17> /Volumes/*/AVConference.framework/AVConference
+    0x7ff917fef000 -     0x7ff917ff2de4  com.apple.incomingcallfilter (10.0 - 1000) <1C51DA2B-3546-357B-BF1F-B0F6D6B5427A> /Volumes/*/IncomingCallFilter.framework/IncomingCallFilter
+    0x7ff918828000 -     0x7ff91882f6cd  com.apple.OSAServicesClient (1.0 - 1) <D49D24A5-7240-36DB-B931-EEDA9B123DED> /Volumes/*/OSAServicesClient.framework/OSAServicesClient
+    0x7ff9188be000 -     0x7ff9188c054f +libgermantok.dylib (31) <C2730DC8-3623-3C67-98EF-14D530
