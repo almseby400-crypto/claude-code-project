@@ -71,7 +71,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     private var emojiGrid: UICollectionView?
     var showsGlobe = false { didSet { if oldValue != showsGlobe { rebuild() } } }
 
-    private final class Press { var cap: KeyCap?; var timer: Timer?; var alts: [UILabel] = []; var pick = 0; var choosing = false; var startX: CGFloat = 0; var cursorX: CGFloat?; var slid = false; var done = false }
+    private final class Press { var cap: KeyCap?; var timer: Timer?; var alts: [UILabel] = []; var pick = 0; var choosing = false; var startX: CGFloat = 0; var cursorX: CGFloat?; var slid = false; var done = false; var began = 0.0 }
     private var presses: [UITouch: Press] = [:]
 
     override init(frame: CGRect) {
@@ -225,7 +225,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
             for (o, p) in presses where o !== t { finish(p) }          // fast typing: commit the finger still down
             let at = t.location(in: self); cell = -1
             guard let c = cap(at: at) else { continue }
-            let p = Press(); p.cap = c; p.startX = at.x; presses[t] = p; color(c, on: true); UIDevice.current.playInputClick()
+            let p = Press(); p.cap = c; p.startX = at.x; p.began = t.timestamp; presses[t] = p; color(c, on: true); UIDevice.current.playInputClick()
             switch c.key.kind {
             case .delete:
                 erase(); p.done = true; let since = CACurrentMediaTime(); var n = 0
@@ -266,7 +266,8 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
             else if let n = cap(at: at), n !== c, case .char = n.key.kind { color(c, on: false); p.cap = n; color(n, on: true); showBubble(p, [n.key.label]); hold(p) }
         }
     }
-    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { finish(p); endCursor(p) }; presses[t] = nil } }
+    /// A short tap stays a tap even if the phone was busy for a moment: what counts is when the finger really lifted.
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { if t.timestamp - p.began < 0.3 { p.choosing = false }; finish(p); endCursor(p) }; presses[t] = nil } }
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { for t in touches { if let p = presses[t] { if !stays(t, p) { p.done = true }; p.slid = true; finish(p); endCursor(p); bubble.isHidden = true }; presses[t] = nil } }
     /// iOS sometimes takes a tap away for a gesture of its own. A finger still resting on its key meant that key.
     private func stays(_ t: UITouch, _ p: Press) -> Bool { !p.choosing && (p.cap?.frame.insetBy(dx: -8, dy: -8).contains(t.location(in: self)) ?? false) }

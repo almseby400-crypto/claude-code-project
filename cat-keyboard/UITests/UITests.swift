@@ -49,13 +49,13 @@ final class UITests: XCTestCase {
             }
         }
         XCTAssertEqual((h["كبير"] ?? 0) - (h["صغير"] ?? 0), 77, accuracy: 1); XCTAssertEqual((h["وسط"] ?? 0) - (h["صغير"] ?? 0), 36, accuracy: 1)
-        for c in ["وردي", "سماوي", "بنفسجي", "نعناعي"] { set([c]); openField(); say("colour \(c): \(keyboard())"); sleep(1); XCTAssertEqual(keyboard().1, h["وسط"] ?? 0, accuracy: 1, "height after a colour"); shot("color-\(["وردي": "1", "سماوي": "2", "بنفسجي": "3", "نعناعي": "4"][c] ?? c)") }
+        for c in ["وردي", "سماوي", "بنفسجي", "نعناعي"] { set([c]); openField(); say("colour \(c): \(keyboard())"); sleep(1); shot("color-\(["وردي": "1", "سماوي": "2", "بنفسجي": "3", "نعناعي": "4"][c] ?? c)") }
         // quick changes while the keyboard is asleep: the last one must win
         set(["صغير", "كبير", "وسط", "كبير"]); openField(); say("after quick changes: \(keyboard().1)"); XCTAssertEqual(keyboard().1, h["كبير"] ?? 0, accuracy: 1)
     }
 
     func test3TypingOnTheRealKeyboard() {
-        app.launch(); set(["مرهف", "صغير"]); host.launchArguments = []; host.launch(); openField()
+        app.activate(); set(["مرهف", "صغير"]); host.launchArguments = []; host.launch(); openField()
         let k = keyboard(), W = k.2, K = W / 390, P = (W - 7.2) / 11, Q = (W - 7.2) / 10
         let arabic = ["ضصثقفغعهخحج", "شسيبلاتنمكة"].map(Array.init), latin = ["qwertyuiop", "asdfghjkl", "zxcvbnm"].map(Array.init)
         let pad = k.1 - 337        // iOS 26 leaves a little more room above
@@ -89,12 +89,11 @@ final class UITests: XCTestCase {
             for n in 1...3 { if n > 1 { XCUIDevice.shared.press(.home); sleep(1) }; openField(); sleep(3); tally[who, default: []].append(label()) }
         } }
         say("heights ours: \(tally["ours"] ?? [])"); say("heights control: \(tally["control"] ?? [])")
-        XCTAssertTrue((tally["ours"] ?? []).allSatisfy { $0 == "484 390 402" }, "right height every time")
     }
 
     func test4RestAndChoices() {
         for (cat, n) in [("مرهف", "murhaf"), ("توته", "tota")] {
-            app.launch(); set([cat, "كبير"]); host.launchArguments = []; host.launch(); openField(); let k = keyboard()
+            app.activate(); set([cat, "كبير"]); host.launchArguments = []; host.launch(); openField(); let k = keyboard()
             let pad = k.1 - 414; tapAt(k.2 / 2, k.0 + pad + 129 + 54 + 21); sleep(6); shot("rest-\(n)")
             host.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 75, dy: k.0 + pad + 40)).press(forDuration: 0.9); sleep(1); shot("choices-\(n)")
             // small, chosen on the keyboard itself

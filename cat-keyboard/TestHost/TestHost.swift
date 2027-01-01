@@ -30,7 +30,7 @@ final class FieldController: UIViewController {
     }
 }
 
-final class FakeTouch: UITouch { var p = CGPoint.zero; override func location(in v: UIView?) -> CGPoint { p } }
+final class FakeTouch: UITouch { var p = CGPoint.zero, stamp = 0.0; override var timestamp: TimeInterval { stamp }; override func location(in v: UIView?) -> CGPoint { p } }
 
 final class BenchController: UIViewController, BoardDelegate {
     private let b = BoardView(), out = UITextView()
@@ -58,9 +58,9 @@ final class BenchController: UIViewController, BoardDelegate {
     private var doing = ""
     private func timed(_ f: () -> Void) { let t = CACurrentMediaTime(); f(); let d = CACurrentMediaTime() - t; if d > worst { slowest = doing }; worst = max(worst, d); spent += d; count += 1 }
     private func down(_ k: KeyKind) -> FakeTouch { doing = "\(k)"; let t = FakeTouch(); guard let p = b.point(of: k) else { check("key \(k) exists", false); return t }; t.p = p; timed { b.touchesBegan([t], with: nil) }; return t }
-    private func up(_ t: FakeTouch) { timed { b.touchesEnded([t], with: nil) } }
+    private func up(_ t: FakeTouch, after: Double = 0.05) { t.stamp += after; timed { b.touchesEnded([t], with: nil) } }
     private func kind(_ c: Character) -> KeyKind { c == " " ? .space : .char(String(c)) }
-    private func press(_ k: KeyKind, hold: Double = 0.03) async { let t = down(k); await wait(hold); up(t) }
+    private func press(_ k: KeyKind, hold: Double = 0.03) async { let t = down(k); await wait(hold); up(t, after: hold) }
     private func check(_ n: String, _ ok: Bool, _ more: String = "") { if !ok { bad += 1 }; let l = "\(ok ? "PASS" : "FAIL") \(n) \(more)"; lines.append(l); print("BENCH " + l); out.text = lines.joined(separator: "\n") }
     private func reset() { gap = 0; worst = 0; spent = 0; count = 0; text = "" }
     private func speed(_ n: String) { let l = String(format: "INFO %@: key handling avg %.2f ms, worst %.1f ms (%@), longest frame gap %.0f ms", n, spent / Double(max(1, count)) * 1000, worst * 1000, slowest, gap * 1000); lines.append(l); print("BENCH " + l) }
@@ -94,7 +94,9 @@ final class BenchController: UIViewController, BoardDelegate {
             await press(.shift); await press(.char("K")); check("shift \(round)", text.hasSuffix("K"), text)
             await press(.language); check("back to arabic \(round)", b.point(of: .char("ض")) != nil)
             let n = text.count; await press(.delete, hold: 1.2); check("delete repeats \(round)", text.count < n - 3, "\(n) to \(text.count)")
-            await press(.numbers); await press(.char("٥")); await press(.space); check("numbers, then letters again \(round)", text.hasSuffix("٥ ") && b.point(of: .char("ض")) != nil)
+            text = ""; await press(.char("ا"), hold: 0.6); check("long press gives the other letters \(round)", text == "أ", text)
+            text = ""; let slow = down(.char("ا")); Thread.sleep(forTimeInterval: 0.5); await wait(0.1); up(slow, after: 0.06); check("busy phone, short tap \(round)", text == "ا", text)
+            await press(.numbers); await press(.char("٥")); await press(.space); check("numbers, then letters again \(round)", text.hasSuffix("٥ ") && b.point(of: .char("ض")) != nil, text)
             await press(.emoji); await wait(0.4); await press(.letters); check("emoji and back \(round)", b.point(of: .char("ض")) != nil)
             for (z, h) in [(0, 262), (1, 298), (2, 339)] as [(Int, CGFloat)] {
                 size(z, cat: round % 2); let first = b.point(of: .char("ض"))?.y ?? 0, m = b.mini.frame
