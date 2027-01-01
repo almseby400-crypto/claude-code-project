@@ -1,156 +1,101 @@
-Analysis of sampling CatKeyboardExt (pid 61876) every 1 millisecond
-Process:         CatKeyboardExt [61876]
-Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/47F77CD8-B5C3-4D86-8197-57502E0CF58C/CatKeyboard.app/PlugIns/CatKeyboardExt.appex/CatKeyboardExt
-Load Address:    0x10f981000
+Analysis of sampling CatKeyboardExt (pid 40392) every 1 millisecond
+Process:         CatKeyboardExt [40392]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/F91C3587-0028-41D6-A2F9-2D469B50CE51/CatKeyboard.app/PlugIns/CatKeyboardExt.appex/CatKeyboardExt
+Load Address:    0x101f03000
 Identifier:      CatKeyboardExt
 Version:         ???
 Code Type:       X86-64
 Platform:        iOS Simulator
-Parent Process:  launchd_sim [18626]
+Parent Process:  launchd_sim [16884]
 Target Type:     live task
 
-Date/Time:       2027-01-01 12:16:45.919 +0000
-Launch Time:     2027-01-01 12:12:50.315 +0000
+Date/Time:       2027-01-01 12:53:02.602 +0000
+Launch Time:     2027-01-01 12:49:15.923 +0000
 OS Version:      macOS 15.8.3 (24H241)
 Report Version:  7
 Analysis Tool:   /usr/bin/sample
 
 Physical footprint:         31.9M
-Physical footprint (peak):  34.9M
+Physical footprint (peak):  34.6M
 Idle exit:                  untracked
 ----
 
 Call graph:
-    845 Thread_166620   DispatchQueue_1: com.apple.main-thread  (serial)
-    + 845 start  (in dyld) + 3056  [0x1163a2530]
-    +   845 start_sim  (in dyld_sim) + 10  [0x10fb373dc]
-    +     845 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
-    +       845 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
-    +         845 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
-    +           845 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
-    +             845 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
-    +               845 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
-    +                 845 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
-    +                   845 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
-    +                     845 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
-    +                       845 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
-    +                         845 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
-    +                           845 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
-    +                             845 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
-    +                               845 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
-    +                                 845 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
-    +                                   832 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
-    +                                   ! 832 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
-    +                                   !   832 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10fa6fe3b]
-    +                                   !     832 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10fa76bc3]
-    +                                   !       832 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10fa7e6bc]
-    +                                   !         832 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10fa6fb4a]
-    +                                   4 __CFRunLoopRun  (in CoreFoundation) + 916  [0x7ff80293ab5b]
-    +                                   ! 4 __CFRunLoopDoSources0  (in CoreFoundation) + 203  [0x7ff80293b9eb]
-    +                                   !   4 __CFRunLoopDoSource0  (in CoreFoundation) + 157  [0x7ff80293c20e]
-    +                                   !     4 __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__  (in CoreFoundation) + 17  [0x7ff80293c2cc]
-    +                                   !       3 UC::DriverCore::continueProcessing()  (in UpdateCycle) + 68  [0x7ffc1ec2d2fe]
-    +                                   !       : 1 schedulerModeScheduledWaitingMainInputs  (in UIKitCore) + 165  [0x7ff8091d9b46]
-    +                                   !       : | 1 mach_absolute_time  (in libsystem_kernel.dylib) + 1  [0x10fa6feaf]
-    +                                   !       : 1 schedulerModeScheduling  (in UIKitCore) + 2119  [0x7ff8091d8fd8]
-    +                                   !       : | 1 applyTimingChanges  (in UIKitCore) + 22  [0x7ff8091d8546]
-    +                                   !       : |   1 -[_UIUpdateTarget sync]  (in UIKitCore) + 44  [0x7ff8098e9aee]
-    +                                   !       : 1 schedulerModeScheduling  (in UIKitCore) + 2797  [0x7ff8091d927e]
-    +                                   !       :   1 objc_msgSend  (in libobjc.A.dylib) + 38  [0x7ff802539da6]
-    +                                   !       1 UC::DriverCore::continueProcessing()  (in UpdateCycle) + 368  [0x7ffc1ec2d42a]
-    +                                   !         1 mk_timer_arm_leeway  (in libsystem_kernel.dylib) + 10  [0x10fa6fc52]
-    +                                   3 __CFRunLoopRun  (in CoreFoundation) + 1080  [0x7ff80293abff]
-    +                                   ! 1 __CFRunLoopDoObservers  (in CoreFoundation) + 558  [0x7ff80293a6f2]
-    +                                   ! : 1 _CFAutoreleasePoolPush  (in CoreFoundation) + 11  [0x7ff8029f9263]
-    +                                   ! :   1 AutoreleasePoolPage::push()  (in libobjc.A.dylib) + 17  [0x7ff802561df7]
-    +                                   ! 1 __CFRunLoopDoObservers  (in CoreFoundation) + 587  [0x7ff80293a70f]
-    +                                   ! : 1 __CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__  (in CoreFoundation) + 23  [0x7ff80293b351]
-    +                                   ! :   1 _UIGestureRecognizerUpdateObserver  (in UIKitCore) + 19  [0x7ff808bbcafe]
-    +                                   ! :     1 _UIIsGesturesFrameworkEnabled  (in UIKitCore) + 8  [0x7ff808a5bded]
-    +                                   ! 1 __CFRunLoopDoObservers  (in CoreFoundation) + 428  [0x7ff80293a670]
-    +                                   3 __CFRunLoopRun  (in CoreFoundation) + 2627  [0x7ff80293b20a]
-    +                                   ! 2 __CFRunLoopDoSource1  (in CoreFoundation) + 541  [0x7ff80293c023]
-    +                                   ! : 2 __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__  (in CoreFoundation) + 41  [0x7ff80293ca55]
-    +                                   ! :   2 __CFMachPortPerform  (in CoreFoundation) + 157  [0x7ff8028ff42b]
-    +                                   ! :     1 UC::DriverCore::continueProcessing()  (in UpdateCycle) + 68  [0x7ffc1ec2d2fe]
-    +                                   ! :     | 1 schedulerStepScheduledMainSectionContinue  (in UIKitCore) + 57  [0x7ff8091d9cc5]
-    +                                   ! :     |   1 _UIUpdateSequenceRunNext  (in UIKitCore) + 95  [0x7ff8083dedc1]
-    +                                   ! :     |     1 __setupUpdateSequence_block_invoke_2  (in UIKitCore) + 437  [0x7ff8091d98a6]
-    +                                   ! :     |       1 _UIApplicationFlushCATransaction  (in UIKitCore) + 57  [0x7ff80930b4cf]
-    +                                   ! :     |         1 CA::Transaction::flush_as_runloop_observer(bool)  (in QuartzCore) + 60  [0x7ff81016d776]
-    +                                   ! :     |           1 CA::Transaction::commit()  (in QuartzCore) + 748  [0x7ff81016bede]
-    +                                   ! :     |             1 CA::Context::commit_transaction(CA::Transaction*, double, double*)  (in QuartzCore) + 14510  [0x7ff810131c64]
-    +                                   ! :     |               1 CA::Layer::collect_animations_(double, double*, CA::Layer::CollectAnimationsData*)  (in QuartzCore) + 1673  [0x7ff81023dc4f]
-    +                                   ! :     |                 1 CA::Layer::collect_animations_(double, double*, CA::Layer::CollectAnimationsData*)  (in QuartzCore) + 1673  [0x7ff81023dc4f]
-    +                                   ! :     |                   1 CA::Layer::collect_animations_(double, double*, CA::Layer::CollectAnimationsData*)  (in QuartzCore) + 1673  [0x7ff81023dc4f]
-    +                                   ! :     |                     1 CA::Layer::collect_animations_(double, double*, CA::Layer::CollectAnimationsData*)  (in QuartzCore) + 1673  [0x7ff81023dc4f]
-    +                                   ! :     |                       1 CA::Layer::collect_animations_(double, double*, CA::Layer::CollectAnimationsData*)  (in QuartzCore) + 1673  [0x7ff81023dc4f]
-    +                                   ! :     |                         1 CA::Layer::collect_animations_(double, double*, CA::Layer::CollectAnimationsData*)  (in QuartzCore) + 97  [0x7ff81023d627]
-    +                                   ! :     |                           1 CA::Layer::thread_flags_(CA::Transaction*)  (in QuartzCore) + 189  [0x7ff81022c3bd]
-    +                                   ! :     1 display_timer_callback(__CFMachPort*, void*, long, void*)  (in QuartzCore) + 614  [0x7ff8101715ce]
-    +                                   ! :       1 CA::Display::DisplayLink::callback(_CADisplayTimer*, unsigned long long, unsigned long long, unsigned long long, bool, void*)  (in QuartzCore) + 521  [0x7ff810023059]
-    +                                   ! :         1 __setupCA_block_invoke  (in UIKitCore) + 107  [0x7ff8091d95b0]
-    +                                   ! :           1 _UIUpdateInputSetInputChanged  (in UIKitCore) + 70  [0x7ff8092d4c69]
-    +                                   ! :             1 UCDriverSignal  (in UpdateCycle) + 66  [0x7ffc1ec2d9be]
-    +                                   ! 1 __CFRunLoopDoSource1  (in CoreFoundation) + 460  [0x7ff80293bfd2]
-    +                                   !   1 _CFAutoreleasePoolPush  (in CoreFoundation) + 1  [0x7ff8029f9259]
-    +                                   1 __CFRunLoopRun  (in CoreFoundation) + 1197  [0x7ff80293ac74]
-    +                                   ! 1 mach_port_insert_member  (in libsystem_kernel.dylib) + 23  [0x10fa71689]
-    +                                   !   1 _kernelrpc_mach_port_insert_member_trap  (in libsystem_kernel.dylib) + 10  [0x10fa6fa2a]
-    +                                   1 __CFRunLoopRun  (in CoreFoundation) + 1758  [0x7ff80293aea5]
-    +                                   ! 1 mach_port_extract_member  (in libsystem_kernel.dylib) + 23  [0x10fa72619]
-    +                                   !   1 _kernelrpc_mach_port_extract_member_trap  (in libsystem_kernel.dylib) + 10  [0x10fa6fa36]
-    +                                   1 __CFRunLoopRun  (in CoreFoundation) + 2707  [0x7ff80293b25a]
-    +                                     1 __CFRunLoopModeIsEmpty  (in CoreFoundation) + 300  [0x7ff802935889]
-    +                                       1 CFSetContainsValue  (in CoreFoundation) + 62  [0x7ff802946083]
-    +                                         1 CFBasicHashGetCountOfKey  (in CoreFoundation) + 112  [0x7ff802a119f0]
-    +                                           1 ___CFBasicHashFindBucket_Linear  (in CoreFoundation) + 96  [0x7ff802a15910]
-    +                                             1 __CFStringHash  (in CoreFoundation) + 0  [0x7ff8029609f7]
-    845 Thread_166645: com.apple.uikit.eventfetch-thread
-    + 845 thread_start  (in libsystem_pthread.dylib) + 15  [0x10f9f9857]
-    +   845 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x10f9fde05]
-    +     845 __NSThread__start__  (in Foundation) + 1014  [0x7ff80370c3c1]
-    +       845 -[UIEventFetcher threadMain]  (in UIKitCore) + 506  [0x7ff808f626de]
-    +         845 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 72  [0x7ff8036e168e]
-    +           845 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 213  [0x7ff8036e141b]
-    +             845 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
-    +               845 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
-    +                 845 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
-    +                   845 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10fa6fe3b]
-    +                     845 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10fa76bc3]
-    +                       845 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10fa7e6bc]
-    +                         845 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10fa6fb4a]
-    844 Thread_166649
-    + 844 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10f9f9843]
-    +   844 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x10f9fa8ba]
-    +     844 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x10fa71286]
-    1 Thread_166649   DispatchQueue_1228: CA DispatchGroup  (serial)
-      1 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x10f9f9843]
-        1 _pthread_wqthread  (in libsystem_pthread.dylib) + 298  [0x10f9fa861]
-          1 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 814  [0x7ff8026a6606]
-            1 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 290  [0x7ff8026a6ee6]
-              1 _dispatch_lane_invoke  (in libdispatch.dylib) + 413  [0x7ff80269baa6]
-                1 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 1170  [0x7ff80269afb7]
-                  1 _dispatch_client_callout  (in libdispatch.dylib) + 6  [0x7ff8026ac7ce]
-                    1 async_collect_callback(void*)  (in QuartzCore) + 38  [0x7ff81003ee5e]
-                      1 CABackingStoreCollect  (in QuartzCore) + 30  [0x7ff81003e8fd]
-                        1 CABackingStoreCollect_(double, bool)  (in QuartzCore) + 268  [0x7ff81003ea5f]
+    499 Thread_113084   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 499 start  (in dyld) + 3056  [0x107de8530]
+    +   499 start_sim  (in dyld_sim) + 10  [0x1020b93dc]
+    +     499 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
+    +       499 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
+    +         499 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
+    +           499 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
+    +             499 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
+    +               499 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
+    +                 499 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
+    +                   499 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
+    +                     499 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
+    +                       499 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
+    +                         499 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
+    +                           499 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
+    +                             499 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
+    +                               499 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
+    +                                 499 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +                                   496 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                                   ! 496 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                                   !   496 mach_msg  (in libsystem_kernel.dylib) + 19  [0x101ff1e3b]
+    +                                   !     496 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x101ff8bc3]
+    +                                   !       496 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x1020006bc]
+    +                                   !         496 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x101ff1b4a]
+    +                                   2 __CFRunLoopRun  (in CoreFoundation) + 916  [0x7ff80293ab5b]
+    +                                   ! 2 __CFRunLoopDoSources0  (in CoreFoundation) + 203  [0x7ff80293b9eb]
+    +                                   !   2 __CFRunLoopDoSource0  (in CoreFoundation) + 157  [0x7ff80293c20e]
+    +                                   !     2 __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__  (in CoreFoundation) + 17  [0x7ff80293c2cc]
+    +                                   !       2 UC::DriverCore::continueProcessing()  (in UpdateCycle) + 68  [0x7ffc1ec2d2fe]
+    +                                   !         1 schedulerModeScheduling  (in UIKitCore) + 2124  [0x7ff8091d8fdd]
+    +                                   !         : 1 mach_absolute_time  (in libsystem_kernel.dylib) + 28  [0x101ff1eca]
+    +                                   !         1 schedulerModeScheduling  (in UIKitCore) + 2726  [0x7ff8091d9237]
+    +                                   !           1 _UIUpdateSetCurrentTiming  (in UIKitCore) + 131  [0x7ff80923ac5c]
+    +                                   !             1 DYLD-STUB$$kdebug_trace  (in UIKitCore) + 0  [0x7ff809c0a6a0]
+    +                                   1 __CFRunLoopRun  (in CoreFoundation) + 2627  [0x7ff80293b20a]
+    +                                     1 __CFRunLoopDoSource1  (in CoreFoundation) + 541  [0x7ff80293c023]
+    +                                       1 __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__  (in CoreFoundation) + 41  [0x7ff80293ca55]
+    +                                         1 __CFMachPortPerform  (in CoreFoundation) + 157  [0x7ff8028ff42b]
+    +                                           1 display_timer_callback(__CFMachPort*, void*, long, void*)  (in QuartzCore) + 614  [0x7ff8101715ce]
+    +                                             1 CA::Display::DisplayLink::callback(_CADisplayTimer*, unsigned long long, unsigned long long, unsigned long long, bool, void*)  (in QuartzCore) + 489  [0x7ff810023039]
+    +                                               1 _CFRunLoopCurrentIsMain  (in CoreFoundation) + 49  [0x7ff8029350a3]
+    +                                                 1 pthread_self  (in libsystem_pthread.dylib) + 9  [0x101f7c138]
+    499 Thread_113117: com.apple.uikit.eventfetch-thread
+    + 499 thread_start  (in libsystem_pthread.dylib) + 15  [0x101f7b857]
+    +   499 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x101f7fe05]
+    +     499 __NSThread__start__  (in Foundation) + 1014  [0x7ff80370c3c1]
+    +       499 -[UIEventFetcher threadMain]  (in UIKitCore) + 506  [0x7ff808f626de]
+    +         499 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 72  [0x7ff8036e168e]
+    +           499 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 213  [0x7ff8036e141b]
+    +             499 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +               499 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                 499 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                   499 mach_msg  (in libsystem_kernel.dylib) + 19  [0x101ff1e3b]
+    +                     499 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x101ff8bc3]
+    +                       499 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x1020006bc]
+    +                         499 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x101ff1b4a]
+    499 Thread_119023
+      499 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x101f7b843]
+        499 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x101f7c8ba]
+          499 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x101ff3286]
 
 Total number in stack (recursive counted multiple, when >=5):
-        5       CA::Layer::collect_animations_(double, double*, CA::Layer::CollectAnimationsData*)  (in QuartzCore) + 1673  [0x7ff81023dc4f]
 
 Sort by top of stack, same collapsed (when >= 5):
-        mach_msg2_trap  (in libsystem_kernel.dylib)        1677
-        __workq_kernreturn  (in libsystem_kernel.dylib)        844
+        mach_msg2_trap  (in libsystem_kernel.dylib)        995
+        __workq_kernreturn  (in libsystem_kernel.dylib)        499
 
 Binary Images:
-       0x10f981000 -        0x10f9b5077 +com.almseby.catkeyboard.keyboard (1.0 - 1) <203DD0FF-18A9-3D06-A14A-0D43175F63EC> /Users/*/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/47F77CD8-B5C3-4D86-8197-57502E0CF58C/CatKeyboard.app/PlugIns/CatKeyboardExt.appex/CatKeyboardExt
-       0x10f9f8000 -        0x10fa03fd7  libsystem_pthread.dylib (536.0.0.702.1) <2410DCD3-4D92-30B2-96EC-4BD6F78139D4> /usr/lib/system/libsystem_pthread.dylib
-       0x10fa56000 -        0x10fa5f93f  libsystem_platform.dylib (349.140.6) <308F812C-0A9C-39F7-B900-E26DAAD2DEF2> /usr/lib/system/libsystem_platform.dylib
-       0x10fa6f000 -        0x10faabb1f  libsystem_kernel.dylib (11417.140.69.713.47) <42669B25-D200-3F98-924A-47C1135D8BF4> /usr/lib/system/libsystem_kernel.dylib
-       0x10fb36000 -        0x10fb981b7 +dyld_sim (1335) <95D56A6F-2DEC-3CC9-96C6-F03863B0BDB0> /Volumes/*/dyld_sim
-       0x10fd92000 -        0x10fd9e03f +libobjc-trampolines.dylib (951.1) <E342B54B-F579-3233-A2BD-05FCBE29449C> /Volumes/*/libobjc-trampolines.dylib
-       0x11639c000 -        0x1164366e7  dyld (1.0.0 - 1286.12) <8B636E0C-5B59-33D2-8753-547C3A7FA74F> /usr/lib/dyld
+       0x101f03000 -        0x101f37497 +com.almseby.catkeyboard.keyboard (1.0 - 1) <B360F22F-3D59-30DB-BED8-D3C66373346E> /Users/*/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Bundle/Application/F91C3587-0028-41D6-A2F9-2D469B50CE51/CatKeyboard.app/PlugIns/CatKeyboardExt.appex/CatKeyboardExt
+       0x101f7a000 -        0x101f85fd7  libsystem_pthread.dylib (536.0.0.702.1) <2410DCD3-4D92-30B2-96EC-4BD6F78139D4> /usr/lib/system/libsystem_pthread.dylib
+       0x101fd8000 -        0x101fe193f  libsystem_platform.dylib (349.140.6) <308F812C-0A9C-39F7-B900-E26DAAD2DEF2> /usr/lib/system/libsystem_platform.dylib
+       0x101ff1000 -        0x10202db1f  libsystem_kernel.dylib (11417.140.69.713.47) <42669B25-D200-3F98-924A-47C1135D8BF4> /usr/lib/system/libsystem_kernel.dylib
+       0x1020b8000 -        0x10211a1b7 +dyld_sim (1335) <95D56A6F-2DEC-3CC9-96C6-F03863B0BDB0> /Volumes/*/dyld_sim
+       0x1021ea000 -        0x1021f603f +libobjc-trampolines.dylib (951.1) <E342B54B-F579-3233-A2BD-05FCBE29449C> /Volumes/*/libobjc-trampolines.dylib
+       0x107de2000 -        0x107e7c6e7  dyld (1.0.0 - 1286.12) <8B636E0C-5B59-33D2-8753-547C3A7FA74F> /usr/lib/dyld
     0x7ff802539000 -     0x7ff8025741a0 +libobjc.A.dylib (951.1) <B6C5F541-EB9A-30FA-8B48-5A06501D5867> /Volumes/*/libobjc.A.dylib
     0x7ff802575000 -     0x7ff8025a3903 +libdyld.dylib (1335) <D605623A-F7E5-3FCA-9A89-D78CFB0DF709> /Volumes/*/libdyld.dylib
     0x7ff8025a4000 -     0x7ff8025c168d +libsystem_trace.dylib (1815.62.1) <AB003E68-00D3-3735-AB7F-DFC9213DC12D> /Volumes/*/libsystem_trace.dylib
@@ -425,4 +370,43 @@ Binary Images:
     0x7ff90f16e000 -     0x7ff90f332474  com.apple.Safari.Core (8623 - 8623.1.14.10.9) <78C01D0B-C3DF-363B-B80D-BEE027A6B505> /Volumes/*/SafariCore.framework/SafariCore
     0x7ff90f333000 -     0x7ff90f454467  com.apple.ScreenTimeCore (3.0 - 605.2.7) <6B32A6DE-099E-3B87-B68D-19DF19E535C4> /Volumes/*/ScreenTimeCore.framework/ScreenTimeCore
     0x7ff90f455000 -     0x7ff90fa0d38a  com.apple.newscore (11.2 - 5789.2) <8E050120-752D-302B-8C88-A5CA82AE5B36> /Volumes/*/NewsCore.framework/NewsCore
-    0x7ff90fa0e000 -     0x7ff90fa1bd1b 
+    0x7ff90fa0e000 -     0x7ff90fa1bd1b  com.apple.newsfoundation (11.2 - 5789.2) <CBFB5A75-2549-308F-9CA2-51B8FF4247CD> /Volumes/*/NewsFoundation.framework/NewsFoundation
+    0x7ff90fa1c000 -     0x7ff90fdb98f0  com.apple.newstransport (11.2 - 5789.2) <466C9695-9F0D-301D-A063-F8E43F6921CE> /Volumes/*/NewsTransport.framework/NewsTransport
+    0x7ff90fdba000 -     0x7ff90fdf397a  com.apple.accessibility.RTTUtilities (1.0 - 1) <E28A227F-F1F7-3C43-B587-11ECDB7A2B37> /Volumes/*/RTTUtilities.framework/RTTUtilities
+    0x7ff90fdf4000 -     0x7ff90fe00126  com.apple.accessibility.HearingCore (1.0 - 1) <C4EAE5A2-48A8-327B-9190-FD3964A8CA9C> /Volumes/*/HearingCore.framework/HearingCore
+    0x7ff90fe01000 -     0x7ff90fe4b8f4  com.apple.LocalAuthentication (1.0 - 2005.62.1) <41DCA6D3-B117-3885-A435-7F3FC4289C1B> /Volumes/*/LocalAuthentication.framework/LocalAuthentication
+    0x7ff90fe4c000 -     0x7ff90fe5235d  com.apple.communicationsfilter (10.0 - 1000) <DC7684BE-C27F-3291-9C09-8DB64EB17748> /Volumes/*/CommunicationsFilter.framework/CommunicationsFilter
+    0x7ff90fe53000 -     0x7ff90fe7cca5  com.apple.AddressBook (1.0 - 1) <A43CDBD9-1227-3E50-A9A2-8600A66E740C> /Volumes/*/AddressBook.framework/AddressBook
+    0x7ff90fe7d000 -     0x7ff90fe7efbd  com.apple.CaptiveNetworkSupport (13.0 - 1) <2B89C678-DBD6-389D-8B5E-70DD41174033> /Volumes/*/CaptiveNetwork.framework/CaptiveNetwork
+    0x7ff90fff6000 -     0x7ff9101c7f9f +libBLAS.dylib (1545.40.4) <F06421B5-3EC8-31A7-B06F-3F4D7CBB146B> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libBLAS.dylib
+    0x7ff9101c8000 -     0x7ff9101d7cdb  com.apple.coretelephony.CTCarrierSpace (1.0 - 13126.1.1) <2653EB07-E50D-37D3-B5C7-D2C5497DDF8C> /Volumes/*/CTCarrierSpace.framework/CTCarrierSpace
+    0x7ff911cfa000 -     0x7ff911e1297a  com.apple.siri.parsec.CoreParsec (1.0 - 3505.13.1) <32474698-54FA-3E86-9940-99787E2473DF> /Volumes/*/CoreParsec.framework/CoreParsec
+    0x7ff911e13000 -     0x7ff911fe9eec  com.apple.CallHistory (1.0 - 106.300.31.2.4) <96642D42-3A41-3E99-8264-4D9B5C3039E1> /Volumes/*/CallHistory.framework/CallHistory
+    0x7ff911fea000 -     0x7ff91226e80a  com.apple.CalendarUIKit (1.0 - 1279.2.5) <62CB7CDA-945B-39AE-8EC9-E86B0E35E649> /Volumes/*/CalendarUIKit.framework/CalendarUIKit
+    0x7ff91226f000 -     0x7ff9122af332  com.apple.security.KeychainCircle.KeychainCircle (1.0 - 1) <8D9578B6-4C88-3F31-A7EF-89A43CF6143C> /Volumes/*/KeychainCircle.framework/KeychainCircle
+    0x7ff9122b0000 -     0x7ff9122ca77c  com.apple.contacts.donation (1.0 - 1123.200.21) <AFBAEF67-39AF-3165-84C4-E7A497E4324B> /Volumes/*/ContactsDonation.framework/ContactsDonation
+    0x7ff912378000 -     0x7ff9123840bc  com.apple.mobileicons.framework (1.0 - 372.0) <94EBB2C9-B38D-3782-B191-70CC2F54F181> /Volumes/*/MobileIcons.framework/MobileIcons
+    0x7ff9124cf000 -     0x7ff9124f3838  com.apple.Notes (2.13 - 2952.62.3) <E8E7BDBA-8F49-3599-8C4D-0F36C7DA7B2B> /Volumes/*/Notes.framework/Notes
+    0x7ff9124f4000 -     0x7ff912510e29  com.apple.MetalKit (172.3 - 172.3) <24D3F5A0-AEAB-381A-A81A-879B3A39BFEB> /Volumes/*/MetalKit.framework/MetalKit
+    0x7ff912511000 -     0x7ff912577595  com.apple.TemplateKit (1.0 - 1) <70634F48-0500-3FAE-8572-3BF95ACECD19> /Volumes/*/TemplateKit.framework/TemplateKit
+    0x7ff912592000 -     0x7ff91260ad60  com.apple.CoreHaptics (1.0 - 1) <7930723F-CF4E-38D9-A9D6-2A431B0819B7> /Volumes/*/CoreHaptics.framework/CoreHaptics
+    0x7ff91260b000 -     0x7ff9126fb802  com.apple.ProofReader (2.4 - 595) <6E5E83DA-B117-3520-99B3-0EBDB46EA15D> /Volumes/*/ProofReader.framework/ProofReader
+    0x7ff9126fc000 -     0x7ff912787a20  com.apple.DataDetectorsUI (3.0 - 599.2) <4FA8C7D6-604E-3BC4-90CA-AC2C7D358996> /Volumes/*/DataDetectorsUI.framework/DataDetectorsUI
+    0x7ff912788000 -     0x7ff9127933b0  com.apple.EmailAddressing (11.0 - 3864.300.41.2.1) <85E1C838-1358-3EAD-8FE0-7B318036AD11> /Volumes/*/EmailAddressing.framework/EmailAddressing
+    0x7ff912794000 -     0x7ff9127acbec  com.apple.MailServices (1.0 - 3864.300.41.2.1) <E1FC41CD-B2C2-3686-8FD0-71E76DD551D7> /Volumes/*/MailServices.framework/MailServices
+    0x7ff9127ad000 -     0x7ff9128b0de7  com.apple.CoreSymbolication (16.0 - 64572.108.2) <801B2ACF-2154-38E0-A69B-3BFA964B6409> /Volumes/*/CoreSymbolication.framework/CoreSymbolication
+    0x7ff9128b1000 -     0x7ff9128ba51f  com.apple.ist.IdleTimerServices (1.0 - 1) <811C8983-F390-31F8-96D2-255E1E77124A> /Volumes/*/IdleTimerServices.framework/IdleTimerServices
+    0x7ff912ecf000 -     0x7ff912ed1dc5  com.apple.ftclientservices (10.0 - 1000) <202159B8-EB3A-3251-A13A-95D43EEBEA0E> /Volumes/*/FTClientServices.framework/FTClientServices
+    0x7ff912ed2000 -     0x7ff91323e02a  com.apple.Contacts.ContactsUICore (1.0 - 3683.300.31.2.10) <9023A23A-2775-3591-86C5-7374A90AACA7> /Volumes/*/ContactsUICore.framework/ContactsUICore
+    0x7ff913c36000 -     0x7ff913cc0961  com.apple.LoggingSupport (1.0 - 1815.62.1) <8449C148-FDD3-3327-B4B7-53ECDE89C3BD> /Volumes/*/LoggingSupport.framework/LoggingSupport
+    0x7ff913cc1000 -     0x7ff913cd8527  com.apple.TeaSettings (3.0 - 1326) <0FA76E76-E89F-397B-887B-69815A8BC3A7> /Volumes/*/TeaSettings.framework/TeaSettings
+    0x7ff913cd9000 -     0x7ff913d2b9f8  com.apple.TeaDB (3.0 - 1326) <C1580B38-1E36-385E-9784-B1AFE2034778> /Volumes/*/TeaDB.framework/TeaDB
+    0x7ff913d2c000 -     0x7ff913ea46d5  com.apple.TeaFoundation (3.0 - 1326) <E03C78FC-E8F2-3A87-9627-3487557617E7> /Volumes/*/TeaFoundation.framework/TeaFoundation
+    0x7ff913ea5000 -     0x7ff913f2a348  com.apple.ProtectedCloudStorage (1.0 - 1) <6F3C22F4-E9A3-38F7-9D50-62AD97670280> /Volumes/*/ProtectedCloudStorage.framework/ProtectedCloudStorage
+    0x7ff91400a000 -     0x7ff9140168e4  com.apple.opengles (23.0.2 - 23.0.2) <179A53B8-75AA-3F7A-AE6E-26A4A9E71FC6> /Volumes/*/OpenGLES.framework/OpenGLES
+    0x7ff91418e000 -     0x7ff914196dab +libGFXShared.dylib (23.0.2) <E86EDAF9-50E1-3B5C-A75A-D4D6D5043F85> /Volumes/*/OpenGLES.framework/libGFXShared.dylib
+    0x7ff914197000 -     0x7ff9141a5bf8  com.apple.CoreAuthentication.SharedUtils (1.0 - 2005.62.1) <7E3459D1-2AFF-3282-BE9A-D50EFC2A272E> /Volumes/*/LocalAuthentication.framework/Support/SharedUtils.framework/SharedUtils
+    0x7ff9141a6000 -     0x7ff9142ed17d  com.apple.PhotosFormats (1.0 - 822.0.130) <06349FFE-98A0-3607-BECA-B0D00582975E> /Volumes/*/PhotosFormats.framework/PhotosFormats
+    0x7ff9142ee000 -     0x7ff914488e59  com.apple.VoiceShortcutClient (1.0 - 4046.0.2.1.102) <E9CD0EF1-B50E-30BB-A896-0B4B5F491E7B> /Volumes/*/VoiceShortcutClient.framework/VoiceShortcutClient
+    0x7ff914489000 -     0x7ff915b5b795  com.apple.CoreRE (1.0 - 403.60.3) <93390838-E92B-3009-A4DA-B7E680F9E700> /Volumes/*/CoreRE.framework/CoreRE
+    0x7ff915d03000 -     0x7ff915d2042d  com.apple.StreamingZip (1.0 - 1) <D33B2BFC-2A55-3435-BD60-F05349006799> /Volumes/*/St
