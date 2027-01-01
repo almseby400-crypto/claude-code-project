@@ -1,1 +1,1 @@
-283520 /Users/runner/Library/Developer/CoreSimulator/Devices
+255136 /Users/runner/Library/Developer/CoreSimulator/Devices
