@@ -29,6 +29,8 @@ enum Symbols {
     static func warm() { DispatchQueue.global(qos: .userInitiated).async { for n in ["shift", "shift.fill", "capslock.fill", "delete.left", "delete.right", "return", "return.right", "face.smiling", "globe"] { _ = get(n) } } }
 }
 
+extension Array { subscript(safe i: Int) -> Element? { indices.contains(i) ? self[i] : nil } }
+
 final class KeyCap: UIView {
     private(set) var key: Key
     let label = UILabel(), icon = UIImageView(), corner = UILabel()
@@ -189,12 +191,16 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         if page == .emoji, let c = caps.last?.first(where: { $0.key.kind == .tabs }) { tabs.frame = c.frame; markTab() }
     }
     func setDark(_ d: Bool) { if d != dark { dark = d; paint() } }
+    /// The outlined face, as on the iPhone's own keyboard: iOS swaps the two drawings by itself in dark mode.
+    private var face: UIImage? { Symbols.get(traitCollection.userInterfaceStyle == .dark ? "face.smiling.inverse" : "face.smiling") ?? Symbols.get("face.smiling") }
+    override func traitCollectionDidChange(_ p: UITraitCollection?) { super.traitCollectionDidChange(p); paint(); if page == .emoji { markTab() } }
     private func paint() {
         let ink: UIColor = dark ? .white : .black
         mini.dark = dark
         for c in caps.flatMap({ $0 }) {
             color(c, on: false); c.label.textColor = ink; c.icon.tintColor = ink; c.corner.textColor = ink.withAlphaComponent(0.4)
             c.layer.shadowOpacity = dark || c.key.kind == .tabs ? 0 : 0.22; c.layer.shadowRadius = 0; c.layer.shadowOffset = CGSize(width: 0, height: 1)
+            if c.key.kind == .emoji { c.icon.image = face }
             if c.key.kind == .shift { c.icon.image = Symbols.get(shift == 2 ? "capslock.fill" : shift == 1 ? "shift.fill" : "shift") }
         }
         bubble.backgroundColor = dark ? UIColor(white: 0.42, alpha: 1) : .white; bar.setInk(ink)
@@ -366,6 +372,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     }
     private func markTab() {
         for (i, v) in tabs.arrangedSubviews.enumerated() { v.tintColor = (dark ? UIColor.white : .black).withAlphaComponent(i == tab ? 0.9 : 0.5) }
+        (tabs.arrangedSubviews[safe: 1] as? UIImageView)?.image = face?.applyingSymbolConfiguration(UIImage.SymbolConfiguration(pointSize: 15))
         dot.backgroundColor = (dark ? UIColor.white : .black).withAlphaComponent(0.12)
         let w = tabs.bounds.width / CGFloat(BoardView.tabNames.count); dot.frame = CGRect(x: tabs.frame.minX + w * (CGFloat(tab) + 0.5) - 14, y: tabs.frame.midY - 14, width: 28, height: 28)
     }
