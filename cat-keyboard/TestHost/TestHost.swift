@@ -132,7 +132,7 @@ final class BenchController: UIViewController, BoardDelegate {
             text = ""; let one = down(.char("ي")); Thread.sleep(forTimeInterval: 0.5); await wait(0.1); let next = down(.char("و")); up(one); up(next); check("busy phone, two fingers \(round)", text == "يو", text)
             await press(.numbers); await press(.char("٥")); await press(.space); check("numbers, then letters again \(round)", text.hasSuffix("٥ ") && b.point(of: .char("ض")) != nil, text)
             if BoardView.isPad {
-                text = ""; await press(.char("٣")); await press(.shift); await press(.char("٣")); await press(.char("٣")); await press(.tab); await press(.char("،")); check("digits and signs \(round)", text == "٣#٣\t،", text)
+                text = ""; await press(.char("٣")); await press(.shift); await press(.char("٣")); await press(.char("٣")); await press(.tab); await press(.char("،")); check("digits and signs \(round)", text == "٣#٣\t،", text); text = ""; for (k, _) in [("د", 0), ("ي", 0), ("ض", 0)] { await press(.shift); await press(.char(k)) }; await press(.char("د")); check("shift in arabic \(round)", text == "ءى\u{64E}د", text)
                 text = ""; await press(.language); await press(.char("1")); await press(.char(".")); check("a digit at the start stays a digit \(round)", text == "1.", text); await press(.language); text = "٥ "
             }
             await press(.emoji); await wait(0.4)
@@ -152,7 +152,7 @@ final class BenchController: UIViewController, BoardDelegate {
         }
         if BoardView.isPad {      // the other iPads' widths
             for w in [1194, 1133, 834, 744] as [CGFloat] where w <= view.bounds.width {
-                let s = Settings(cat: 0, size: 1), h = BoardView.height(width: w, s); b.frame = CGRect(x: 0, y: view.bounds.height - 40 - h, width: w, height: h); b.layoutIfNeeded()
+                let s = Settings(cat: 0, size: 1), h = BoardView.height(width: w, s); b.use(s); b.frame = CGRect(x: 0, y: view.bounds.height - 40 - h, width: w, height: h); b.layoutIfNeeded()
                 let f = b.subviews.compactMap { $0 as? KeyCap }.map(\.frame); var clash = 0; for i in f.indices { for j in f.indices where j > i && f[i].intersects(f[j]) { clash += 1 } }
                 check("fits \(Int(w))", clash == 0 && f.allSatisfy { b.bounds.contains($0) } && f.count > 50, "\(f.count) keys, height \(h), letters \(f.map { Int($0.width) }.min() ?? 0) wide")
             }
