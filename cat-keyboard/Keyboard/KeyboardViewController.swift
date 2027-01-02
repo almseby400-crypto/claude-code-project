@@ -12,7 +12,7 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        let h = view.heightAnchor.constraint(equalToConstant: BoardView.height(landscape: false, Settings.load()) - 1); h.priority = UILayoutPriority(999); h.isActive = true; height = h
+        let h = view.heightAnchor.constraint(equalToConstant: BoardView.height(width: BoardView.isPad ? UIScreen.main.bounds.width : 390, Settings.load()) - 1); h.priority = UILayoutPriority(999); h.isActive = true; height = h
     }
     /// iOS keeps old keyboard controllers in memory after they close. So the keys and the cat are made when the keyboard opens and let go
     /// when it closes; otherwise every opening would cost memory until iOS shuts the keyboard down.
@@ -41,7 +41,7 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
     override func didReceiveMemoryWarning() { super.didReceiveMemoryWarning(); board?.mini.brain.forgetPictures() }
     override func viewWillLayoutSubviews() { super.viewWillLayoutSubviews(); fitHeight(); board?.showsGlobe = needsInputModeSwitchKey }
     private func fitHeight() {
-        let want = BoardView.height(landscape: view.bounds.width > 500, board?.settings ?? Settings.load()) - (settled ? 0 : 1)
+        let want = BoardView.height(width: BoardView.isPad && view.bounds.width < 300 ? UIScreen.main.bounds.width : view.bounds.width, board?.settings ?? Settings.load()) - (settled ? 0 : 1)
         if let h = height, h.constant != want { h.constant = want; view.superview?.setNeedsLayout() }
     }
     override func traitCollectionDidChange(_ p: UITraitCollection?) { super.traitCollectionDidChange(p); refresh() }
@@ -68,5 +68,6 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
     func deleteBackward() { textDocumentProxy.deleteBackward(); readLater() }
     func moveCursor(_ n: Int) { textDocumentProxy.adjustTextPosition(byCharacterOffset: n); readLater() }
     func nextKeyboard() { advanceToNextInputMode() }
+    func hideKeyboard() { dismissKeyboard() }
     var textBefore: String { Note.clean(textDocumentProxy.documentContextBeforeInput ?? "") }
 }

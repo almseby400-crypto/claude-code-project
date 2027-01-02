@@ -5,28 +5,36 @@ protocol BoardDelegate: AnyObject {
     func deleteBackward()
     func moveCursor(_ n: Int)
     func nextKeyboard()
+    func hideKeyboard()
     var textBefore: String { get }
 }
 
-enum KeyKind: Hashable { case char(String), delete, shift, space, ret, letters, numbers, symbols, emoji, globe, language, tabs }
+enum KeyKind: Hashable { case char(String), delete, shift, space, ret, letters, numbers, symbols, emoji, globe, language, tabs, tab, hide }
 
 /// `fixed` is a width in points on a 390 pt wide phone; without it a letter takes one column.
 struct Key {
     var kind: KeyKind, label: String, fixed: CGFloat?, alts: [String]
+    /// On an iPad: width in letters, what shift gives, and which lower corner the sign sits in (-1 left, 1 right).
+    var span: CGFloat = 1, up: String?, side = 0
     init(_ k: KeyKind, _ l: String, fixed: CGFloat? = nil, alts: [String] = []) { kind = k; label = l; self.fixed = fixed; self.alts = alts }
     static func ch(_ s: String, _ alts: [String] = []) -> Key { Key(.char(s), s, alts: alts) }
+    static func pad(_ k: KeyKind, _ span: CGFloat, _ side: Int = 0) -> Key { pad(k, "", span, side) }
+    static func pad(_ k: KeyKind, _ l: String, _ span: CGFloat, _ side: Int = 0, alts: [String] = []) -> Key { var n = Key(k, l, alts: alts); n.span = span; n.side = side; return n }
+    /// Two signs on one key, as on a computer: the lower one, and the upper one with shift or a long press.
+    static func two(_ low: String, _ up: String, _ more: [String] = []) -> Key { var n = Key.ch(low, [up] + more); n.up = up; return n }
 }
 
 /// The iPhone's own key symbols, kept ready. They are fetched ahead on another thread, so the first tap on EN or shift never waits for them.
 enum Symbols {
     private static let lock = NSLock()
     private static var kept: [String: UIImage] = [:]
+    private static let size: CGFloat = BoardView.isPad ? 22 : 19
     static func get(_ n: String) -> UIImage? {
         lock.lock(); let k = kept[n]; lock.unlock(); if let k = k { return k }
-        guard let i = UIImage(systemName: n, withConfiguration: UIImage.SymbolConfiguration(pointSize: 19, weight: .regular)) else { return nil }
+        guard let i = UIImage(systemName: n, withConfiguration: UIImage.SymbolConfiguration(pointSize: size, weight: .regular)) else { return nil }
         lock.lock(); kept[n] = i; lock.unlock(); return i
     }
-    static func warm() { DispatchQueue.global(qos: .userInitiated).async { for n in ["shift", "shift.fill", "capslock.fill", "delete.left", "delete.right", "return", "return.right", "face.smiling", "globe"] { _ = get(n) } } }
+    static func warm() { DispatchQueue.global(qos: .userInitiated).async { for n in ["shift", "shift.fill", "capslock.fill", "delete.left", "delete.right", "return", "return.right", "face.smiling", "globe", "arrow.right.to.line", "keyboard.chevron.compact.down"] { _ = get(n) } } }
 }
 
 extension Array { subscript(safe i: Int) -> Element? { indices.contains(i) ? self[i] : nil } }
@@ -34,28 +42,36 @@ extension Array { subscript(safe i: Int) -> Element? { indices.contains(i) ? sel
 final class KeyCap: UIView {
     private(set) var key: Key
     let label = UILabel(), icon = UIImageView(), corner = UILabel()
-    init(_ k: Key, arabic: Bool, landscape: Bool) {
+    private let pad: PadShape?
+    init(_ k: Key, arabic: Bool, landscape: Bool, pad: PadShape?) {
+        self.pad = pad
         key = k; super.init(frame: .zero)
         isUserInteractionEnabled = false; layer.cornerRadius = 8.5; layer.cornerCurve = .continuous
         var small = true; if case .char = k.kind { small = false }
         label.textAlignment = .center; label.adjustsFontSizeToFitWidth = true; label.minimumScaleFactor = 0.5; label.text = k.label
         label.font = .systemFont(ofSize: small ? 17 : landscape ? 21 : 25)
+        if let p = pad { label.font = .systemFont(ofSize: p.key * (k.up != nil ? 0.24 : small ? 0.24 : 0.36)); if let u = k.up { label.numberOfLines = 2; label.text = u + "\n" + k.label } }
         icon.contentMode = .center
-        let names: [KeyKind: [String]] = [.delete: [arabic ? "delete.right" : "delete.left"], .shift: ["shift"], .ret: arabic ? ["return.right", "arrow.turn.down.right"] : ["return"], .globe: ["globe"], .emoji: ["face.smiling"]]
+        let names: [KeyKind: [String]] = [.delete: [arabic ? "delete.right" : "delete.left"], .shift: ["shift"], .ret: arabic ? ["return.right", "arrow.turn.down.right"] : ["return"], .globe: ["globe"], .emoji: ["face.smiling"], .tab: ["arrow.right.to.line"], .hide: ["keyboard.chevron.compact.down"]]
         if let list = names[k.kind] {
             icon.image = list.lazy.compactMap { Symbols.get($0) }.first; label.text = nil
         }
-        if k.kind == .language { label.font = .systemFont(ofSize: 16, weight: .medium) }
+        if k.kind == .language && pad == nil { label.font = .systemFont(ofSize: 16, weight: .medium) }
         if k.kind == .space { label.text = nil; corner.text = arabic ? "ع" : "EN"; corner.font = .systemFont(ofSize: 13); corner.textAlignment = .right }
         addSubview(label); addSubview(icon); addSubview(corner)
         isAccessibilityElement = true; accessibilityTraits = .keyboardKey
-        let spoken: [KeyKind: String] = [.delete: "حذف", .shift: "شفت", .ret: "سطر جديد", .globe: "الكيبورد التالي", .space: "مسافة", .emoji: "إيموجي", .language: "تغيير اللغة"]
+        let spoken: [KeyKind: String] = [.delete: "حذف", .shift: "شفت", .ret: "سطر جديد", .globe: "الكيبورد التالي", .space: "مسافة", .emoji: "إيموجي", .language: "تغيير اللغة", .tab: "تاب", .hide: "إخفاء الكيبورد"]
         accessibilityLabel = spoken[k.kind] ?? k.label
     }
     required init?(coder: NSCoder) { fatalError() }
     /// Capital or small, without building the key again.
-    func setCase(_ up: Bool) { guard case .char(let s) = key.kind else { return }; let t = up ? s.uppercased() : s.lowercased(); if t != s { key = Key.ch(t, key.alts); label.text = t; accessibilityLabel = t } }
-    override func layoutSubviews() { super.layoutSubviews(); layer.shadowPath = UIBezierPath(roundedRect: bounds, cornerRadius: 8.5).cgPath; label.frame = bounds.insetBy(dx: 1, dy: 0); icon.frame = bounds; corner.frame = CGRect(x: 0, y: bounds.height - 19, width: bounds.width - 6, height: 17) }
+    func setCase(_ up: Bool) { guard case .char(let s) = key.kind else { return }; let t = up ? s.uppercased() : s.lowercased(); if t != s { key.kind = .char(t); key.label = t; label.text = t; accessibilityLabel = t } }
+    override func layoutSubviews() { super.layoutSubviews(); layer.shadowPath = UIBezierPath(roundedRect: bounds, cornerRadius: 8.5).cgPath; label.frame = bounds.insetBy(dx: 1, dy: 0); icon.frame = bounds; corner.frame = CGRect(x: 0, y: bounds.height - 19, width: bounds.width - 6, height: 17)
+        if pad != nil, key.side != 0 {      // in the lower corner, as on Apple's
+            label.textAlignment = key.side < 0 ? .left : .right; icon.contentMode = key.side < 0 ? .bottomLeft : .bottomRight
+            let m = max(8, bounds.width * 0.1), r = bounds.inset(by: UIEdgeInsets(top: bounds.height * 0.5, left: m, bottom: bounds.height * 0.1, right: m)); label.frame = r; icon.frame = r
+        }
+    }
 }
 
 /// A keyboard laid out like the iPhone's own. Measurements come from a screenshot of it at 390 pt.
@@ -69,7 +85,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     var changed: ((Settings) -> Void)?
     private var panel: CatPanel?
     private var caps: [[KeyCap]] = [], arabic = UserDefaults.standard.object(forKey: "arabic") as? Bool ?? true
-    private var page = Page.letters, shift = 0, lastShift = 0.0, lastSpace = 0.0, dark = false, builtWide = false, cell = -1
+    private var page = Page.letters, shift = 0, byHand = false, lastShift = 0.0, lastSpace = 0.0, dark = false, builtShape: CGFloat = 0, cell = -1
     private var emojiGrid: UICollectionView?
     var showsGlobe = false { didSet { if oldValue != showsGlobe { rebuild() } } }
 
@@ -89,7 +105,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
 
     func use(_ s: Settings) {
         settings = s; if mini.brain.kind != s.cat { mini.brain.setKind(s.cat) }
-        mini.brain.board = s.color; mini.isHidden = s.style != .small; mini.size = Settings.sizes[wide ? 0 : s.size]; paint(); setNeedsLayout()
+        mini.brain.board = s.color; mini.isHidden = s.style != .small; mini.size = catSize; paint(); setNeedsLayout()
     }
 
     private func choose(_ s: Settings) { use(s); changed?(s) }
@@ -107,20 +123,69 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         rebuild(); reread()
     }
 
-    static func height(landscape: Bool, _ s: Settings) -> CGFloat { landscape ? 194 : 262 + s.extra }
-    private var wide: Bool { bounds.width > 500 }
-    private var extra: CGFloat { wide ? 0 : settings.extra }
+    static let isPad = UIDevice.current.userInterfaceIdiom == .pad
+    /// Nil on an iPhone, and for the small floating keyboard of an iPad, which is as wide as an iPhone's.
+    static func shape(_ width: CGFloat) -> PadShape? { isPad && width > 600 ? PadShape(width: width, screen: UIScreen.main.bounds.size) : nil }
+    static func height(width: CGFloat, _ s: Settings) -> CGFloat { if let p = shape(width) { return 52 + s.padExtra + p.keys }; return width > 500 ? 194 : 262 + s.extra }
+    private var pad: PadShape? { BoardView.shape(bounds.width) }
+    private var wide: Bool { bounds.width > 500 && pad == nil }
+    /// Changes whenever the keys must be made anew.
+    private var shape: CGFloat { pad.map { $0.key * 10_000 + $0.width } ?? (wide ? 1 : 0) }
+    private var catSize: CGSize { pad != nil ? Settings.padSizes[settings.size] : Settings.sizes[wide ? 0 : settings.size] }
+    private var extra: CGFloat { pad != nil ? settings.padExtra : wide ? 0 : settings.extra }
     private var top: CGFloat { (wide ? 38 : 52) + extra }
 
     // MARK: keys
+    private let marks = ["\u{64B}", "\u{64C}", "\u{64D}", "\u{64E}", "\u{64F}", "\u{650}", "\u{651}", "\u{652}"]
+    private let alt: [String: [String]] = ["ا": ["أ", "إ", "آ", "ٱ"], "ي": ["ئ", "ى"], "و": ["ؤ"], "ه": ["ة"], "ل": ["لا", "لأ", "لإ", "لآ"], "ء": ["ئ", "ؤ", "أ"], "ى": ["ئ"], "ف": ["ڤ"], "ك": ["گ"], "ج": ["چ"], "ب": ["پ"]]
+    private func plain(_ s: String) -> [Key] { s.map { Key.ch(String($0)) } }
+    /// On an iPad. Every row is as wide as 14.5 letters. Letters sit in the same order as on the iPhone.
+    private func padRows() -> [[Key]] {
+        func row(_ s: String, _ span: CGFloat) -> [Key] { plain(s).map { var k = $0; k.span = span; return k } }
+        let other = Key.pad(page == .letters ? .numbers : .letters, page == .letters ? (arabic ? "١٢٣؟." : ".?123") : (arabic ? "أ ب ت" : "ABC"), 1.5, -1)
+        var last = showsGlobe ? [Key.pad(.globe, 1.25, -1)] : []; last.append(other)
+        if page == .emoji { last += [Key.pad(.tabs, 0), Key.pad(.delete, 1.5, 1)] }
+        else {
+            last += [Key.pad(.emoji, 1.25, -1), Key.pad(.space, 0)]
+            if arabic && page == .letters { last.append(Key.pad(.char("\u{64B}"), "\u{25CC}\u{64B}", 1, alts: marks)) }
+            var again = other; again.side = 1; last += [again, Key.pad(.hide, 1.5, 1)]
+        }
+        let used: CGFloat = last.reduce(0) { $0 + $1.span }; for i in last.indices where last[i].span == 0 { last[i].span = PadShape.units - used }
+        let here = arabic ? "١٢٣٤٥٦٧٨٩٠" : "1234567890", there = (arabic ? "1234567890" : "١٢٣٤٥٦٧٨٩٠").map { String($0) }
+        switch page {
+        case .emoji: return [last]
+        case .letters:
+            var digits: [Key] = [Key.two("§", "±")]
+            let signs = Array("!@#$%^&*()").map { String($0) }
+            for (i, c) in here.enumerated() { let more: [String] = signs[i] == "#" ? ["﷼"] : []; digits.append(Key.two(String(c), signs[i], more + [there[i]])) }
+            digits.append(Key.two("-", "_")); digits.append(Key.two("=", "+")); digits.append(Key.pad(.delete, 1.5, 1))
+            func ar(_ s: String) -> [Key] { s.map { Key.ch(String($0), alt[String($0)] ?? []) } }
+            func en(_ s: String) -> [Key] { plain(shift > 0 ? s.uppercased() : s) }
+            let edge: CGFloat = arabic ? 1.25 : 2.25
+            var a: [Key] = [Key.pad(.tab, 1.5, -1)], b: [Key] = [Key.pad(.language, arabic ? "EN" : "عربي", 1.75, -1)], c: [Key] = [Key.pad(.shift, edge, -1)]
+            a += arabic ? ar("ضصثقفغعهخحج") : en("qwertyuiop"); a.append(Key.two("[", "{")); a.append(Key.two("]", "}"))
+            b += arabic ? ar("شسيبلاتنمكة") : en("asdfghjkl"); c += arabic ? ar("ءظطذدزروى") : en("zxcvbnm")
+            if arabic { c.append(Key.two("،", "؛")); c.append(Key.two(".", ":")); c.append(Key.two("؟", "/")) }
+            else {
+                a.append(Key.two("\\", "|")); b.append(Key.two(";", ":")); b.append(Key.two("'", "\""))
+                c.append(Key.two(",", "<")); c.append(Key.two(".", ">")); c.append(Key.two("/", "?"))
+            }
+            b.append(Key.pad(.ret, 1.75, 1)); c.append(Key.pad(.shift, edge, 1))
+            return [digits, a, b, c, last]
+        case .numbers, .symbols:
+            var a: [Key] = []
+            for (i, c) in here.enumerated() { var k = Key.ch(String(c), [there[i]]); k.span = 1.3; a.append(k) }
+            a.append(Key.pad(.delete, 1.5, 1))
+            var c = row("[]{}#%^*+=", 1.275); c.append(Key.pad(.ret, 1.75, 1))
+            return [a, row(arabic ? "-/:؛()﷼&@\"" : "-/:;()$&@\"", 1.45), c, row("_\\|~<>€£¥•" + (arabic ? ".،؟!'" : ".,?!'"), PadShape.units / 15), last]
+        }
+    }
     private func rows() -> [[Key]] {
-        func plain(_ s: String) -> [Key] { s.map { Key.ch(String($0)) } }
-        let marks = ["\u{64B}", "\u{64C}", "\u{64D}", "\u{64E}", "\u{64F}", "\u{650}", "\u{651}", "\u{652}"]
+        if pad != nil { return padRows() }
         var out: [[Key]]
         switch page {
         case .emoji: out = []
         case .letters where arabic:
-            let alt: [String: [String]] = ["ا": ["أ", "إ", "آ", "ٱ"], "ي": ["ئ", "ى"], "و": ["ؤ"], "ه": ["ة"], "ل": ["لا", "لأ", "لإ", "لآ"], "ء": ["ئ", "ؤ", "أ"], "ى": ["ئ"], "ف": ["ڤ"], "ك": ["گ"], "ج": ["چ"], "ب": ["پ"]]
             func ar(_ s: String) -> [Key] { s.map { Key.ch(String($0), alt[String($0)] ?? []) } }
             out = [ar("ضصثقفغعهخحج"), ar("شسيبلاتنمكة"), ar("ءظطذدزروى") + [Key(.delete, "", fixed: 42.7)]]
         case .letters:
@@ -147,12 +212,12 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     private var built = ""
     /// Makes the keys, but only when they really differ from the ones on screen: opening the keyboard must be quick.
     private func rebuild() {
-        let want = "\(page) \(arabic) \(showsGlobe) \(wide) \(panel != nil)"
+        let want = "\(page) \(arabic) \(showsGlobe) \(shape) \(panel != nil)"
         if want == built { showCase(); return }
         built = want
         for p in presses.values { p.timer?.invalidate(); p.done = true }; bubble.isHidden = true
-        caps.flatMap { $0 }.forEach { $0.removeFromSuperview() }; builtWide = wide
-        caps = rows().map { $0.map { KeyCap($0, arabic: arabic, landscape: wide) } }
+        caps.flatMap { $0 }.forEach { $0.removeFromSuperview() }; builtShape = shape
+        caps = rows().map { $0.map { KeyCap($0, arabic: arabic, landscape: wide, pad: pad) } }
         caps.flatMap { $0 }.forEach(addSubview)
         if page == .emoji { showEmoji() } else { emojiGrid?.removeFromSuperview(); emojiGrid = nil }
         if page == .emoji && panel == nil { addSubview(dot); addSubview(tabs) } else { dot.removeFromSuperview(); tabs.removeFromSuperview() }
@@ -162,11 +227,22 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     }
     override func layoutSubviews() {
         super.layoutSubviews()
-        if wide != builtWide { rebuild() }
+        if shape != builtShape { rebuild() }
         let W = bounds.width, m: CGFloat = 3.6, k = wide ? 1.35 : W / 390, gap: CGFloat = 6.1, pitch: CGFloat = wide ? 39 : 54, h: CGFloat = wide ? 32 : 42.7
-        mini.size = Settings.sizes[wide ? 0 : settings.size]
-        if !mini.isHidden { mini.settle(in: bounds) }
+        mini.size = catSize
+        if !mini.isHidden { mini.settle(in: bounds, above: pad == nil ? nil : top) }
         placeWords(moving: false)
+        let from: CGFloat = mini.isHidden ? 6 : top
+        if let p = pad {
+            for (i, row) in caps.enumerated() {
+                let r = i + 5 - caps.count; var x = PadShape.side
+                for c in row { let w = c.key.span * p.unit; c.frame = CGRect(x: x, y: top + p.y(r), width: w - p.gapX, height: p.height(r)); x += w }
+            }
+            panel?.frame = CGRect(x: 0, y: top, width: W, height: bounds.height - top)
+            emojiGrid?.frame = CGRect(x: 0, y: from, width: W, height: top + p.y(4) - p.gapY - from)
+            if page == .emoji, let c = caps.last?.first(where: { $0.key.kind == .tabs }) { tabs.frame = c.frame; markTab() }
+            return
+        }
         let columns = CGFloat(arabic && page == .letters ? 11 : 10), P = (W - 2 * m) / columns
         for (i, row) in caps.enumerated() {
             let y = top + CGFloat(i + 4 - caps.count) * pitch, left = m + gap / 2, right = W - m - gap / 2
@@ -183,7 +259,6 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
             for c in mid { c.frame = CGRect(x: x + gap / 2, y: y, width: u - gap, height: h); x += u }
         }
         panel?.frame = CGRect(x: 0, y: top, width: W, height: bounds.height - top)
-        let from: CGFloat = mini.isHidden ? 6 : top
         emojiGrid?.frame = CGRect(x: 0, y: from, width: W, height: top + 3 * pitch - 4 - from)
         if page == .emoji, let c = caps.last?.first(where: { $0.key.kind == .tabs }) { tabs.frame = c.frame; markTab() }
     }
@@ -216,7 +291,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     }
     private func color(_ c: KeyCap, on: Bool) {
         var letter = false; if case .char = c.key.kind { letter = true }
-        let down = on && !letter      // letters answer with their bubble, the rest by changing shade
+        let down = on && (!letter || pad != nil)      // letters answer with their bubble, the rest by changing shade
         if c.key.kind == .tabs { c.backgroundColor = .clear; c.layer.shadowOpacity = 0; return }
         c.backgroundColor = dark ? UIColor(white: 1, alpha: down ? 0.36 : 0.18) : UIColor(white: down ? 0.78 : 1, alpha: 1)
     }
@@ -269,7 +344,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
                     guard let self = self, let p = p, self.presses.values.contains(where: { $0 === p }) else { return }
                     p.cursorX = .nan; self.caps.flatMap { $0 }.forEach { $0.label.alpha = 0.15; $0.icon.alpha = 0.15 }
                 }
-            case .char: showBubble(p, [c.key.label]); hold(p)
+            case .char: if pad == nil { showBubble(p, [c.key.label]) }; hold(p)
             default: break
             }
         }
@@ -293,8 +368,8 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
             }
             guard !p.done, let c = p.cap else { continue }
             guard case .char = c.key.kind else { continue }
-            if p.choosing { highlight(p, min(p.alts.count - 1, max(0, Int((at.x - bubble.frame.minX) / 42)))) }
-            else if let n = cap(at: at), n !== c, case .char = n.key.kind { color(c, on: false); p.cap = n; color(n, on: true); showBubble(p, [n.key.label]); hold(p) }
+            if p.choosing { highlight(p, min(p.alts.count - 1, max(0, Int((at.x - bubble.frame.minX) / choice)))) }
+            else if let n = cap(at: at), n !== c, case .char = n.key.kind { color(c, on: false); p.cap = n; color(n, on: true); if pad == nil { showBubble(p, [n.key.label]) }; hold(p) }
         }
     }
     /// A short tap stays a tap even if the phone was busy for a moment: what counts is when the finger really lifted.
@@ -314,17 +389,19 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         if p.done { return }; p.done = true
         switch c.key.kind {
         case .char(let s):
-            bubble.isHidden = true; put(p.choosing ? (p.alts[p.pick].accessibilityLabel ?? s) : s)
+            bubble.isHidden = true; put(p.choosing ? (p.alts[p.pick].accessibilityLabel ?? s) : shift > 0 && byHand ? c.key.up ?? s : s)
             if shift == 1 { shift = 0; showCase() }
         case .space: break
         case .ret: write("\n"); show("↵"); autoShift()
         case .shift:
-            let now = CACurrentMediaTime(); shift = shift == 0 ? 1 : (shift == 1 && now - lastShift < 0.35 ? 2 : 0); lastShift = now; showCase()
+            let now = CACurrentMediaTime(); shift = shift == 0 ? 1 : (shift == 1 && now - lastShift < 0.35 ? 2 : 0); lastShift = now; byHand = shift > 0; showCase()
         case .letters: page = .letters; rebuild()
         case .numbers: page = .numbers; rebuild()
         case .symbols: page = .symbols; rebuild()
         case .emoji: page = .emoji; rebuild()
         case .globe: delegate?.nextKeyboard()
+        case .hide: delegate?.hideKeyboard()
+        case .tab: write("\t"); show("⇥")
         case .language: setArabic(!arabic); return
         case .tabs: jump(p.startX)
         case .delete: break
@@ -339,19 +416,20 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         if page == .numbers || page == .symbols { page = .letters; rebuild() }
         autoShift()
     }
-    private func showCase() { if page == .letters && !arabic { caps.flatMap { $0 }.forEach { $0.setCase(shift > 0) }; paint() } }
+    private func showCase() { if page == .letters && (!arabic || pad != nil) { caps.flatMap { $0 }.forEach { $0.setCase(shift > 0) }; paint() } }
     func autoShift() {
         guard !arabic, page == .letters, shift != 2 else { return }
         let b = before, t = b.trimmingCharacters(in: .whitespaces)
         let want = t.isEmpty || b.hasSuffix("\n") || (b.hasSuffix(" ") && (t.last.map { ".?!".contains($0) } ?? false)) ? 1 : 0
-        if want != shift { shift = want; showCase() }
+        if want != shift { shift = want; byHand = false; showCase() }
     }
 
     // MARK: letter bubble and long-press choices
+    private var choice: CGFloat { pad == nil ? 42 : 60 }
     private func showBubble(_ p: Press, _ items: [String]) {
         guard let c = p.cap else { return }
         bubble.subviews.forEach { $0.removeFromSuperview() }; p.alts = []; p.pick = 0
-        let w = max(CGFloat(items.count) * 42, 46), h: CGFloat = 52, x = min(max(3, c.frame.midX - w / 2), max(3, bounds.width - w - 3))
+        let w = max(CGFloat(items.count) * choice, 46), h: CGFloat = pad == nil ? 52 : 66, x = min(max(3, c.frame.midX - w / 2), max(3, bounds.width - w - 3))
         bubble.frame = CGRect(x: x, y: max(0, c.frame.minY - h - 5), width: w, height: h)
         for (i, s) in items.enumerated() {
             let l = UILabel(frame: CGRect(x: CGFloat(i) * w / CGFloat(items.count), y: 0, width: w / CGFloat(items.count), height: h).insetBy(dx: 2, dy: 4))
@@ -378,7 +456,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     private func showEmoji() {
         guard emojiGrid == nil else { return }
         recent = UserDefaults.standard.stringArray(forKey: "recent") ?? ["😂", "❤️", "😭", "🥺", "😍", "🙏", "🔥", "🌹", "👍", "✨", "🤍", "😅"]
-        let f = UICollectionViewFlowLayout(); f.itemSize = CGSize(width: 43, height: 38); f.minimumInteritemSpacing = 0; f.minimumLineSpacing = 3; f.scrollDirection = .horizontal; f.sectionInset = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 14)
+        let f = UICollectionViewFlowLayout(); f.itemSize = pad == nil ? CGSize(width: 43, height: 38) : CGSize(width: 66, height: 60); f.minimumInteritemSpacing = 0; f.minimumLineSpacing = 3; f.scrollDirection = .horizontal; f.sectionInset = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 14)
         let g = UICollectionView(frame: bounds, collectionViewLayout: f); g.backgroundColor = .clear; g.dataSource = self; g.delegate = self; g.showsHorizontalScrollIndicator = false; g.accessibilityIdentifier = "emoji"
         g.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "e"); addSubview(g); emojiGrid = g
         if tabs.arrangedSubviews.isEmpty {
@@ -408,7 +486,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     func collectionView(_ v: UICollectionView, numberOfItemsInSection s: Int) -> Int { s == 0 ? recent.count : BoardView.groups[s - 1].count }
     func collectionView(_ v: UICollectionView, cellForItemAt i: IndexPath) -> UICollectionViewCell {
         let c = v.dequeueReusableCell(withReuseIdentifier: "e", for: i)
-        let l = c.contentView.subviews.first as? UILabel ?? { let l = UILabel(frame: c.contentView.bounds); l.font = .systemFont(ofSize: 30); l.textAlignment = .center; l.adjustsFontSizeToFitWidth = true; c.contentView.addSubview(l); return l }()
+        let l = c.contentView.subviews.first as? UILabel ?? { let l = UILabel(frame: c.contentView.bounds); l.font = .systemFont(ofSize: pad == nil ? 30 : 46); l.textAlignment = .center; l.adjustsFontSizeToFitWidth = true; c.contentView.addSubview(l); return l }()
         l.text = emoji(i); return c
     }
     func collectionView(_ v: UICollectionView, didSelectItemAt i: IndexPath) {
@@ -433,7 +511,7 @@ final class SuggestionBar: UIView {
     private let buttons = (0..<3).map { _ in UIButton(type: .system) }, lines = (0..<2).map { _ in UIView() }
     override init(frame: CGRect) {
         super.init(frame: frame)
-        for b in buttons { b.titleLabel?.font = .systemFont(ofSize: 17); b.titleLabel?.lineBreakMode = .byTruncatingTail; b.addTarget(self, action: #selector(tap(_:)), for: .touchUpInside); addSubview(b) }
+        for b in buttons { b.titleLabel?.font = .systemFont(ofSize: BoardView.isPad ? 21 : 17); b.titleLabel?.lineBreakMode = .byTruncatingTail; b.addTarget(self, action: #selector(tap(_:)), for: .touchUpInside); addSubview(b) }
         lines.forEach(addSubview)
     }
     required init?(coder: NSCoder) { fatalError() }

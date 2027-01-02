@@ -41,6 +41,7 @@ final class BenchController: UIViewController, BoardDelegate {
     func deleteBackward() { typing = true; _ = text.popLast(); typing = false }
     func moveCursor(_ n: Int) { moves += n }
     func nextKeyboard() {}
+    func hideKeyboard() {}
     var textBefore: String { reads += 1; if lag > 0 { Thread.sleep(forTimeInterval: lag) }; return text }
 
     override func viewDidLoad() {
@@ -53,7 +54,7 @@ final class BenchController: UIViewController, BoardDelegate {
     }
     @objc private func tick() { let n = CACurrentMediaTime(); if lastTick > 0 { gap = max(gap, n - lastTick) }; lastTick = n }
     private func size(_ n: Int, cat: Int) {
-        let s = Settings(cat: cat, color: cat, size: n); b.use(s); let h = BoardView.height(landscape: false, s)
+        let s = Settings(cat: cat, color: cat, size: n); b.use(s); let h = BoardView.height(width: view.bounds.width, s)
         b.frame = CGRect(x: 0, y: view.bounds.height - 40 - h, width: view.bounds.width, height: h); b.layoutIfNeeded()
     }
     private func wait(_ s: Double) async { try? await Task.sleep(nanoseconds: UInt64(s * 1e9)) }
@@ -130,11 +131,15 @@ final class BenchController: UIViewController, BoardDelegate {
             text = ""; let slow = down(.char("ا")); Thread.sleep(forTimeInterval: 0.5); await wait(0.1); up(slow, after: 0.06); check("busy phone, short tap \(round)", text == "ا", text)
             text = ""; let one = down(.char("ي")); Thread.sleep(forTimeInterval: 0.5); await wait(0.1); let next = down(.char("و")); up(one); up(next); check("busy phone, two fingers \(round)", text == "يو", text)
             await press(.numbers); await press(.char("٥")); await press(.space); check("numbers, then letters again \(round)", text.hasSuffix("٥ ") && b.point(of: .char("ض")) != nil, text)
+            if BoardView.isPad {
+                text = ""; await press(.char("٣")); await press(.shift); await press(.char("٣")); await press(.char("٣")); await press(.tab); await press(.char("،")); check("digits and signs \(round)", text == "٣#٣\t،", text)
+                text = ""; await press(.language); await press(.char("1")); await press(.char(".")); check("a digit at the start stays a digit \(round)", text == "1.", text); await press(.language); text = "٥ "
+            }
             await press(.emoji); await wait(0.4)
             let tp = FakeTouch(); if let c = b.point(of: .tabs) { tp.p = c; b.touchesBegan([tp], with: nil); b.touchesEnded([tp], with: nil) }; await wait(0.2); check("emoji groups \(round)", b.emojiTab == 4, "\(b.emojiTab)"); await press(.letters); check("emoji and back \(round)", b.point(of: .char("ض")) != nil)
             for (z, h) in [(0, 262), (1, 298), (2, 339)] as [(Int, CGFloat)] {
-                size(z, cat: round % 2); let first = b.point(of: .char("ض"))?.y ?? 0, m = b.mini.frame
-                check("size \(z) \(round)", b.bounds.height == h && m.size == Settings.sizes[z] && m.maxY <= first - 21, "\(b.bounds.height) \(m)")
+                size(z, cat: round % 2); let first = b.point(of: .char(BoardView.isPad ? "١" : "ض"))?.y ?? 0, m = b.mini.frame
+                check("size \(z) \(round)", (BoardView.isPad || b.bounds.height == h) && m.size == (BoardView.isPad ? Settings.padSizes : Settings.sizes)[z] && m.maxY <= first - 21, "\(b.bounds.height) \(m)")
             }
             for x in [0.0, 0.35, 0.5, 0.65, 1.0] { for z in 0...2 { UserDefaults.standard.set(x, forKey: "catX"); size(z, cat: 0); b.setNeedsLayout(); let p = b.wordPlaces, c = b.mini.frame, l = p.filter { $0.midX < c.midX }.count, want = x == 0 ? 0 : x == 1 ? 2 : l; check("words clear of the cat \(x) \(z)", b.wordsClearOfCat && p.count == 2 && l == want && (x != 0.5 || l == 1) && !p.contains { $0.width < 44 }, "\(l) of \(p.count) on his left \(p.map { Int($0.width) })") } }
             UserDefaults.standard.removeObject(forKey: "catX"); size(2, cat: 0)

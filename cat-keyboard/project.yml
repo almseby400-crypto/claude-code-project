@@ -7,7 +7,7 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
-    TARGETED_DEVICE_FAMILY: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
     ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
 targets:
   CatKeyboard:
@@ -24,6 +24,7 @@ targets:
         UILaunchStoryboardName: LaunchScreen      # a real one: an empty UILaunchScreen can be lost when the app is signed, and iOS then shows the app in a small box
         UIBackgroundModes: [audio]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
     settings:
       base: {PRODUCT_BUNDLE_IDENTIFIER: com.almseby.catkeyboard}
     dependencies:
@@ -52,7 +53,7 @@ targets:
     type: application
     platform: iOS
     sources: [TestHost, Shared, Keyboard/cats.pack, Keyboard/emoji.txt]
-    info: {path: TestHost/Info.plist, properties: {UILaunchScreen: {}, UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]}}
+    info: {path: TestHost/Info.plist, properties: {UILaunchScreen: {}, UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait], UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]}}
     settings:
       base: {PRODUCT_BUNDLE_IDENTIFIER: com.almseby.testhost, ASSETCATALOG_COMPILER_APPICON_NAME: ""}
     dependencies: [{target: ControlExt}]
@@ -73,7 +74,7 @@ targets:
   UITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests]
+    sources: [UITests, Shared/PadShape.swift]
     dependencies: [{target: TestHost}]
     settings:
       base: {PRODUCT_BUNDLE_IDENTIFIER: com.almseby.uitests, GENERATE_INFOPLIST_FILE: YES, TEST_TARGET_NAME: TestHost}

@@ -26,7 +26,7 @@ final class MiniCat: UIView {
         [two, one, hold].forEach(addGestureRecognizer)
     }
     required init?(coder: NSCoder) { fatalError() }
-    private func fit() { brain.pixels = size.width * 3; plates = [:]; pic.frame = CGRect(origin: .zero, size: size) }
+    private func fit() { brain.pixels = size.width * (BoardView.isPad ? 2 : 3); plates = [:]; pic.frame = CGRect(origin: .zero, size: size) }
 
     func start() {
         guard link == nil else { return }
@@ -97,11 +97,12 @@ final class MiniCat: UIView {
         }
     }
     /// Puts the cat where it was last left; first time, on the left of the suggestion row.
-    func settle(in b: CGRect) {
+    func settle(in b: CGRect, above keys: CGFloat?) {
         let d = UserDefaults.standard, w = size.width / 2, h = size.height / 2
         let x = d.object(forKey: "catX") as? Double ?? 0, y = d.object(forKey: "catY") as? Double ?? 0
         transform = .identity; bounds = CGRect(origin: .zero, size: size)
         center = CGPoint(x: min(max(CGFloat(x) * b.width, w + 5), max(w + 5, b.width - w - 5)), y: min(max(CGFloat(y) * b.height, h + 1), max(h + 1, b.height - h - 1)))
+        if let k = keys, center.y < k + h * 0.4 { center.y = max(h + 1, k - h - 1) }      // left near the words: he sits beside them, never half on the keys
     }
     override func touchesBegan(_ t: Set<UITouch>, with e: UIEvent?) { rubbed = 0; at = t.first?.location(in: self) ?? .zero }
     override func touchesMoved(_ t: Set<UITouch>, with e: UIEvent?) {
@@ -132,7 +133,7 @@ final class CatPanel: UIView {
         rows.axis = .vertical; rows.distribution = .equalSpacing; [who, size, colors, done].forEach(rows.addArrangedSubview); addSubview(rows); mark()
     }
     required init?(coder: NSCoder) { fatalError() }
-    override func layoutSubviews() { super.layoutSubviews(); rows.frame = bounds.insetBy(dx: 18, dy: 8) }
+    override func layoutSubviews() { super.layoutSubviews(); rows.frame = bounds.insetBy(dx: max(18, (bounds.width - 520) / 2), dy: max(8, (bounds.height - 280) / 2)) }
     private func mark() { for b in dots { b.layer.borderWidth = b.tag == now.color ? 3 : 0 } }
     @objc private func picked() { now.cat = who.selectedSegmentIndex; now.size = size.selectedSegmentIndex; change(now) }
     @objc private func paint(_ b: UIButton) { now.color = b.tag; mark(); change(now) }

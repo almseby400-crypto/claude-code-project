@@ -105,6 +105,23 @@ final class UITests: XCTestCase {
         say("emoji typed: \((f.value as? String ?? "").suffix(2))"); XCTAssertEqual((f.value as? String ?? "").count, was.count + 1, "an emoji is typed")
     }
 
+    /// The iPad: both ways up, both languages, every page, with real touches.
+    func test8Pad() {
+        XCUIDevice.shared.orientation = .landscapeLeft; app.activate(); set(["مرهف", "وسط"]); app.activate(); sleep(2); shot("pad-app"); XCUIDevice.shared.press(.home); sleep(1)
+        host.launchArguments = []; host.launch(); let f = host.textFields["field"]; var want = ""
+        let arabic = ["١٢٣٤٥٦٧٨٩٠", "ضصثقفغعهخحج", "شسيبلاتنمكة", "ءظطذدزروى"].map(Array.init), latin = ["1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm"].map(Array.init)
+        for (turn, name) in [(UIDeviceOrientation.landscapeLeft, "wide"), (.portrait, "tall"), (.landscapeLeft, "wide-again")] {
+            XCUIDevice.shared.orientation = turn; sleep(3); openField(); let k = keyboard(), p = PadShape(width: k.2, screen: host.frame.size); say("\(name): keyboard \(k), screen \(host.frame.size), key \(p.key)"); shot("pad-\(name)")
+            func y(_ r: Int) -> CGFloat { k.0 + k.1 - 20 - p.keys + p.y(r) + p.height(r) / 2 }
+            func at(_ r: Int, _ u: CGFloat) { tapAt(PadShape.side + u * p.unit, y(r)) }
+            func type(_ s: String, _ rows: [[Character]], _ lead: [CGFloat]) { for c in s { if c == " " { at(4, 7); continue }; for (r, row) in rows.enumerated() { if let i = row.firstIndex(of: c) { at(r, lead[r] + CGFloat(i) + 0.45) } } } }
+            type("سلام ١٢٣ كيف ", arabic, [1, 1.5, 1.75, 1.25]); want += "سلام ١٢٣ كيف "; say("\(name) arabic: '\(f.value as? String ?? "")'"); XCTAssertEqual(f.value as? String, want)
+            at(2, 0.8); sleep(1); shot("pad-\(name)-english"); type("hello 45 mix ", latin, [1, 1.5, 1.75, 2.25]); want += "hello 45 mix "; say("\(name) english: '\(f.value as? String ?? "")'"); XCTAssertEqual((f.value as? String)?.lowercased(), want); at(2, 0.8)
+            at(4, 2); sleep(1); shot("pad-\(name)-numbers"); at(4, 2); sleep(1); at(4, 3.3); sleep(2); shot("pad-\(name)-emoji"); at(4, 2); sleep(1)
+            at(4, 14); sleep(2); say("\(name) hidden: \(label())"); XCTAssertEqual(label(), "none", "the hide key")
+        }
+    }
+
     private func label() -> String { host.staticTexts["kb"].label }
     /// Opens each keyboard in a freshly started app, then again and again in the same app, at an unchanged size. What iOS tells the app
     /// about the height must be right every time. Our own is compared with the plainest keyboard possible.

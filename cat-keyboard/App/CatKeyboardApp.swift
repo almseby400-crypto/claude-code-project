@@ -65,10 +65,10 @@ struct HomeScreen: View {
                 Text("هنا في التطبيق: امسح على القط ينبسط، والمس خشمه، وإذا تركت الكتابة 4 ثواني مرهف ينام وتوته تخيط.").font(.subheadline)
                 Text("رسم القطط وحركاتها من مشروع KuroCat المفتوح المصدر برخصة MIT، معدّلة. قوائم الكلمات من wordfreq برخصة CC BY-SA 4.0.").font(.footnote)
                 }
-            }.foregroundColor(ink).padding(20)
+            }.foregroundColor(ink).padding(20).frame(maxWidth: 640).frame(maxWidth: .infinity)      // on an iPad: a column in the middle
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            TryField().frame(height: 50).padding(.horizontal, 20).padding(.vertical, 10).background(Color(red: 0.89, green: 0.85, blue: 0.8).ignoresSafeArea(edges: .bottom))
+            TryField().frame(height: 50).frame(maxWidth: 600).frame(maxWidth: .infinity).padding(.horizontal, 20).padding(.vertical, 10).background(Color(red: 0.89, green: 0.85, blue: 0.8).ignoresSafeArea(edges: .bottom))
         }
         .background(Color(red: 0.94, green: 0.91, blue: 0.87).ignoresSafeArea())
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in installed = TryTextField.ours != nil }
