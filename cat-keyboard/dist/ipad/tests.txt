@@ -1,0 +1,14 @@
+Test Case '-[UITests.UITests test1Bench]' started.
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:9: error: -[UITests.UITests test1Bench] : Failed to get screenshot: Timed out while requesting screenshot.
+Test Case '-[UITests.UITests test1Bench]' failed (404.955 seconds).
+Test Case '-[UITests.UITests test8Pad]' started.
+UITEST no answer from the keyboard at first
+UITEST wide: keyboard (437.0, 595.0, 1376.0), screen (1376.0, 1032.0), key 79.0
+UITEST wide arabic: 'سلام ١٢٣ كيف '
+UITEST wide english: 'سلام ١٢٣ كيف hello 45 mix '
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:125: error: -[UITests.UITests test8Pad] : Failed to get matching snapshot: Timed out while evaluating UI query.
+Test Case '-[UITests.UITests test8Pad]' failed (531.844 seconds).
+	 Executed 2 tests, with 2 failures (0 unexpected) in 936.798 (936.809) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 936.798 (936.823) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 936.798 (936.830) seconds
+** TEST FAILED **
