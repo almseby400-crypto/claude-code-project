@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: which swiftc && swiftc -frontend -parse cat-keyboard/*/*.swift && echo SYNTAX_OK
   build:
-    strategy: {fail-fast: false, matrix: {include: [{os: macos-15-intel, out: macos-15-intel, dev: iPhone, tests: 'test1Bench test3TypingOnTheRealKeyboard'}, {os: macos-15-intel, out: ipad, dev: iPad, tests: 'test1Bench test8Pad'}]}}
+    strategy: {fail-fast: false, matrix: {include: [{os: macos-15-intel, out: macos-15-intel, dev: iPhone, tests: 'test1Bench test3TypingOnTheRealKeyboard'}, {os: macos-15-intel, out: ipad, dev: iPad, tests: 'test8PadTall test9PadWide test1Bench'}]}}
     name: build (${{ matrix.out }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 80

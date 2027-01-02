@@ -38,7 +38,7 @@ final class UITests: XCTestCase {
     func test1Bench() {
         host.launchArguments = ["-bench"]; host.launch()
         let t = host.textViews["bench"]; XCTAssertTrue(t.waitForExistence(timeout: 30))
-        for i in 0..<300 { if (t.value as? String ?? "").hasPrefix("DONE") { break }; if [50, 58, 66, 74].contains(i) { shot("letters-\(i)") }; sleep(1) }; shot("bench")
+        for i in 0..<420 { if (t.value as? String ?? "").hasPrefix("DONE") { break }; if UIDevice.current.userInterfaceIdiom == .phone, [50, 58, 66, 74].contains(i) { shot("letters-\(i)") }; sleep(1) }; shot("bench")
         let v = t.value as? String ?? ""; v.split(separator: "\n").forEach { say(String($0)) }
         XCTAssertTrue(v.hasPrefix("DONE 0 "), "bench"); host.terminate()
     }
@@ -106,12 +106,14 @@ final class UITests: XCTestCase {
     }
 
     /// The iPad: both ways up, both languages, every page, with real touches.
-    func test8Pad() {
-        XCUIDevice.shared.orientation = .landscapeLeft; app.activate(); set(["مرهف", "وسط"]); app.activate(); sleep(2); shot("pad-app"); XCUIDevice.shared.press(.home); sleep(1)
+    func test8PadTall() { pad(.portrait, "tall") }
+    func test9PadWide() { pad(.landscapeLeft, "wide") }
+    private func pad(_ turn: UIDeviceOrientation, _ name: String) {
+        XCUIDevice.shared.orientation = turn; sleep(2); app.activate(); set(["مرهف", turn == .portrait ? "كبير" : "صغير"]); app.activate(); sleep(1); shot("pad-\(name)-app"); XCUIDevice.shared.press(.home); sleep(1)
         host.launchArguments = []; host.launch(); let f = host.textFields["field"]; var want = ""
         let arabic = ["١٢٣٤٥٦٧٨٩٠", "ضصثقفغعهخحج", "شسيبلاتنمكة", "ءظطذدزروى"].map(Array.init), latin = ["1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm"].map(Array.init)
-        for (turn, name) in [(UIDeviceOrientation.landscapeLeft, "wide"), (.portrait, "tall"), (.landscapeLeft, "wide-again")] {
-            XCUIDevice.shared.orientation = turn; sleep(3); openField(); let k = keyboard(), p = PadShape(width: k.2, screen: host.frame.size); say("\(name): keyboard \(k), screen \(host.frame.size), key \(p.key)"); shot("pad-\(name)")
+        do {
+            sleep(1); openField(); let k = keyboard(), p = PadShape(width: k.2, screen: host.frame.size); say("\(name): keyboard \(k), screen \(host.frame.size), key \(p.key)"); shot("pad-\(name)")
             func y(_ r: Int) -> CGFloat { k.0 + k.1 - 20 - p.keys + p.y(r) + p.height(r) / 2 }
             func at(_ r: Int, _ u: CGFloat) { tapAt(PadShape.side + u * p.unit, y(r)) }
             func type(_ s: String, _ rows: [[Character]], _ lead: [CGFloat]) { for c in s { if c == " " { at(4, 7); continue }; for (r, row) in rows.enumerated() { if let i = row.firstIndex(of: c) { at(r, lead[r] + CGFloat(i) + 0.45) } } } }

@@ -150,6 +150,13 @@ final class BenchController: UIViewController, BoardDelegate {
                 await wait(2); let t = down(.char("ا")); await wait(0.03); up(t); await wait(0.09); check("no z when awake \(cat) \(round)", b.mini.snoring == 0); check("cat \(cat) back to typing \(round)", !b.mini.brain.shown.hasPrefix(name), b.mini.brain.shown)
             }
         }
+        if BoardView.isPad {      // the other iPads' widths
+            for w in [1194, 1133, 834, 744] as [CGFloat] where w <= view.bounds.width {
+                let s = Settings(cat: 0, size: 1), h = BoardView.height(width: w, s); b.frame = CGRect(x: 0, y: view.bounds.height - 40 - h, width: w, height: h); b.layoutIfNeeded()
+                let f = b.subviews.compactMap { $0 as? KeyCap }.map(\.frame); var clash = 0; for i in f.indices { for j in f.indices where j > i && f[i].intersects(f[j]) { clash += 1 } }
+                check("fits \(Int(w))", clash == 0 && f.allSatisfy { b.bounds.contains($0) } && f.count > 50, "\(f.count) keys, height \(h), letters \(f.map { Int($0.width) }.min() ?? 0) wide")
+            }
+        }
         out.text = (["DONE \(bad) failed"] + lines).joined(separator: "\n"); print("BENCH DONE \(bad) failed")
     }
 }
