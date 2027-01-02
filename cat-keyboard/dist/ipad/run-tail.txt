@@ -1,69 +1,69 @@
-    t =   265.83s         Wait for com.apple.springboard to idle
-    t =   265.95s     Synthesize event
-    t =   265.98s         Find the Target Application 'com.almseby.testhost'
-    t =   266.09s         Find the Target Application 'com.almseby.testhost'
-    t =   266.21s         Find the Target Application 'com.almseby.testhost'
-    t =   266.58s     Wait for com.almseby.testhost to idle
-    t =   269.32s Added attachment named 'pad-wide-numbers'
-    t =   269.32s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (194.9, 966.5)
-    t =   269.32s     Wait for com.almseby.testhost to idle
-    t =   269.51s     Find the Target Application 'com.almseby.testhost'
-    t =   269.70s     Check for interrupting elements affecting "TestHost" Application
-    t =   270.20s         Wait for com.apple.springboard to idle
-    t =   270.32s     Synthesize event
-    t =   270.40s         Find the Target Application 'com.almseby.testhost'
-    t =   270.60s         Find the Target Application 'com.almseby.testhost'
-    t =   271.09s         Find the Target Application 'com.almseby.testhost'
-    t =   271.82s     Wait for com.almseby.testhost to idle
-    t =   272.83s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (318.3, 966.5)
-    t =   272.83s     Wait for com.almseby.testhost to idle
-    t =   272.83s     Find the Target Application 'com.almseby.testhost'
-    t =   273.05s     Check for interrupting elements affecting "TestHost" Application
-    t =   273.27s         Wait for com.apple.springboard to idle
-    t =   273.36s     Synthesize event
-    t =   273.39s         Find the Target Application 'com.almseby.testhost'
-    t =   273.69s         Find the Target Application 'com.almseby.testhost'
-    t =   273.92s         Find the Target Application 'com.almseby.testhost'
-    t =   274.54s     Wait for com.almseby.testhost to idle
-    t =   278.56s Added attachment named 'pad-wide-emoji'
-    t =   278.57s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (194.9, 966.5)
-    t =   278.57s     Wait for com.almseby.testhost to idle
-    t =   278.58s     Find the Target Application 'com.almseby.testhost'
-    t =   279.14s     Check for interrupting elements affecting "TestHost" Application
-    t =   279.69s         Wait for com.apple.springboard to idle
-    t =   279.84s     Synthesize event
-    t =   279.97s         Find the Target Application 'com.almseby.testhost'
-    t =   280.47s         Find the Target Application 'com.almseby.testhost'
-    t =   281.09s         Find the Target Application 'com.almseby.testhost'
-    t =   281.88s     Wait for com.almseby.testhost to idle
-    t =   282.89s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (1334.1, 966.5)
-    t =   282.89s     Wait for com.almseby.testhost to idle
-    t =   282.90s     Find the Target Application 'com.almseby.testhost'
-    t =   283.06s     Check for interrupting elements affecting "TestHost" Application
-    t =   283.19s         Wait for com.apple.springboard to idle
-    t =   283.30s     Synthesize event
-    t =   283.34s         Find the Target Application 'com.almseby.testhost'
-    t =   283.57s         Find the Target Application 'com.almseby.testhost'
-    t =   283.67s         Find the Target Application 'com.almseby.testhost'
-    t =   284.30s     Wait for com.almseby.testhost to idle
-    t =   286.54s Find the "kb" StaticText
+    t =   217.43s         Wait for com.apple.springboard to idle
+    t =   217.52s     Synthesize event
+    t =   217.54s         Find the Target Application 'com.almseby.testhost'
+    t =   217.62s         Find the Target Application 'com.almseby.testhost'
+    t =   217.73s         Find the Target Application 'com.almseby.testhost'
+    t =   218.20s     Wait for com.almseby.testhost to idle
+    t =   220.63s Added attachment named 'pad-wide-numbers'
+    t =   220.63s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (194.9, 966.5)
+    t =   220.63s     Wait for com.almseby.testhost to idle
+    t =   220.64s     Find the Target Application 'com.almseby.testhost'
+    t =   220.87s     Check for interrupting elements affecting "TestHost" Application
+    t =   221.05s         Wait for com.apple.springboard to idle
+    t =   221.16s     Synthesize event
+    t =   221.18s         Find the Target Application 'com.almseby.testhost'
+    t =   221.36s         Find the Target Application 'com.almseby.testhost'
+    t =   221.48s         Find the Target Application 'com.almseby.testhost'
+    t =   221.97s     Wait for com.almseby.testhost to idle
+    t =   222.98s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (318.3, 966.5)
+    t =   222.98s     Wait for com.almseby.testhost to idle
+    t =   222.99s     Find the Target Application 'com.almseby.testhost'
+    t =   223.12s     Check for interrupting elements affecting "TestHost" Application
+    t =   223.31s         Wait for com.apple.springboard to idle
+    t =   223.41s     Synthesize event
+    t =   223.44s         Find the Target Application 'com.almseby.testhost'
+    t =   223.63s         Find the Target Application 'com.almseby.testhost'
+    t =   223.84s         Find the Target Application 'com.almseby.testhost'
+    t =   224.32s     Wait for com.almseby.testhost to idle
+    t =   227.74s Added attachment named 'pad-wide-emoji'
+    t =   227.75s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (194.9, 966.5)
+    t =   227.75s     Wait for com.almseby.testhost to idle
+    t =   227.88s     Find the Target Application 'com.almseby.testhost'
+    t =   250.13s     Check for interrupting elements affecting "TestHost" Application
+    t =   250.97s         Wait for com.apple.springboard to idle
+    t =   251.10s     Synthesize event
+    t =   251.34s         Find the Target Application 'com.almseby.testhost'
+    t =   252.02s         Find the Target Application 'com.almseby.testhost'
+    t =   252.68s         Find the Target Application 'com.almseby.testhost'
+    t =   253.64s     Wait for com.almseby.testhost to idle
+    t =   254.65s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (1334.1, 966.5)
+    t =   254.65s     Wait for com.almseby.testhost to idle
+    t =   254.66s     Find the Target Application 'com.almseby.testhost'
+    t =   254.88s     Check for interrupting elements affecting "TestHost" Application
+    t =   255.15s         Wait for com.apple.springboard to idle
+    t =   255.28s     Synthesize event
+    t =   255.31s         Find the Target Application 'com.almseby.testhost'
+    t =   255.47s         Find the Target Application 'com.almseby.testhost'
+    t =   255.87s         Find the Target Application 'com.almseby.testhost'
+    t =   256.50s     Wait for com.almseby.testhost to idle
+    t =   259.10s Find the "kb" StaticText
 UITEST wide hidden: 786 246 1376
-    t =   286.56s Find the "kb" StaticText
-/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:123: error: -[UITests.UITests test9PadWide] : XCTAssertEqual failed: ("786 246 1376") is not equal to ("none") - the hide key
-    t =   286.62s Tear Down
-Test Case '-[UITests.UITests test9PadWide]' failed (287.780 seconds).
-Test Suite 'UITests' failed at 2027-01-02 11:37:50.487.
-	 Executed 3 tests, with 3 failures (0 unexpected) in 965.476 (965.481) seconds
-Test Suite 'UITests.xctest' failed at 2027-01-02 11:37:50.490.
-	 Executed 3 tests, with 3 failures (0 unexpected) in 965.476 (965.485) seconds
-Test Suite 'Selected tests' failed at 2027-01-02 11:37:50.491.
-	 Executed 3 tests, with 3 failures (0 unexpected) in 965.476 (965.487) seconds
-2027-01-02 11:39:24.742 xcodebuild[11881:43243] [MT] IDETestOperationsObserverDebug: 1146.364 elapsed -- Testing started completed.
-2027-01-02 11:39:24.743 xcodebuild[11881:43243] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2027-01-02 11:39:24.743 xcodebuild[11881:43243] [MT] IDETestOperationsObserverDebug: 1146.364 sec, +1146.364 sec -- end
+    t =   260.24s Added attachment named 'pad-wide-hidden'
+    t =   260.26s Find the "kb" StaticText
+    t =   260.35s Tear Down
+Test Case '-[UITests.UITests test9PadWide]' passed (265.504 seconds).
+Test Suite 'UITests' failed at 2027-01-02 12:16:20.831.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 773.638 (773.668) seconds
+Test Suite 'UITests.xctest' failed at 2027-01-02 12:16:20.833.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 773.638 (773.679) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 12:16:20.835.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 773.638 (773.683) seconds
+2027-01-02 12:17:53.806 xcodebuild[15791:53656] [MT] IDETestOperationsObserverDebug: 1045.324 elapsed -- Testing started completed.
+2027-01-02 12:17:53.820 xcodebuild[15791:53656] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 12:17:53.820 xcodebuild[15791:53656] [MT] IDETestOperationsObserverDebug: 1045.324 sec, +1045.324 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2027.01.02_11-17-33-+0000.xcresult
+	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2027.01.02_11-58-31-+0000.xcresult
 
 ** TEST FAILED **
 
