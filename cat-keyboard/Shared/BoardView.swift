@@ -449,7 +449,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
             later(CatBrain.release, n) { $0.toss(n) }
         }
     }
-    private func targets() -> [KeyCap] { caps.flatMap { $0 }.filter { if case .char(let s) = $0.key.kind { return page != .letters || (s != "ـ" && s.first?.isLetter == true) }; return false } }
+    private func targets() -> [KeyCap] { caps.flatMap { $0 }.filter { if case .char(let s) = $0.key.kind { return page != .letters || (s != "ـ" && s.unicodeScalars.first?.properties.isAlphabetic == true && !(0x64B...0x652).contains(s.unicodeScalars.first?.value ?? 0)) }; return false } }
     private func strike(_ c: KeyCap?) {
         guard let c = c, case .char(let s) = c.key.kind else { put(String((arabic ? "هخعتثقصغ" : "asdfjkl").randomElement()!)); return }
         put(s); c.backgroundColor = UIColor(white: dark ? 1 : 0.5, alpha: 0.5)

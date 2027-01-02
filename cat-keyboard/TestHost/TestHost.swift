@@ -90,17 +90,18 @@ final class BenchController: UIViewController, BoardDelegate {
     /// Types until he rages, photographs it, and looks at what happened to the text.
     @MainActor private func rage() async {
         await wait(3); var shots: [UIImage] = []
-        func snap() { shots.append(UIGraphicsImageRenderer(bounds: b.bounds).image { _ in b.drawHierarchy(in: b.bounds, afterScreenUpdates: false) }) }
+        func snap() { let f = UIGraphicsImageRendererFormat(); f.scale = 1.5; let moving = b.settings.cat == 0      // layers drawn directly are quick but show no animations; only Murhaf's blow has those
+            shots.append(UIGraphicsImageRenderer(bounds: b.bounds, format: f).image { c in if moving { b.drawHierarchy(in: b.bounds, afterScreenUpdates: false) } else { b.layer.render(in: c.cgContext) } }) }
         func type(_ n: Int) async { for c in "السلام عليكم كيف حالك اليوم انا بخير ".prefix(n) { await press(kind(c)); await wait(0.07) } }
         for (cat, name) in [(0, "murhaf"), (1, "tota")] {
-            wild = true; size(2, cat: cat); reset(); await type(9); await wait(0.1); check("\(name) angry first", b.mini.brain.shown.hasPrefix("mad") && !b.mini.brain.raging, b.mini.brain.shown); await wait(0.9)
+            wild = true; size(2, cat: cat); reset(); await type(9); await wait(0.35); check("\(name) angry first", b.mini.brain.shown.hasPrefix("mad") && !b.mini.brain.raging, b.mini.brain.shown); await wait(0.65)
             await type(6); check("\(name) rages the second time", b.mini.brain.raging); let mine = text, t0 = CACurrentMediaTime()
-            for at in cat == 0 ? [0.2, 0.35, 0.5, 0.6, 0.95, 1.1, 1.4, 1.9, 2.1] : [0.3, 0.8, 1.05, 1.25, 1.55, 2.0, 2.6, 3.1, 3.6] { let w = at - (CACurrentMediaTime() - t0); if w > 0 { await wait(w) }; snap() }
+            for at in cat == 0 ? [0.3, 0.5, 1.4] : [0.3, 0.8, 1.05, 1.25, 1.55, 2.0, 2.6, 3.1, 3.6] { let w = at - (CACurrentMediaTime() - t0); if w > 0 { await wait(w) }; snap() }
             await wait(2.5); check("\(name) leaves letters, mine stay", text.hasPrefix(mine) && (4...30).contains(text.count - mine.count), "'\(mine)' then '\(text.dropFirst(mine.count))'")
             let now = text; await wait(1); check("\(name) stops by himself", text == now); for _ in 0..<25 { await press(.delete); await wait(0.03) }; check("\(name) deleting does not anger", !b.mini.brain.raging && !b.mini.brain.shown.hasPrefix("mad"), b.mini.brain.shown)
             await wait(5); wild = false; size(2, cat: cat); reset(); await type(30); await wait(4); check("\(name) switched off", text == String("السلام عليكم كيف حالك اليوم انا بخير ".prefix(30)), text)
         }
-        b.use(Settings(wild: true)); b.open(for: .emailAddress); reset(); for c in "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" { await press(kind(c)); await wait(0.05) }; await wait(1); check("never in an e-mail field", !b.mini.brain.raging && text.lowercased() == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", text)
+        b.use(Settings(wild: true)); b.open(for: .emailAddress); reset(); for _ in 0..<30 { await press(.char(b.point(of: .char("a")) != nil ? "a" : "A")); await wait(0.05) }; await wait(1); check("never in an e-mail field", !b.mini.brain.raging && text.lowercased() == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", text)
         out.text = (["DONE \(bad) failed"] + lines).joined(separator: "\n")
         let w = view.bounds.width / 3 - 4, h = w * b.bounds.height / b.bounds.width; b.removeFromSuperview(); out.frame.size.height = 150
         for (i, s) in shots.enumerated() { let v = UIImageView(image: s); v.frame = CGRect(x: 4 + CGFloat(i % 3) * (w + 2), y: 214 + CGFloat(i / 3) * (h + 2), width: w, height: h); view.addSubview(v) }
