@@ -1,69 +1,69 @@
-    t =   217.43s         Wait for com.apple.springboard to idle
-    t =   217.52s     Synthesize event
-    t =   217.54s         Find the Target Application 'com.almseby.testhost'
-    t =   217.62s         Find the Target Application 'com.almseby.testhost'
-    t =   217.73s         Find the Target Application 'com.almseby.testhost'
-    t =   218.20s     Wait for com.almseby.testhost to idle
-    t =   220.63s Added attachment named 'pad-wide-numbers'
-    t =   220.63s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (194.9, 966.5)
-    t =   220.63s     Wait for com.almseby.testhost to idle
-    t =   220.64s     Find the Target Application 'com.almseby.testhost'
-    t =   220.87s     Check for interrupting elements affecting "TestHost" Application
-    t =   221.05s         Wait for com.apple.springboard to idle
-    t =   221.16s     Synthesize event
-    t =   221.18s         Find the Target Application 'com.almseby.testhost'
-    t =   221.36s         Find the Target Application 'com.almseby.testhost'
-    t =   221.48s         Find the Target Application 'com.almseby.testhost'
-    t =   221.97s     Wait for com.almseby.testhost to idle
-    t =   222.98s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (318.3, 966.5)
-    t =   222.98s     Wait for com.almseby.testhost to idle
-    t =   222.99s     Find the Target Application 'com.almseby.testhost'
-    t =   223.12s     Check for interrupting elements affecting "TestHost" Application
-    t =   223.31s         Wait for com.apple.springboard to idle
-    t =   223.41s     Synthesize event
-    t =   223.44s         Find the Target Application 'com.almseby.testhost'
-    t =   223.63s         Find the Target Application 'com.almseby.testhost'
-    t =   223.84s         Find the Target Application 'com.almseby.testhost'
-    t =   224.32s     Wait for com.almseby.testhost to idle
-    t =   227.74s Added attachment named 'pad-wide-emoji'
-    t =   227.75s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (194.9, 966.5)
-    t =   227.75s     Wait for com.almseby.testhost to idle
-    t =   227.88s     Find the Target Application 'com.almseby.testhost'
-    t =   250.13s     Check for interrupting elements affecting "TestHost" Application
-    t =   250.97s         Wait for com.apple.springboard to idle
-    t =   251.10s     Synthesize event
-    t =   251.34s         Find the Target Application 'com.almseby.testhost'
-    t =   252.02s         Find the Target Application 'com.almseby.testhost'
-    t =   252.68s         Find the Target Application 'com.almseby.testhost'
-    t =   253.64s     Wait for com.almseby.testhost to idle
-    t =   254.65s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (1334.1, 966.5)
-    t =   254.65s     Wait for com.almseby.testhost to idle
-    t =   254.66s     Find the Target Application 'com.almseby.testhost'
-    t =   254.88s     Check for interrupting elements affecting "TestHost" Application
-    t =   255.15s         Wait for com.apple.springboard to idle
-    t =   255.28s     Synthesize event
-    t =   255.31s         Find the Target Application 'com.almseby.testhost'
-    t =   255.47s         Find the Target Application 'com.almseby.testhost'
-    t =   255.87s         Find the Target Application 'com.almseby.testhost'
-    t =   256.50s     Wait for com.almseby.testhost to idle
-    t =   259.10s Find the "kb" StaticText
-UITEST wide hidden: 786 246 1376
-    t =   260.24s Added attachment named 'pad-wide-hidden'
-    t =   260.26s Find the "kb" StaticText
-    t =   260.35s Tear Down
-Test Case '-[UITests.UITests test9PadWide]' passed (265.504 seconds).
-Test Suite 'UITests' failed at 2027-01-02 12:16:20.831.
-	 Executed 3 tests, with 1 failure (0 unexpected) in 773.638 (773.668) seconds
-Test Suite 'UITests.xctest' failed at 2027-01-02 12:16:20.833.
-	 Executed 3 tests, with 1 failure (0 unexpected) in 773.638 (773.679) seconds
-Test Suite 'Selected tests' failed at 2027-01-02 12:16:20.835.
-	 Executed 3 tests, with 1 failure (0 unexpected) in 773.638 (773.683) seconds
-2027-01-02 12:17:53.806 xcodebuild[15791:53656] [MT] IDETestOperationsObserverDebug: 1045.324 elapsed -- Testing started completed.
-2027-01-02 12:17:53.820 xcodebuild[15791:53656] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2027-01-02 12:17:53.820 xcodebuild[15791:53656] [MT] IDETestOperationsObserverDebug: 1045.324 sec, +1045.324 sec -- end
+UITEST PASS murhaf rages the second time 
+UITEST PASS murhaf leaves letters, mine stay 'السلام علالسلام' then 'صطنعيبكمسثمهيظمو'
+UITEST PASS murhaf stops by himself 
+UITEST PASS murhaf deleting does not anger key34
+UITEST PASS murhaf switched off السلام عليكم كيف حالك اليوم ان
+UITEST FAIL tota angry first key15
+UITEST PASS tota rages the second time 
+UITEST PASS tota leaves letters, mine stay 'السلام علالسلام' then 'قغخجكنايطزو'
+UITEST PASS tota stops by himself 
+UITEST PASS tota deleting does not anger key34
+UITEST PASS tota switched off السلام عليكم كيف حالك اليوم ان
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL never in an e-mail field 
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:49: error: -[UITests.UITests testRage] : XCTAssertTrue failed - rage
+    t =    87.60s Terminate com.almseby.testhost:37696
+    t =    88.65s Open com.almseby.catkeyboard
+    t =    88.65s     Activate com.almseby.catkeyboard
+    t =    89.67s         Wait for com.almseby.catkeyboard to idle
+    t =    92.69s Find the "wild" Switch
+    t =    92.80s Find the "wild" Switch
+    t =    93.05s Find the "wild" Switch
+    t =    95.37s Added attachment named 'app-wild'
+    t =    95.38s Checking existence of `"wild" Switch`
+    t =    95.55s Tear Down
+Test Case '-[UITests.UITests testRage]' failed (97.066 seconds).
+Test Suite 'UITests' failed at 2027-01-02 18:51:44.216.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 555.286 (555.293) seconds
+Test Suite 'UITests.xctest' failed at 2027-01-02 18:51:44.217.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 555.286 (555.295) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 18:51:44.219.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 555.286 (555.298) seconds
+2027-01-02 18:53:00.715 xcodebuild[20588:64723] [MT] IDETestOperationsObserverDebug: 684.432 elapsed -- Testing started completed.
+2027-01-02 18:53:00.715 xcodebuild[20588:64723] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 18:53:00.715 xcodebuild[20588:64723] [MT] IDETestOperationsObserverDebug: 684.432 sec, +684.432 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2027.01.02_11-58-31-+0000.xcresult
+	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2027.01.02_18-39-40-+0000.xcresult
 
 ** TEST FAILED **
 
