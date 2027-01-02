@@ -1,0 +1,198 @@
+28789 /Users/runner/Library/Developer/CoreSimulator/Devices/F8B2795B-4B76-44F3-9006-7A086BBA7B13/data/Containers/Bundle/Application/02A685A2-5621-4DB9-9120-3E7998EEC7A0/CatKeyboard.app/PlugIns/CatKeyb
+35267 grep CatKeyboardExt
+    340 Thread_87191   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 340 start  (in dyld) + 3056  [0x118757530]
+    +   340 start_sim  (in dyld_sim) + 10  [0x10e67e3dc]
+    +     340 NSExtensionMain  (in Foundation) + 168  [0x7ff80372cde6]
+    +       340 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 766  [0x7ffa1e9eba7e]
+    +         340 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d751  [0x7ff81c838751]
+    +           340 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1cdf6  [0x7ff81c837df6]
+    +             340 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d156  [0x7ff81c838156]
+    +               340 ???  (in PlugInKit)  load address 0x7ff81c81b000 + 0x1d305  [0x7ff81c838305]
+    +                 340 -[NSXPCListener resume]  (in Foundation) + 262  [0x7ff8037f4ab0]
+    +                   340 xpc_main  (in libxpc.dylib) + 56  [0x7ff8025dc00f]
+    +                     340 _xpc_main  (in libxpc.dylib) + 49  [0x7ff8025dbe7c]
+    +                       340 _xpc_objc_main  (in libxpc.dylib) + 91  [0x7ff8025d9d05]
+    +                         340 _xpc_objc_uimain  (in libxpc.dylib) + 187  [0x7ff8025d9eaa]
+    +                           340 UIApplicationMain  (in UIKitCore) + 123  [0x7ff809311f29]
+    +                             340 -[UIApplication _run]  (in UIKitCore) + 842  [0x7ff80930cf4a]
+    +                               340 GSEventRunModal  (in GraphicsServices) + 94  [0x7ff816b8d918]
+    +                                 340 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff802935aa7]
+    +                                   338 __CFRunLoopRun  (in CoreFoundation) + 1354  [0x7ff80293ad11]
+    +                                   ! 338 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff80293bb70]
+    +                                   !   338 mach_msg  (in libsystem_kernel.dylib) + 19  [0x10e5b6e3b]
+    +                                   !     338 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10e5bdbc3]
+    +                                   !       338 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x10e5c56bc]
+    +                                   !         338 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x10e5b6b4a]
+    +                                   2 __CFRunLoopRun  (in CoreFoundation) + 916  [0x7ff80293ab5b]
+    +                                     1 __CFRunLoopDoSources0  (in CoreFoundation) + 145  [0x7ff80293b9b1]
+    +                                     : 1 CFSetApplyFunction  (in CoreFoundation) + 162  [0x7ff80294628b]
+    +                                     :   1 CFBasicHashApply  (in CoreFoundation) + 129  [0x7ff802a11ced]
+    +                                     :     1 __CFSetApplyFunction_block_invoke  (in CoreFoundation) + 18  [0x7ff8029462bd]
+    +                                     :       1 __CFRunLoopCollectSources0  (in CoreFoundation) + 15  [0x7ff80293c0d4]
+    +                                     1 __CFRunLoopDoSources0  (in CoreFoundation) + 203  [0x7ff80293b9eb]
+    +                                       1 __CFRunLoopDoSource0  (in CoreFoundation) + 157  [0x7ff80293c20e]
+    +                                         1 __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__  (in CoreFoundation) + 17  [0x7ff80293c2cc]
+    +                                           1 UC::DriverCore::continueProcessing()  (in UpdateCycle) + 68  [0x7ffc1ec2d2fe]
+    +                                             1 schedulerStepScheduledMainSectionContinue  (in UIKitCore) + 57  [0x7ff8091d9cc5]
+    +                                               1 _UIUpdateSequenceRunNext  (in UIKitCore) + 95  [0x7ff8083dedc1]
+    +                                                 1 CA::Display::DisplayLink::dispatch_deferred_display_links(unsigned int)  (in QuartzCore) + 368  [0x7ff81002b2c0]
+    +                                                   1 CA::Display::DisplayLink::dispatch_items(unsigned long long, unsigned long long, unsigned long long)  (in QuartzCore) + 1056  [0x7ff
+    +                                                     1 CA::Display::DisplayLinkItem::dispatch_(CA::SignPost::Interval<(CA::SignPost::CAEventCode)835322056>&)  (in QuartzCore) + 100  [0x
+    +                                                       1 @objc MiniCat.Ticker.tick(_:)  (in CatKeyboardExt) + 32  [0x10e4df430]  /<compiler-generated>:16
+    +                                                         1 swift_unknownObjectWeakLoadStrong  (in libswiftCore.dylib) + 0  [0x7ff81c8d39c0]
+    340 Thread_87228: com.apple.uikit.eventfetch-thread
+    + 340 thread_start  (in libsystem_pthread.dylib) + 15  [0x10e540857]
+    +   340 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x10e544e05]
+    +     340 __NSThread__start__  (in Foundation) + 1014  [0x7ff80370c3c1]
+    +       340 -[UIEventFetcher threadMain]  (in UIKitCore) + 506  [0x7ff808f626de]
+2027-01-02 11:37:47.383 Df TestHost[34126:18b95] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Updating tracking clients for start <TUIKeyboardTrackingCoordinator:0x108c0beb0 state=<TUIKeyboardState: 0x60000035fd60 State: onscreen with floating assistant; is undocked + floating>; frame={{1243, 961}, {117, 46.5}}; animation
+2027-01-02 11:37:47.392 Df CatKeyboardExt[28789:1a7cd] [com.apple.extensionkit:NSExtension] preparing to call _completeRequestReturningItems:forExtensionContextWithUUID: UUID: CA31F403-98AE-40CC-BA08-6069F7544280
+2027-01-02 11:37:47.394 Df CatKeyboardExt[28789:1a7cd] [com.apple.extensionkit:NSExtension] call _completeRequestReturningItems:forExtensionContextWithUUID:
+2027-01-02 11:37:47.394 A  TestHost[34126:1991b] (ExtensionFoundation) completing extension request
+2027-01-02 11:37:47.394 A  TestHost[34126:1991b] (ExtensionFoundation) tear down extension request
+2027-01-02 11:37:47.394 Df TestHost[34126:1991b] [com.apple.extensionkit:NSExtension] in EXConcreteExtensionTearDownRequestCompletion for plugin pid 28789
+2027-01-02 11:37:47.395 Df TestHost[34126:1991b] [com.apple.extensionkit:NSExtension] tearing down extension request CA31F403-98AE-40CC-BA08-6069F7544280 to extension <EXConcreteExtension: 0x600003906ff0> {id = com.almseby.catkeyboard.keyboard} (last known pid 28789)
+2027-01-02 11:37:47.395 Df CatKeyboardExt[28789:1a7cd] [com.apple.extensionkit:NSExtension] in _NSExtensionCompleteRequestReturningItemsContinuation
+2027-01-02 11:37:47.395 Df runningboardd[11056:198a0] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:28789] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-02 11:37:47.395 A  CatKeyboardExt[28789:1a7cd] (ExtensionFoundation) tearing down extension context
+2027-01-02 11:37:47.396 Df runningboardd[11056:198a0] [com.apple.runningboard:ttl] Assertion 11056-28789-1819 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:28789]) will be created as inactive as start-time-defining assertions exist
+2027-01-02 11:37:47.400 Df runningboardd[11056:198a0] [com.apple.runningboard:ttl] Invalidating assertion 11056-34126-1779 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:28789](UIHostedWindow:b4903619)) from originator [app<com.almseby.te
+2027-01-02 11:37:47.450 Df TestHost[34126:18b95] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification didHide with {
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = "0.3833";
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {1376, 66}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {688, 999}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {688, 1065}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 966}, {1376, 66}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 1032}, {1376, 66}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2027-01-02 11:37:47.451 Df TestHost[34126:18b95] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification willChangeFrame with {
+    UIKeyboardAnimationCurveUserInfoKey = 0;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {1376, 246}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {688, 1065}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {688, 909}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 1032}, {1376, 66}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 786}, {1376, 246}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2027-01-02 11:37:47.453 Df TestHost[34126:18b95] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification didChangeFrame with {
+    UIKeyboardAnimationCurveUserInfoKey = 0;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {1376, 246}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {688, 1065}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {688, 909}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 1032}, {1376, 66}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 786}, {1376, 246}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2027-01-02 11:37:47.470 Df TestHost[34126:18b95] [com.apple.UIKit:InputWindowController] Change to input view set: <<UIInputViewSet: 0x600003768c00>; view = <_UIRemoteKeyboardPlaceholderView: 0x108c252c0; frame = (0 0; 1376 0); >; inputSwitcherView  = <UIDotsInputSwitcherView: 0x108e98980; frame = (-23 -12; 46 24); >; usesKeyCli
+2027-01-02 11:37:47.471 Df TestHost[34126:18b95] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={1376, 66} [previous size={1376, 0}]
+2027-01-02 11:37:47.471 Df TestHost[34126:18b95] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003768c00>; view = <_UIRemoteKeyboardPlaceholderView: 0x108c252c0; frame = (0 0; 1376 0); >; inputSwitcherView  = <UIDotsInputSwitcherView: 0x108e98980; frame = (-23 -12; 46 24); >; usesKeyClick
+2027-01-02 11:37:47.473 Df TestHost[34126:18b95] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003768c00>; view = <_UIRemoteKeyboardPlaceholderView: 0x108c252c0; frame = (0 0; 1376 0); >; inputSwitcherView  = <UIDotsInputSwitcherView: 0x108e98980; frame = (-23 -12; 46 24); >; usesKeyClick
+2027-01-02 11:37:47.474 Df TestHost[34126:18b95] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003768c00>; view = <_UIRemoteKeyboardPlaceholderView: 0x108c252c0; frame = (0 0; 1376 0); >; inputSwitcherView  = <UIDotsInputSwitcherView: 0x108e98980; frame = (-23 -12; 46 24); >; usesKeyClick
+2027-01-02 11:37:47.475 Df TestHost[34126:18b95] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003768c00>; view = <_UIRemoteKeyboardPlaceholderView: 0x108c252c0; frame = (0 0; 1376 0); >; inputSwitcherView  = <UIDotsInputSwitcherView: 0x108e98980; frame = (-23 -12; 46 24); >; usesKeyClick
+2027-01-02 11:37:47.476 Df TestHost[34126:18b95] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x600003768c00>; view = <_UIRemoteKeyboardPlaceholderView: 0x108c252c0; frame = (0 0; 1376 0); >; inputSwitcherView  = <UIDotsInputSwitcherView: 0x108e98980; frame = (-23 -12; 46 24); >; usesKeyClick
+2027-01-02 11:37:47.504 Df runningboardd[11056:1a7cc] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}: running-active (role: UserInteractiveNonFocal) (endowments: (null))
+2027-01-02 11:37:47.504 Df runningboardd[11056:1a7cb] [com.apple.runningboard:ttl] [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:28789] visiblity is no
+2027-01-02 11:37:47.515 Df TestHost[34126:18b95] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards prepareToMoveKeyboard:withIAV:isIAVRelevant:showing:notifyRemote:forScene:] position: {{-1, 1}, {0, 0}} visible: 1; notifyRemote: 1; isMinimized: YES
+2027-01-02 11:37:47.515 Df TestHost[34126:18b95] [com.apple.KeyboardArbiter:Client] prepareToMoveKeyboard: set currentKeyboard:Y
+2027-01-02 11:37:47.515 Df TestHost[34126:18b95] [com.apple.KeyboardArbiter:Client] TX signalKeyboardChanged
+2027-01-02 11:37:47.516 Df TestHost[34126:18b95] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards signalToProxyKeyboardChanged:onCompletion:]  Signaling keyboard changed <<<_UIKeyboardChangedInformation: 0x108b97ab0>; appId (null) bundleId (null) animation fence <BKSAnimationFenceHandle:0x600000023210 -> <CAFenceH
+2027-01-02 11:37:47.518 Df runningboardd[11056:198a0] [com.apple.runningboard:ttl] Acquiring assertion targeting [osservice<com.apple.InputUI>:28794] from originator [osservice<com.apple.SpringBoard>:11053] with description <RBSAssertionDescriptor| "com.apple.UIKit.KeyboardManagement.message" ID:11056-11053-1820 target:28794 att
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2027-01-02 11:37:47.521 Df runningboardd[11056:1a7cc] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.almseby.testhost((null))>:34126] from originator [osservice<com.apple.SpringBoard>:11053] with description <RBSAssertionDescriptor| "com.apple.UIKit.KeyboardManagement.message" ID:11056-11053-1821 target:3412
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2027-01-02 11:37:47.533 Df TestHost[34126:18b95] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification willShow with {
+    UIKeyboardAnimationCurveUserInfoKey = 0;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {1376, 246}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {688, 1065}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {688, 909}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 1032}, {1376, 66}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 786}, {1376, 246}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2027-01-02 11:37:47.538 Df TestHost[34126:18b95] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification didShow with {
+    UIKeyboardAnimationCurveUserInfoKey = 0;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {1376, 246}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {688, 1065}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {688, 909}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 1032}, {1376, 66}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 786}, {1376, 246}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2027-01-02 11:37:47.562 Df runningboardd[11056:1a7cc] [com.apple.runningboard:ttl] Invalidating assertion 11056-28789-1819 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:28789]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-02 11:37:47.571 Df runningboardd[11056:1a7cc] [com.apple.runningboard:ttl] Acquiring assertion targeting [osservice<com.apple.InputUI>:28794] from originator [osservice<com.apple.SpringBoard>:11053] with description <RBSAssertionDescriptor| "com.apple.UIKit.KeyboardManagement.message" ID:11056-11053-1822 target:28794 att
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2027-01-02 11:37:47.574 Df TestHost[34126:18b95] [com.apple.UIKit:ViewServices] Disconnecting remote view controller for extension invalidation: <EXConcreteExtension: 0x600003906ff0> {id = com.almseby.catkeyboard.keyboard}; contextToken: CA31F403-98AE-40CC-BA08-6069F7544280, rvc: (nil)
+2027-01-02 11:37:47.592 Df runningboardd[11056:1a7c9] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:28789] from originator [xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash:
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( PreventTaskSuspend )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2027-01-02 11:37:47.593 Df runningboardd[11056:1a7c9] [com.apple.runningboard:ttl] Assertion 11056-28789-1823 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:28789]) will be created as inactive as start-time-defining assertions exist
+2027-01-02 11:37:47.615 Df runningboardd[11056:198a0] [com.apple.runningboard:ttl] Invalidating assertion 11056-28789-1823 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:28789]) from originator [xpcservice<com.almseby.catkeyboard.keyboard
+2027-01-02 11:37:48.631 Df TestHost[34126:18c2e] [com.apple.UIKit:ViewServiceConnectionRequest] Ignoring request to call completion handler for already finished session deputy shim: 'com.almseby.catkeyboard.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Disconnect requested}
+2027-01-02 11:37:48.632 Df TestHost[34126:18c2e] [com.apple.UIKit:ViewServiceHostSession] View service session ended with error 'com.almseby.catkeyboard.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Invalidation requested}
+2027-01-02 11:37:48.632 Df TestHost[34126:18c2e] [com.apple.UIKit:ViewServiceConnectionRequest] Ignoring request to call completion handler for already finished session deputy shim: 'com.almseby.catkeyboard.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Invalidation requested}
+2027-01-02 11:37:48.633 Df runningboardd[11056:1a7c9] [com.apple.runningboard:ttl] Invalidating assertion 11056-34126-1777 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:28789]) from originator [app<com.almseby.testhost((null))>:34126]
+2027-01-02 11:37:48.633 Df runningboardd[11056:1a7c9] [com.apple.runningboard:ttl] Invalidating assertion 11056-34126-1778 (target:[xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}:28789]) from originator [app<com.almseby.testhost((null))>:34126]
+2027-01-02 11:37:48.633 Df TestHost[34126:18b95] [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x60000181ce80> Presentation environment invalidated: <_UISceneKeyboardProxyLayerForwardingPresentationViewService: 0x600000370c60> Tracking remote view controller: (null)
+2027-01-02 11:37:48.635 Df TestHost[34126:18b95] [com.apple.UIKit:ViewServiceConnectionRequest] Ignoring request to call completion handler for already finished session deputy shim: 'com.almseby.catkeyboard.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Disconnect requested}
+2027-01-02 11:37:48.735 Df runningboardd[11056:1a7ca] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.almseby.catkeyboard.keyboard(no host)>{vt hash: 0}{definition:com.almseby.catkeyboard.keyboard[extension][system]}: running-active (role: UserInteractiveNonFocal) (endowments: (null))
+2027-01-02 11:37:49.080 Df TestHost[34126:18c2e] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-02 11:37:49.084 Df TestHost[34126:18c2e] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x108bddef0, pid: 34126, label: 'TestHost' <App element pid: 34126>
+  Window (Main), 0x108b7c380 <AX element pid: 34126, elementOrHash.elementID: 4443993664.4>
+    Other, 0x108b7e8b0 <AX element pid: 34126, elementOrHash.elementID: 4443006528.5>
+      Other, 0x108b832c0 <AX element pid: 34126, elementOrHash.elementID: 4441916912.6>
+        Other, 0x108b432a0 <AX element pid: 34126, elementOrHash.elementID: 4441918016.7>
+          Other, 0x108b66ee0 <AX element pid: 34126, elementOrHash.elementID: 4442995088.8>
+            TextField, 0x108b95b70, identifier: 'field', value: سلام ١٢٣ كيف hello..., Keyboard Focused <AX element pid: 34126, elementOrHash.elementID: 4462808576.9>
+            StaticText, 0x108c35610, identifier: 'kb', label: '786 246 1376' <AX element pid: 34126, elementOrHash.elementID: 4441915424.10>
+  Window, 0x108e58e00 <AX element pid: 34126, elementOrHash.elementID: 4462824960.11>
+    Other, 0x108e16490 <AX element pid: 34126, elementOrHash.elementID: 4442046512.13>
+      Other, 0x108e46c40 <AX element pid: 34126, elementOrHash.elementID: 4442079904.15>
+      Other, 0x108e94620 <AX element pid: 34126, elementOrHash.elementID: 4442048848.16>
+  Window, 0x108e76ad0 <AX element pid: 34126, elementOrHash.elementID: 4480418816.12>
+    Other, 0x108d16a80 <AX element pid: 34126, elementOrHash.elementID: 4442911184.14>
+  Window, 0x108d69bd0 <AX element pid: 34126, elementOrHash.elementID: 4463164416.27>
+    Other, 0x108d4f380 <AX element pid: 34126, elementOrHash.elementID: 4440853392.31>
+      Other, 0x108d45970 <AX element pid: 34126, elementOrHash.elementID: 4440756368.33>
+2027-01-02 11:37:49.109 Df TestHost[34126:18c2e] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2027-01-02 11:37:49.114 Df TestHost[34126:18c2e] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x108bddef0, pid: 34126, label: 'TestHost' <App element pid: 34126>
+  Window (Main), 0x108d4f380 <AX element pid: 34126, elementOrHash.elementID: 4443993664.4>
+    Other, 0x108d45970 <AX element pid: 34126, elementOrHash.elementID: 4443006528.5>
+      Other, 0x108d9fd70 <AX element pid: 34126, elementOrHash.elementID: 4441916912.6>
+        Other, 0x108d9fe90 <AX element pid: 34126, elementOrHash.elementID: 4441918016.7>
+          Other, 0x108d6bbb0 <AX element pid: 34126, elementOrHash.elementID: 4442995088.8>
+            TextField, 0x108d6bcd0, identifier: 'field', value: سلام ١٢٣ كيف hello..., Keyboard Focused <AX element pid: 34126, elementOrHash.elementID: 4462808576.9>
+            StaticText, 0x108b95b70, identifier: 'kb', label: '786 246 1376' <AX element pid: 34126, elementOrHash.elementID: 4441915424.10>
+  Window, 0x108b66ee0 <AX element pid: 34126, elementOrHash.elementID: 4462824960.11>
+    Other, 0x108d67370 <AX element pid: 34126, elementOrHash.elementID: 4442046512.13>
+      Other, 0x108d67490 <AX element pid: 34126, elementOrHash.elementID: 4442079904.15>
+      Other, 0x108db0ad0 <AX element pid: 34126, elementOrHash.elementID: 4442048848.16>
+  Window, 0x108db0bf0 <AX element pid: 34126, elementOrHash.elementID: 4480418816.12>
+    Other, 0x108db0d10 <AX element pid: 34126, elementOrHash.elementID: 4442911184.14>
+  Window, 0x108db2720 <AX element pid: 34126, elementOrHash.elementID: 4463164416.27>
+    Other, 0x108b432a0 <AX element pid: 34126, elementOrHash.elementID: 4440853392.31>
+      Other, 0x108b832c0 <AX element pid: 34126, elementOrHash.elementID: 4440756368.33>
+2027-01-02 11:37:50.947 Df runningboardd[11056:198a0] [com.apple.runningboard:ttl] Acquiring assertion targeting [osservice<com.apple.InputUI>:28794] from originator [osservice<com.apple.SpringBoard>:11053] with description <RBSAssertionDescriptor| "com.apple.UIKit.KeyboardManagement.message" ID:11056-11053-1824 target:28794 att
+	<RBSDomainAttribute| domain:"com.apple.UIKit.KeyboardManagement.xpc" name:"Arbiter" sourceEnvironment:"(null)">
+	]>
+2027-01-02 11:37:50.959 Df CatKeyboardExt[28789:1a7cd] [com.apple.PlugInKit:xpc] [u 8981E1A7-B295-41E2-BC85-DD5AFCA4EF8A] [com.almseby.catkeyboard.keyboard(1.0)] host connection from pid 34126 invalidated
+2027-01-02 11:37:50.995 Df runningboardd[11056:198a0] [com.apple.runningboard:ttl] Invalidating assertion 11056-11053-1749 (target:[osservice<com.apple.SpringBoard>:11053](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.UIKit.remote-keyboard)) from originator [osservice<com.apple.SpringBoard>:11053]
+2027-01-02 11:37:51.088 Df runningboardd[11056:198a0] [com.apple.runningboard:connection] Inheritance changeset: <RBSInheritanceChangeSet| gained:{(
+)} lost:{(
+    <RBSInheritance| environment:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.UIKit.remote-keyboard name:com.apple.frontboard.visibility origID:11056-11053-1749 payload 5563247943744446693>
+)}>
