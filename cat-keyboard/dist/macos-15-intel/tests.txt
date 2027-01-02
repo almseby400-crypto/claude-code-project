@@ -1,14 +1,14 @@
 Test Case '-[UITests.UITests test1Bench]' started.
-UITEST DONE 1 failed
+UITEST DONE 0 failed
 UITEST PASS nothing stays after closing 0 of 40 slow to go
-UITEST PASS memory steady 36.0 MB after 10 openings, 36.5 MB after 40
+UITEST PASS memory steady 35.3 MB after 10 openings, 36.1 MB after 40
 UITEST PASS notes between app and keyboard 
-UITEST PASS words for انا ["أنا", "أناس", "آنا"] in 175 ms
-UITEST PASS words for السل ["السلام", "السلطة", "السلطات"] in 0 ms
-UITEST PASS words for hel ["help", "held", "hell"] in 207 ms
+UITEST PASS words for انا ["أنا", "أناس", "آنا"] in 190 ms
+UITEST PASS words for السل ["السلام", "السلطة", "السلطات"] in 16 ms
+UITEST PASS words for hel ["help", "held", "hell"] in 125 ms
 UITEST PASS words for Wor ["Work", "World", "Working"] in 0 ms
 UITEST PASS fast arabic 1 
-UITEST INFO arabic 1: key handling avg 1.13 ms, worst 48.1 ms (char("ا")), longest frame gap 636 ms
+UITEST INFO arabic 1: key handling avg 1.19 ms, worst 45.0 ms (char("ا")), longest frame gap 574 ms
 UITEST PASS overlapping fingers 1 
 UITEST PASS space held or smudged 1 'ا ا ا ا ا ا ا '
 UITEST PASS slow app, no key waits 1 0 questions, worst 2 ms
@@ -17,17 +17,17 @@ UITEST PASS after كيف 1 ["حالك", "الحال"]
 UITEST PASS after صباح 1 ["الخير", "النور"]
 UITEST PASS after ان 1 ["شاء", "الله"]
 UITEST PASS not always the same words 1 ["على", "مع"] ["في", "اللي"]
-UITEST PASS two words while typing 1 ["السلام", "السلطة"] ["السلام", "السلطة"]
+UITEST PASS two words while typing 1 ["السلام", "السلطة"] ["ذنب", "ذنبي"]
 UITEST PASS two words even for nonsense 1 ["نبيل", "نبدأ"]
 UITEST PASS marking text leaves the words 1 ["حالك", "الحال"]
 UITEST PASS taps iOS takes away 1 ' ا '
 UITEST PASS a swipe away types nothing 1 ''
 UITEST PASS space slides cursor 1 -6
 UITEST PASS english 1 Hello world i am here
-UITEST INFO english 1: key handling avg 3.12 ms, worst 54.5 ms (language), longest frame gap 5513 ms
+UITEST INFO english 1: key handling avg 2.19 ms, worst 57.1 ms (language), longest frame gap 24647 ms
 UITEST PASS shift 1 Hello world i am hereK
 UITEST PASS back to arabic 1 
-UITEST FAIL delete repeats 1 22 to 20
+UITEST PASS delete repeats 1 22 to 14
 UITEST PASS long press gives the other letters 1 أ
 UITEST PASS busy phone, short tap 1 ا
 UITEST PASS busy phone, two fingers 1 يو
@@ -54,17 +54,17 @@ UITEST PASS words clear of the cat 1.0 1 2 of 2 on his left [137, 137]
 UITEST PASS words clear of the cat 1.0 2 2 of 2 on his left [114, 114]
 UITEST PASS choices open 1 
 UITEST PASS choices close 1 
-UITEST PASS cat 0 rests after 4 s 1 idle15 then sleep1
+UITEST PASS cat 0 rests after 4 s 1 idle5 then sleep1
 UITEST PASS no z when awake 0 1 
 UITEST PASS cat 0 back to typing 1 key16
-UITEST PASS cat 1 rests after 4 s 1 idle15 then knit3
+UITEST PASS cat 1 rests after 4 s 1 idle2 then knit3
 UITEST PASS no z when awake 1 1 
 UITEST PASS cat 1 back to typing 1 key16
 UITEST PASS fast arabic 2 
-UITEST INFO arabic 2: key handling avg 1.12 ms, worst 29.9 ms (char("ل")), longest frame gap 266 ms
+UITEST INFO arabic 2: key handling avg 1.36 ms, worst 25.0 ms (char("ل")), longest frame gap 1433 ms
 UITEST PASS overlapping fingers 2 
 UITEST PASS space held or smudged 2 'ا ا ا ا ا ا ا '
-UITEST PASS slow app, no key waits 2 0 questions, worst 3 ms
+UITEST PASS slow app, no key waits 2 0 questions, worst 14 ms
 UITEST PASS space is there at once 2 'ا '
 UITEST PASS after كيف 2 ["حالك", "الحال"]
 UITEST PASS after صباح 2 ["الخير", "النور"]
@@ -77,10 +77,10 @@ UITEST PASS taps iOS takes away 2 ' ا '
 UITEST PASS a swipe away types nothing 2 ''
 UITEST PASS space slides cursor 2 -6
 UITEST PASS english 2 Hello world i am here
-UITEST INFO english 2: key handling avg 2.28 ms, worst 50.7 ms (language), longest frame gap 103 ms
+UITEST INFO english 2: key handling avg 2.71 ms, worst 53.9 ms (language), longest frame gap 333 ms
 UITEST PASS shift 2 Hello world i am hereK
 UITEST PASS back to arabic 2 
-UITEST PASS delete repeats 2 22 to 15
+UITEST PASS delete repeats 2 22 to 14
 UITEST PASS long press gives the other letters 2 أ
 UITEST PASS busy phone, short tap 2 ا
 UITEST PASS busy phone, two fingers 2 يو
@@ -107,14 +107,14 @@ UITEST PASS words clear of the cat 1.0 1 2 of 2 on his left [137, 137]
 UITEST PASS words clear of the cat 1.0 2 2 of 2 on his left [114, 114]
 UITEST PASS choices open 2 
 UITEST PASS choices close 2 
-UITEST PASS cat 0 rests after 4 s 2 idle11 then sleep1
+UITEST PASS cat 0 rests after 4 s 2 idle13 then sleep1
 UITEST PASS no z when awake 0 2 
 UITEST PASS cat 0 back to typing 2 key16
-UITEST PASS cat 1 rests after 4 s 2 idle14 then knit3
+UITEST PASS cat 1 rests after 4 s 2 idle11 then knit3
 UITEST PASS no z when awake 1 2 
 UITEST PASS cat 1 back to typing 2 key16
 UITEST PASS fast arabic 3 
-UITEST INFO arabic 3: key handling avg 1.05 ms, worst 26.2 ms (space), longest frame gap 314 ms
+UITEST INFO arabic 3: key handling avg 1.01 ms, worst 10.9 ms (space), longest frame gap 469 ms
 UITEST PASS overlapping fingers 3 
 UITEST PASS space held or smudged 3 'ا ا ا ا ا ا ا '
 UITEST PASS slow app, no key waits 3 0 questions, worst 3 ms
@@ -130,7 +130,7 @@ UITEST PASS taps iOS takes away 3 ' ا '
 UITEST PASS a swipe away types nothing 3 ''
 UITEST PASS space slides cursor 3 -6
 UITEST PASS english 3 Hello world i am here
-UITEST INFO english 3: key handling avg 2.10 ms, worst 55.4 ms (language), longest frame gap 751 ms
+UITEST INFO english 3: key handling avg 2.42 ms, worst 50.5 ms (language), longest frame gap 367 ms
 UITEST PASS shift 3 Hello world i am hereK
 UITEST PASS back to arabic 3 
 UITEST PASS delete repeats 3 22 to 13
@@ -160,26 +160,25 @@ UITEST PASS words clear of the cat 1.0 1 2 of 2 on his left [137, 137]
 UITEST PASS words clear of the cat 1.0 2 2 of 2 on his left [114, 114]
 UITEST PASS choices open 3 
 UITEST PASS choices close 3 
-UITEST PASS cat 0 rests after 4 s 3 idle12 then sleep2
+UITEST PASS cat 0 rests after 4 s 3 idle11 then sleep1
 UITEST PASS no z when awake 0 3 
 UITEST PASS cat 0 back to typing 3 key16
-UITEST PASS cat 1 rests after 4 s 3 idle7 then knit2
+UITEST PASS cat 1 rests after 4 s 3 idle6 then knit4
 UITEST PASS no z when awake 1 3 
 UITEST PASS cat 1 back to typing 3 key16
-/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:43: error: -[UITests.UITests test1Bench] : XCTAssertTrue failed - bench
-Test Case '-[UITests.UITests test1Bench]' failed (269.249 seconds).
+Test Case '-[UITests.UITests test1Bench]' passed (413.159 seconds).
 Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' started.
 UITEST no answer from the keyboard at first
 /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:32: error: -[UITests.UITests test3TypingOnTheRealKeyboard] : XCTAssertTrue failed - choices reach the keyboard
-UITEST arabic 1: 'سلام كيف حالك ' in 31.045204043388367 s
+UITEST arabic 1: 'سلام كيف حالك ' in 27.25790297985077 s
 UITEST english 1: 'سلام كيف حالك hello world '
-UITEST arabic 2: 'سلام كيف حالك hello world سلام كيف حالك ' in 26.95644700527191 s
+UITEST arabic 2: 'سلام كيف حالك hello world سلام كيف حالك ' in 21.202639937400818 s
 UITEST english 2: 'سلام كيف حالك hello world سلام كيف حالك hello world '
-UITEST arabic 3: 'سلام كيف حالك hello world سلام كيف حالك hello world سلام كيف حالك ' in 27.320977926254272 s
+UITEST arabic 3: 'سلام كيف حالك hello world سلام كيف حالك hello world سلام كيف حالك ' in 26.608273029327393 s
 UITEST english 3: 'سلام كيف حالك hello world سلام كيف حالك hello world سلام كيف حالك hello world '
 UITEST emoji typed:  🐵
-Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' failed (279.726 seconds).
-	 Executed 2 tests, with 2 failures (0 unexpected) in 548.975 (548.985) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 548.975 (548.988) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 548.975 (548.993) seconds
+Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' failed (253.733 seconds).
+	 Executed 2 tests, with 1 failure (0 unexpected) in 666.892 (666.899) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 666.892 (666.901) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 666.892 (666.903) seconds
 ** TEST FAILED **
