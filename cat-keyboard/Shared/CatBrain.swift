@@ -42,7 +42,7 @@ final class CatBrain {
         }
         return Path(x: x, y: y, toX: min(0.95, max(0.06, 0.5 + (x - 0.5) * 1.7)), toY: 0.47 - 0.31 * min(1, abs(x - 0.5) / 0.3), turn: (x - 0.5) * 0.6)
     }
-    private struct Clip { var name: String, frames: Int, fps: Double, from: Double }
+    private struct Clip { var name: String, frames: Int, fps: Double, from: Double, order: [String] = [] }
 
     private(set) var kind = min(1, max(0, UserDefaults.standard.integer(forKey: "cat")))
     private let cache = NSCache<NSString, UIImage>()
@@ -67,19 +67,46 @@ final class CatBrain {
 
     // MARK: what happens to it
     private func play(_ n: String, _ frames: Int, _ fps: Double = 6.5) { clip = Clip(name: n, frames: frames, fps: fps, from: CACurrentMediaTime()) }
+    /// The switch "his temper scrambles the typing". On: he loses his temper much sooner, and the second time right after the first is a rage.
+    /// Off: only the plain anger at very fast typing, which never touches the text.
+    var wild = !UserDefaults.standard.bool(forKey: "calm") { didSet { if wild != oldValue { hits = []; madAt = 0 } } }
+    /// Told when a rage starts: 0 Murhaf beats the keyboard, 1 Tota throws her yarn.
+    var onRage: ((Int) -> Void)?
+    private var madAt = 0.0, rageUntil = 0.0, calmUntil = 0.0
+    var raging: Bool { CACurrentMediaTime() < rageUntil }
+    private static let slam = [0, 1, 2, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 2, 2, 3, 4, 4, 5, 5], toss = [0, 0, 1, 2, 3, 3, 2, 3, 3, 4, 5, 6, 6, 6]
+    /// Seconds after the start of a rage: when his paws land, and when the yarn leaves her paw.
+    static let blows = slam.indices.filter { slam[$0] == 4 && slam[$0 - 1] == 3 }.map { Double($0) / 11 }, release = 10.0 / 9
+    private func anger(_ t: Double) {
+        if raging { return }
+        guard wild else {
+            hits.append(t); hits.removeAll { t - $0 > 1 }
+            if hits.count > 10 { hits = []; play("mad", 10, 4.5) }
+            return
+        }
+        guard key != 34, t > calmUntil else { return }      // wiping the mess away does not anger him again
+        if madAt > 0, t - madAt > 9 { madAt = 0; hits = [] }
+        hits.append(t)
+        if madAt == 0 { hits.removeAll { t - $0 > 2 }; if hits.count >= 8 { hits = []; madAt = t; play("mad", 10, 4.5) } }
+        else { hits.removeAll { t - $0 > 3 }; if hits.count >= 6, t - madAt > 0.9 { rage(t) } }
+    }
+    private func rage(_ t: Double) {
+        hits = []; madAt = 0
+        let after = (0..<20).map { "mad\($0 / 2)" }, fps = kind == 0 ? 11.0 : 9, order = kind == 0 ? CatBrain.slam.map { "slam\($0)" } + after : CatBrain.toss.map { "throw\($0)" } + after
+        clip = Clip(name: "rage", frames: order.count, fps: fps, from: t, order: order); rageUntil = t + (kind == 0 ? 2.4 : 4); calmUntil = rageUntil + 4; onRage?(kind)
+    }
     private func wake() {
         last = CACurrentMediaTime()
         if restFrom > 0 { restFrom = 0; if kind == 0 { play("wake", 8, 8) } }
     }
-    func setKind(_ k: Int) { let n = min(1, max(0, k)); if n != kind { kind = n; forgetPictures() }; restFrom = 0; clip = nil; last = CACurrentMediaTime() }
+    func setKind(_ k: Int) { let n = min(1, max(0, k)); if n != kind { kind = n; forgetPictures() }; restFrom = 0; clip = nil; hits = []; madAt = 0; rageUntil = 0; last = CACurrentMediaTime() }
     /// The keyboard has just come up.
     func greet() { restFrom = 0; last = CACurrentMediaTime(); play(["stretch", "yawn", "groom"].randomElement()!, 12, 5) }
 
     func press(slot: Int, label: String) {
-        wake(); if clip?.name != "mad" { clip = nil }; let t = CACurrentMediaTime()
+        wake(); if clip?.name != "mad" && clip?.name != "rage" { clip = nil }; let t = CACurrentMediaTime()
         key = min(35, max(0, slot)); keyUntil = t + 0.17
-        hits.append(t); hits.removeAll { t - $0 > 1 }
-        if hits.count > 10 { hits = []; play("mad", 10, 4.5) }
+        anger(t)
         guard !label.isEmpty else { return }
         let p = Pop(text: label, path: CatBrain.path(key), born: t)
         if let f = onPop { f(p.text, p.path); return }
@@ -88,15 +115,16 @@ final class CatBrain {
     func finger(_ cell: Int) { wake(); mouse = min(14, max(0, cell)); mouseUntil = CACurrentMediaTime() + 0.8 }
     /// Stroke, or a tap away from the nose.
     func pet() {
+        if raging { return }
         let busy = clip?.name == "happy" || clip?.name == "knead"; wake()
         if !busy { strokes += 1; if strokes % 4 == 0 { play("knead", 12, 5) } else { play("happy", 10, 5) } }
     }
-    func boop() { wake(); play("boop", 8, 5) }
+    func boop() { if raging { return }; wake(); play("boop", 8, 5) }
 
     // MARK: choosing the picture
     private func pick() -> String {
-        if let c = clip, c.name != "mad" || now >= keyUntil {
-            let k = Int((now - c.from) * c.fps); if k < c.frames { return "\(c.name)\(max(0, k))" }; clip = nil
+        if let c = clip, now >= keyUntil || (c.name == "rage" ? now < rageUntil : c.name != "mad") {
+            let k = Int((now - c.from) * c.fps); if k >= 0, k < c.order.count { return c.order[k] }; if k < c.frames, c.order.isEmpty { return "\(c.name)\(max(0, k))" }; clip = nil
         }
         if now < keyUntil { return "key\(key)" }
         if now < mouseUntil { return "mouse\(mouse)" }

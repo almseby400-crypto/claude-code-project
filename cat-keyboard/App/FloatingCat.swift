@@ -13,7 +13,7 @@ final class FloatingCat: NSObject, ObservableObject, AVPictureInPictureControlle
     var kind: Int { get { settings.cat } set { settings.cat = newValue } }
     private func apply() {
         if brain.kind != settings.cat { brain.setKind(settings.cat) }
-        brain.board = settings.color
+        brain.board = settings.color; brain.wild = settings.wild
         pip?.canStartPictureInPictureAutomaticallyFromInline = settings.style == .floating
         if settings.style == .small, let p = pip, p.isPictureInPictureActive { p.stopPictureInPicture() }
     }

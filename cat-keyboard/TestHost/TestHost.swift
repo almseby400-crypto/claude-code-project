@@ -50,11 +50,12 @@ final class BenchController: UIViewController, BoardDelegate {
         UserDefaults.standard.set(true, forKey: "arabic"); UserDefaults.standard.removeObject(forKey: "catX"); UserDefaults.standard.removeObject(forKey: "catY")
         b.delegate = self; view.addSubview(b); size(2, cat: 0); b.mini.start()
         link = CADisplayLink(target: self, selector: #selector(tick)); link?.add(to: .main, forMode: .common)
-        Task { @MainActor in await run() }
+        Task { @MainActor in if CommandLine.arguments.contains("-rage") { await rage() } else { await run() } }
     }
     @objc private func tick() { let n = CACurrentMediaTime(); if lastTick > 0 { gap = max(gap, n - lastTick) }; lastTick = n }
+    private var wild = false
     private func size(_ n: Int, cat: Int) {
-        let s = Settings(cat: cat, color: cat, size: n); b.use(s); let h = BoardView.height(width: view.bounds.width, s)
+        let s = Settings(cat: cat, color: cat, size: n, wild: wild); b.use(s); let h = BoardView.height(width: view.bounds.width, s)
         b.frame = CGRect(x: 0, y: view.bounds.height - 40 - h, width: view.bounds.width, height: h); b.layoutIfNeeded()
     }
     private func wait(_ s: Double) async { try? await Task.sleep(nanoseconds: UInt64(s * 1e9)) }
@@ -86,10 +87,28 @@ final class BenchController: UIViewController, BoardDelegate {
         }
         await wait(1); check("nothing stays after closing", left < 3 && old == nil, "\(left) of 40 slow to go"); check("memory steady", megabytes() - start < 8, String(format: "%.1f MB after 10 openings, %.1f MB after 40", start, megabytes()))
     }
+    /// Types until he rages, photographs it, and looks at what happened to the text.
+    @MainActor private func rage() async {
+        await wait(3); var shots: [UIImage] = []
+        func snap() { shots.append(UIGraphicsImageRenderer(bounds: b.bounds).image { _ in b.drawHierarchy(in: b.bounds, afterScreenUpdates: false) }) }
+        func type(_ n: Int) async { for c in "السلام عليكم كيف حالك اليوم انا بخير ".prefix(n) { await press(kind(c)); await wait(0.07) } }
+        for (cat, name) in [(0, "murhaf"), (1, "tota")] {
+            wild = true; size(2, cat: cat); reset(); await type(9); await wait(0.1); check("\(name) angry first", b.mini.brain.shown.hasPrefix("mad") && !b.mini.brain.raging, b.mini.brain.shown); await wait(0.9)
+            await type(6); check("\(name) rages the second time", b.mini.brain.raging); let mine = text, t0 = CACurrentMediaTime()
+            for at in cat == 0 ? [0.2, 0.35, 0.5, 0.6, 0.95, 1.1, 1.4, 1.9, 2.1] : [0.3, 0.8, 1.05, 1.25, 1.55, 2.0, 2.6, 3.1, 3.6] { let w = at - (CACurrentMediaTime() - t0); if w > 0 { await wait(w) }; snap() }
+            await wait(2.5); check("\(name) leaves letters, mine stay", text.hasPrefix(mine) && (4...30).contains(text.count - mine.count), "'\(mine)' then '\(text.dropFirst(mine.count))'")
+            let now = text; await wait(1); check("\(name) stops by himself", text == now); for _ in 0..<25 { await press(.delete); await wait(0.03) }; check("\(name) deleting does not anger", !b.mini.brain.raging && !b.mini.brain.shown.hasPrefix("mad"), b.mini.brain.shown)
+            await wait(5); wild = false; size(2, cat: cat); reset(); await type(30); await wait(4); check("\(name) switched off", text == String("السلام عليكم كيف حالك اليوم انا بخير ".prefix(30)), text)
+        }
+        b.use(Settings(wild: true)); b.open(for: .emailAddress); reset(); for c in "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" { await press(kind(c)); await wait(0.05) }; await wait(1); check("never in an e-mail field", !b.mini.brain.raging && text.lowercased() == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", text)
+        out.text = (["DONE \(bad) failed"] + lines).joined(separator: "\n")
+        let w = view.bounds.width / 3 - 4, h = w * b.bounds.height / b.bounds.width; b.removeFromSuperview(); out.frame.size.height = 150
+        for (i, s) in shots.enumerated() { let v = UIImageView(image: s); v.frame = CGRect(x: 4 + CGFloat(i % 3) * (w + 2), y: 214 + CGFloat(i / 3) * (h + 2), width: w, height: h); view.addSubview(v) }
+    }
     @MainActor private func run() async {
         await wait(3); await openAndClose()
         var right = true
-        for c in Settings.codes { let t = Note.tag(c, c + 3) + "مرحبا hello", m = "ab" + Note.message(c); if Note.tag(in: t).map({ $0 & 127 }) != c || Note.clean(t) != "مرحبا hello" || Note.message(in: m) != c || Note.clean(m) != "ab" { right = false } }
+        for c in Settings.codes { let t = Note.tag(c, c + 3) + "مرحبا hello", m = "ab" + Note.message(c); if Note.tag(in: t).map({ $0 & 255 }) != c || Note.clean(t) != "مرحبا hello" || Note.message(in: m) != c || Note.clean(m) != "ab" { right = false } }
         check("notes between app and keyboard", right && Note.tag(in: "hello") == nil)
         for (t, ar, w) in [("انا", true, "أنا"), ("السل", true, "السلام"), ("hel", false, "help"), ("Wor", false, "Work")] {
             let t0 = CACurrentMediaTime(), l = Words.starting(with: t, arabic: ar); check("words for \(t)", l.contains(w), "\(l) in \(Int((CACurrentMediaTime() - t0) * 1000)) ms")

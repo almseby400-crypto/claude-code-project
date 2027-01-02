@@ -37,6 +37,8 @@ struct HomeScreen: View {
                 }
                 }
                 Group {
+                Toggle(isOn: $cat.settings.wild) { Text("عصبيته تلخبط الكتابة").font(.headline) }.tint(hot).accessibilityIdentifier("wild")
+                Text("اكتب بسرعة يعصب، وإذا عصب مرتين ورا بعض مرهف يضرب الكيبورد وتوته ترمي الصوف، وتنكتب حروف ملخبطة وسط كلامك. طفّه وقت الجد.").font(.subheadline)
                 title("لون كيبورد القط")
                 HStack(spacing: 0) {
                     ForEach(Theme.all.indices, id: \.self) { i in

@@ -58,8 +58,8 @@ final class KeyboardViewController: UIInputViewController, BoardDelegate {
     private func sync() {
         guard let b = board, let n = Note.tag(in: textDocumentProxy.documentContextBeforeInput ?? "") else { return }
         let d = UserDefaults.standard
-        if d.object(forKey: "seen") as? Int != n { d.set(n, forKey: "seen"); let s = Settings(code: n & 127); s.save(); b.use(s); fitHeight() }
-        let mine = Settings.load().code, now = n << 7 | mine
+        if d.object(forKey: "seen") as? Int != n { d.set(n, forKey: "seen"); let s = Settings(code: n & 255); s.save(); b.use(s); fitHeight() }
+        let mine = Settings.load().code, now = n << 8 | mine
         if now != answered { answered = now; DispatchQueue.main.async { [weak self] in self?.textDocumentProxy.insertText(Note.message(mine)) } }
     }
     private func refresh() { board?.setDark(textDocumentProxy.keyboardAppearance == .dark || traitCollection.userInterfaceStyle == .dark) }

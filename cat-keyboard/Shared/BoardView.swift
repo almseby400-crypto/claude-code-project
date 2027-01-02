@@ -100,6 +100,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         isMultipleTouchEnabled = true; backgroundColor = .clear; semanticContentAttribute = .forceLeftToRight
         bar.choose = { [weak self] w in self?.complete(w) }; addSubview(bar); addSubview(mini); mini.dragging = { [weak self] in self?.placeWords(moving: true) }; mini.moved = { [weak self] in self?.setNeedsLayout() }; mini.held = { [weak self] in self?.showPanel() }
         mini.swapped = { [weak self] in guard let self = self else { return }; var s = self.settings; s.cat = 1 - s.cat; self.choose(s) }
+        mini.brain.onRage = { [weak self] k in self?.rage(k) }
         bubble.isHidden = true; bubble.isUserInteractionEnabled = false; bubble.layer.cornerRadius = 11; bubble.layer.cornerCurve = .continuous
         bubble.layer.shadowOpacity = 0.3; bubble.layer.shadowRadius = 5; bubble.layer.shadowOffset = CGSize(width: 0, height: 2)
         rebuild()
@@ -108,9 +109,11 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
 
     func use(_ s: Settings) {
         settings = s; if mini.brain.kind != s.cat { mini.brain.setKind(s.cat) }
-        mini.brain.board = s.color; mini.isHidden = s.style != .small; mini.size = catSize; paint(); setNeedsLayout()
+        mini.brain.wild = s.wild && !quiet; mini.brain.board = s.color; mini.isHidden = s.style != .small; mini.size = catSize; paint(); setNeedsLayout()
     }
 
+    /// E-mail, web addresses and numbers are never scrambled.
+    private var quiet = false { didSet { mini.brain.wild = settings.wild && !quiet } }
     private func choose(_ s: Settings) { use(s); changed?(s) }
     private func showPanel() {
         guard panel == nil else { return }
@@ -122,7 +125,7 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
     /// A new text field: e-mail and web addresses start in English, number fields with the numbers. The user's own language choice stays as it was.
     func open(for type: UIKeyboardType) {
         let saved = UserDefaults.standard.object(forKey: "arabic") as? Bool ?? true, latin: [UIKeyboardType] = [.emailAddress, .URL, .asciiCapable, .twitter], digits: [UIKeyboardType] = [.numberPad, .decimalPad, .phonePad, .numbersAndPunctuation, .asciiCapableNumberPad]
-        arabic = saved && !latin.contains(type); page = digits.contains(type) ? .numbers : .letters; shift = 0; panel?.removeFromSuperview(); panel = nil
+        quiet = latin.contains(type) || digits.contains(type); arabic = saved && !latin.contains(type); page = digits.contains(type) ? .numbers : .letters; shift = 0; panel?.removeFromSuperview(); panel = nil
         rebuild(); reread()
     }
 
@@ -427,6 +430,96 @@ final class BoardView: UIView, UICollectionViewDataSource, UICollectionViewDeleg
         let b = before, t = b.trimmingCharacters(in: .whitespaces)
         let want = t.isEmpty || b.hasSuffix("\n") || (b.hasSuffix(" ") && (t.last.map { ".?!".contains($0) } ?? false)) ? 1 : 0
         if want != shift { shift = want; byHand = false; showCase() }
+    }
+
+    // MARK: a rage
+    /// What he does to the text is real: the letters land at the cursor and stay. What was there before is never touched.
+    private var turn = 0, yarn: CGImage?
+    private func later(_ s: Double, _ n: Int, _ f: @escaping (BoardView) -> Void) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + s) { [weak self] in if let b = self, b.turn == n, b.window != nil { f(b) } }
+    }
+    private func rage(_ cat: Int) {
+        guard window != nil, panel == nil else { return }
+        turn += 1; let n = turn
+        if cat == 0 {
+            for s in CatBrain.blows { later(s, n) { $0.blow() } }
+            later((CatBrain.blows.last ?? 0) + 0.4, n) { $0.refreshSuggestions(); $0.autoShift() }
+        } else {
+            if yarn == nil { DispatchQueue.global(qos: .userInitiated).async { let i = Pictures.get("yarn").flatMap { UIImage(data: $0) }?.cgImage; DispatchQueue.main.async { [weak self] in self?.yarn = i } } }
+            later(CatBrain.release, n) { $0.toss(n) }
+        }
+    }
+    private func targets() -> [KeyCap] { caps.flatMap { $0 }.filter { if case .char(let s) = $0.key.kind { return page != .letters || (s != "ـ" && s.first?.isLetter == true) }; return false } }
+    private func strike(_ c: KeyCap?) {
+        guard let c = c, case .char(let s) = c.key.kind else { put(String((arabic ? "هخعتثقصغ" : "asdfjkl").randomElement()!)); return }
+        put(s); c.backgroundColor = UIColor(white: dark ? 1 : 0.5, alpha: 0.5)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.14) { [weak self, weak c] in if let c = c { self?.color(c, on: false) } }
+    }
+    /// Both paws come down: four letters, and every key jumps.
+    private func blow() {
+        let keys = targets(), W = bounds.width
+        for side in [0.3, 0.7] as [CGFloat] {
+            let x = W * (side + .random(in: -0.1...0.1)), y = keys.randomElement()?.center.y ?? 0
+            let near = keys.sorted { hypot($0.center.x - x, $0.center.y - y) < hypot($1.center.x - x, $1.center.y - y) }.prefix(5).shuffled()
+            if near.isEmpty { strike(nil); strike(nil) } else { near.prefix(2).forEach { strike($0) } }
+        }
+        for c in caps.flatMap({ $0 }) {
+            let up = CAKeyframeAnimation(keyPath: "transform.translation.y"); up.values = [0, -CGFloat.random(in: 5...15), 3, 0]; up.keyTimes = [0, 0.35, 0.8, 1]
+            let tilt = CAKeyframeAnimation(keyPath: "transform.rotation.z"); tilt.values = [0, CGFloat.random(in: -0.16...0.16), 0]
+            let all = CAAnimationGroup(); all.animations = [up, tilt]; all.duration = 0.34; c.layer.add(all, forKey: "jump")
+        }
+    }
+    /// The ball of yarn flies from her paw, rolls along the rows and off the edge, types what it rolls over and leaves its thread behind.
+    private func toss(_ n: Int) {
+        let keys = targets(), W = bounds.width, tall = keys.first?.bounds.height ?? 42, r = tall * 0.62
+        var ys: [CGFloat] = Array(Set(keys.map { $0.center.y.rounded() })).sorted().suffix(3)
+        if ys.isEmpty { ys = [0.45, 0.65, 0.85].map { bounds.height * $0 } }
+        let f = mini.frame, from = mini.isHidden ? CGPoint(x: W * 0.2, y: 0) : CGPoint(x: f.minX + f.width * 0.37, y: f.minY + f.height * 0.5)
+        let right = from.x < W / 2, near = right ? W * 0.13 : W * 0.87, far = W - near
+        var way = [CGPoint(x: near, y: ys[0])], sign: CGFloat = right ? 1 : -1, x = near
+        for (i, y) in ys.enumerated() {
+            x = x == near ? far : near; way.append(CGPoint(x: x, y: y))
+            if i + 1 < ys.count {      // round the end and back along the next row
+                let h = (ys[i + 1] - y) / 2
+                for k in 1...5 { let a = CGFloat(k) / 6 * .pi; way.append(CGPoint(x: x + sign * sin(a) * h, y: y + h - cos(a) * h)) }
+                way.append(CGPoint(x: x, y: ys[i + 1])); sign = -sign
+            }
+        }
+        way.append(CGPoint(x: x + sign * (near < W / 2 ? near : W - near) + sign * r * 1.6, y: ys[ys.count - 1]))
+        var far2: [CGFloat] = [0]; for i in 1..<way.count { far2.append(far2[i - 1] + hypot(way[i].x - way[i - 1].x, way[i].y - way[i - 1].y)) }
+        let length = far2[far2.count - 1]
+        func place(_ d: CGFloat) -> CGPoint {
+            let i = max(1, far2.firstIndex { $0 >= d } ?? far2.count - 1), a = way[i - 1], b = way[i], k = min(1, max(0, (d - far2[i - 1]) / max(0.01, far2[i] - far2[i - 1])))
+            return CGPoint(x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k)
+        }
+        let ball = CALayer(), thread = CAShapeLayer(), line = UIBezierPath(); line.move(to: from)
+        ball.bounds = CGRect(x: 0, y: 0, width: 2 * r, height: 2 * r); ball.contents = yarn; ball.position = from; ball.zPosition = 51
+        if yarn == nil { ball.backgroundColor = UIColor(hex: 0xe8364f).cgColor; ball.cornerRadius = r }
+        ball.shadowOpacity = 0.35; ball.shadowRadius = 4; ball.shadowOffset = CGSize(width: 0, height: 4); ball.shadowPath = CGPath(ellipseIn: ball.bounds.insetBy(dx: 2, dy: 2), transform: nil)
+        thread.strokeColor = UIColor(hex: 0xe8364f).cgColor; thread.fillColor = nil; thread.lineWidth = max(3, r * 0.13); thread.lineCap = .round; thread.lineJoin = .round; thread.zPosition = 50
+        thread.shadowOpacity = 0.25; thread.shadowRadius = 1; thread.shadowOffset = CGSize(width: 0, height: 1)
+        layer.addSublayer(thread); layer.addSublayer(ball)
+        let t0 = CACurrentMediaTime(), air = 0.38, roll = 2.3; var last: KeyCap?, hit = 0.0, typed = 0
+        let timer = Timer(timeInterval: 1.0 / 30, repeats: true) { [weak self] tm in
+            let t = CACurrentMediaTime() - t0
+            guard let self = self, self.window != nil, self.turn == n, t < air + roll else {
+                tm.invalidate(); ball.removeFromSuperlayer()
+                CATransaction.begin(); CATransaction.setAnimationDuration(0.7); CATransaction.setCompletionBlock { thread.removeFromSuperlayer() }; thread.opacity = 0; CATransaction.commit()
+                self?.refreshSuggestions(); self?.autoShift(); return
+            }
+            CATransaction.begin(); CATransaction.setDisableActions(true)
+            if t < air {
+                let k = CGFloat(t / air), to = way[0], s = 0.35 + 0.65 * k
+                ball.position = CGPoint(x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k - sin(k * .pi) * 34); ball.transform = CATransform3DRotate(CATransform3DMakeScale(s, s, 1), k * 5, 0, 0, 1); line.addLine(to: ball.position)
+            } else {
+                let d = CGFloat((t - air) / roll) * length, p = place(d); ball.position = p; ball.transform = CATransform3DMakeRotation(5 + d / r, 0, 0, 1)
+                line.addLine(to: CGPoint(x: p.x, y: p.y + sin(d / 17) * r * 0.2))
+                let under = keys.first { $0.frame.insetBy(dx: -3, dy: -7).contains(p) }
+                if t - hit > 0.12, typed < 16, p.x > 0, p.x < W, keys.isEmpty || (under != nil && under !== last) { last = under; hit = t; typed += 1; self.strike(under) }
+            }
+            thread.path = line.cgPath; CATransaction.commit()
+        }
+        RunLoop.main.add(timer, forMode: .common)
     }
 
     // MARK: letter bubble and long-press choices

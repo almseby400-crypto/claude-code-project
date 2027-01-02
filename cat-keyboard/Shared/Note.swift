@@ -14,10 +14,10 @@ enum Note {
         return n
     }
     /// From the app: the choices, and a number that goes up with every change.
-    static func tag(_ code: Int, _ turn: Int) -> String { String(start) + bits(code & 127 | (turn & 255) << 7, 15) + String(end) }
-    static func tag(in t: String) -> Int? { find(t, start, 15) }
+    static func tag(_ code: Int, _ turn: Int) -> String { String(start) + bits(code & 255 | (turn & 255) << 8, 16) + String(end) }
+    static func tag(in t: String) -> Int? { find(t, start, 16) }
     /// From the keyboard: what it is set to now.
-    static func message(_ code: Int) -> String { String(answer) + bits(code, 7) + String(end) }
-    static func message(in t: String) -> Int? { find(t, answer, 7) }
+    static func message(_ code: Int) -> String { String(answer) + bits(code, 8) + String(end) }
+    static func message(in t: String) -> Int? { find(t, answer, 8) }
     static func clean(_ t: String) -> String { var s = String.UnicodeScalarView(); for c in t.unicodeScalars where !(0x2060...0x2064).contains(c.value) { s.append(c) }; return String(s) }
 }

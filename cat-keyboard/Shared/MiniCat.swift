@@ -117,7 +117,7 @@ final class MiniCat: UIView {
 final class CatPanel: UIView {
     private let change: (Settings) -> Void, close: () -> Void
     private var now: Settings, dots: [UIButton] = []
-    private let who = UISegmentedControl(items: CatBrain.names), size = UISegmentedControl(items: ["صغير", "وسط", "كبير"]), rows = UIStackView()
+    private let who = UISegmentedControl(items: CatBrain.names), size = UISegmentedControl(items: ["صغير", "وسط", "كبير"]), rows = UIStackView(), temper = UISwitch()
     init(_ s: Settings, dark: Bool, change: @escaping (Settings) -> Void, close: @escaping () -> Void) {
         now = s; self.change = change; self.close = close; super.init(frame: .zero)
         overrideUserInterfaceStyle = dark ? .dark : .light
@@ -130,12 +130,16 @@ final class CatPanel: UIView {
             b.addTarget(self, action: #selector(paint(_:)), for: .touchUpInside); colors.addArrangedSubview(b); dots.append(b)
         }
         let done = UIButton(type: .system); done.setTitle("تم", for: .normal); done.titleLabel?.font = .systemFont(ofSize: 18, weight: .semibold); done.addTarget(self, action: #selector(finish), for: .touchUpInside)
-        rows.axis = .vertical; rows.distribution = .equalSpacing; [who, size, colors, done].forEach(rows.addArrangedSubview); addSubview(rows); mark()
+        rows.axis = .vertical; rows.distribution = .equalSpacing; 
+        let say = UILabel(); say.text = "عصبيته تلخبط الكتابة"; say.font = .systemFont(ofSize: 16); say.textColor = .label; say.textAlignment = .right; say.adjustsFontSizeToFitWidth = true
+        temper.isOn = s.wild; temper.accessibilityLabel = say.text; temper.addTarget(self, action: #selector(picked), for: .valueChanged)
+        let last = UIStackView(arrangedSubviews: [say, temper, UIView(), done]); last.spacing = 10; last.alignment = .center; last.semanticContentAttribute = .forceRightToLeft
+        [who, size, colors, last].forEach(rows.addArrangedSubview); addSubview(rows); mark()
     }
     required init?(coder: NSCoder) { fatalError() }
     override func layoutSubviews() { super.layoutSubviews(); rows.frame = bounds.insetBy(dx: max(18, (bounds.width - 520) / 2), dy: max(8, (bounds.height - 280) / 2)) }
     private func mark() { for b in dots { b.layer.borderWidth = b.tag == now.color ? 3 : 0 } }
-    @objc private func picked() { now.cat = who.selectedSegmentIndex; now.size = size.selectedSegmentIndex; change(now) }
+    @objc private func picked() { now.cat = who.selectedSegmentIndex; now.size = size.selectedSegmentIndex; now.wild = temper.isOn; change(now) }
     @objc private func paint(_ b: UIButton) { now.color = b.tag; mark(); change(now) }
     @objc private func finish() { close() }
 }

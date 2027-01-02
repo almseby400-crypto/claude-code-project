@@ -43,6 +43,13 @@ final class UITests: XCTestCase {
         XCTAssertTrue(v.hasPrefix("DONE 0 "), "bench"); host.terminate()
     }
 
+    func testRage() {
+        host.launchArguments = ["-bench", "-rage"]; host.launch(); let t = host.textViews["bench"]; XCTAssertTrue(t.waitForExistence(timeout: 30))
+        for _ in 0..<150 { if (t.value as? String ?? "").hasPrefix("DONE") { break }; sleep(1) }; sleep(1); shot("rage")
+        let v = t.value as? String ?? ""; v.split(separator: "\n").forEach { say(String($0)) }; XCTAssertTrue(v.hasPrefix("DONE 0 "), "rage"); host.terminate()
+        app.activate(); sleep(3); let s = app.switches["wild"].firstMatch; for _ in 0..<3 where !s.isHittable { app.swipeUp() }; sleep(1); shot("app-wild"); XCTAssertTrue(s.exists, "the switch")
+    }
+
     func test2SizesReachTheKeyboard() {
         app.launch(); sleep(4); shot("app"); host.launchArguments = []; host.launch(); openField()
         var h: [String: CGFloat] = [:]
