@@ -1,69 +1,69 @@
-    t =   228.99s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (71.5, 772.0)
-    t =   228.99s     Wait for com.almseby.testhost to idle
-    t =   228.99s     Find the Target Application 'com.almseby.testhost'
-    t =   229.17s     Check for interrupting elements affecting "TestHost" Application
-    t =   229.31s     Synthesize event
-    t =   229.33s         Find the Target Application 'com.almseby.testhost'
-    t =   229.44s         Find the Target Application 'com.almseby.testhost'
-    t =   229.69s         Find the Target Application 'com.almseby.testhost'
-    t =   230.10s     Wait for com.almseby.testhost to idle
-    t =   230.13s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (189.3, 772.0)
-    t =   230.13s     Wait for com.almseby.testhost to idle
-    t =   230.20s     Find the Target Application 'com.almseby.testhost'
-    t =   230.35s     Check for interrupting elements affecting "TestHost" Application
-    t =   230.48s     Synthesize event
-    t =   230.51s         Find the Target Application 'com.almseby.testhost'
-    t =   230.69s         Find the Target Application 'com.almseby.testhost'
-    t =   230.87s         Find the Target Application 'com.almseby.testhost'
-    t =   231.33s     Wait for com.almseby.testhost to idle
-    t =   232.16s Added attachment named 'typing'
-    t =   232.16s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (114.7, 772.0)
-    t =   232.16s     Wait for com.almseby.testhost to idle
-    t =   232.17s     Find the Target Application 'com.almseby.testhost'
-    t =   232.28s     Check for interrupting elements affecting "TestHost" Application
-    t =   232.41s     Synthesize event
-    t =   232.44s         Find the Target Application 'com.almseby.testhost'
-    t =   232.57s         Find the Target Application 'com.almseby.testhost'
-    t =   232.81s         Find the Target Application 'com.almseby.testhost'
-    t =   233.24s     Wait for com.almseby.testhost to idle
-    t =   236.24s Added attachment named 'emoji-recent'
-    t =   236.25s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (134.1, 772.0)
-    t =   236.25s     Wait for com.almseby.testhost to idle
-    t =   236.38s     Find the Target Application 'com.almseby.testhost'
-    t =   236.81s     Check for interrupting elements affecting "TestHost" Application
-    t =   237.62s     Synthesize event
-    t =   237.95s         Find the Target Application 'com.almseby.testhost'
-    t =   239.42s         Find the Target Application 'com.almseby.testhost'
-    t =   240.27s         Find the Target Application 'com.almseby.testhost'
-    t =   241.02s     Wait for com.almseby.testhost to idle
-    t =   243.35s Added attachment named 'emoji-animals'
-    t =   243.36s Find the "field" TextField
-    t =   243.79s Tap Target Application 'com.almseby.testhost'[0.00, 0.00] -> (30.0, 610.0)
-    t =   243.79s     Wait for com.almseby.testhost to idle
-    t =   243.82s     Find the Target Application 'com.almseby.testhost'
-    t =   244.22s     Check for interrupting elements affecting "TestHost" Application
-    t =   244.81s     Synthesize event
-    t =   244.84s         Find the Target Application 'com.almseby.testhost'
-    t =   245.20s         Find the Target Application 'com.almseby.testhost'
-    t =   245.91s         Find the Target Application 'com.almseby.testhost'
-    t =   246.81s     Wait for com.almseby.testhost to idle
-    t =   247.84s Find the "field" TextField
-UITEST emoji typed:  🐵
-    t =   248.14s Find the "field" TextField
-    t =   248.54s Tear Down
-Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' failed (253.733 seconds).
-Test Suite 'UITests' failed at 2027-01-02 12:19:54.157.
-	 Executed 2 tests, with 1 failure (0 unexpected) in 666.892 (666.899) seconds
-Test Suite 'UITests.xctest' failed at 2027-01-02 12:19:54.158.
-	 Executed 2 tests, with 1 failure (0 unexpected) in 666.892 (666.901) seconds
-Test Suite 'Selected tests' failed at 2027-01-02 12:19:54.159.
-	 Executed 2 tests, with 1 failure (0 unexpected) in 666.892 (666.903) seconds
-2027-01-02 12:22:17.903 xcodebuild[14279:49449] [MT] IDETestOperationsObserverDebug: 961.791 elapsed -- Testing started completed.
-2027-01-02 12:22:17.904 xcodebuild[14279:49449] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2027-01-02 12:22:17.904 xcodebuild[14279:49449] [MT] IDETestOperationsObserverDebug: 961.791 sec, +961.791 sec -- end
+UITEST PASS murhaf rages the second time 
+UITEST PASS murhaf leaves letters, mine stay 'السلام علالسلام' then 'ذدمىذطهنسثنىبدًى'
+UITEST PASS murhaf stops by himself 
+UITEST PASS murhaf deleting does not anger key34
+UITEST PASS murhaf switched off السلام عليكم كيف حالك اليوم ان
+UITEST FAIL tota angry first key15
+UITEST PASS tota rages the second time 
+UITEST FAIL tota leaves letters, mine stay 'السلام علالسلام' then ''
+UITEST PASS tota stops by himself 
+UITEST PASS tota deleting does not anger key34
+UITEST PASS tota switched off السلام عليكم كيف حالك اليوم ان
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL never in an e-mail field 
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:49: error: -[UITests.UITests testRage] : XCTAssertTrue failed - rage
+    t =    84.82s Terminate com.almseby.testhost:34477
+    t =    85.83s Open com.almseby.catkeyboard
+    t =    85.83s     Activate com.almseby.catkeyboard
+    t =    87.71s         Wait for com.almseby.catkeyboard to idle
+    t =    90.82s Find the "wild" Switch
+    t =    90.89s Find the "wild" Switch
+    t =    91.00s Find the "wild" Switch
+    t =    92.52s Added attachment named 'app-wild'
+    t =    92.53s Checking existence of `"wild" Switch`
+    t =    92.59s Tear Down
+Test Case '-[UITests.UITests testRage]' failed (95.304 seconds).
+Test Suite 'UITests' failed at 2027-01-02 18:49:11.701.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 550.527 (550.535) seconds
+Test Suite 'UITests.xctest' failed at 2027-01-02 18:49:11.703.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 550.527 (550.538) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 18:49:11.704.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 550.527 (550.541) seconds
+2027-01-02 18:51:10.709 xcodebuild[18111:58763] [MT] IDETestOperationsObserverDebug: 728.577 elapsed -- Testing started completed.
+2027-01-02 18:51:10.711 xcodebuild[18111:58763] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 18:51:10.711 xcodebuild[18111:58763] [MT] IDETestOperationsObserverDebug: 728.577 sec, +728.577 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2027.01.02_12-00-46-+0000.xcresult
+	/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/build2/Logs/Test/Test-Tests-2027.01.02_18-37-59-+0000.xcresult
 
 ** TEST FAILED **
 

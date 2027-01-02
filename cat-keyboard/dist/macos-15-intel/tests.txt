@@ -1,33 +1,33 @@
 Test Case '-[UITests.UITests test1Bench]' started.
 UITEST DONE 0 failed
 UITEST PASS nothing stays after closing 0 of 40 slow to go
-UITEST PASS memory steady 35.3 MB after 10 openings, 36.1 MB after 40
+UITEST PASS memory steady 37.4 MB after 10 openings, 37.7 MB after 40
 UITEST PASS notes between app and keyboard 
-UITEST PASS words for انا ["أنا", "أناس", "آنا"] in 190 ms
-UITEST PASS words for السل ["السلام", "السلطة", "السلطات"] in 16 ms
-UITEST PASS words for hel ["help", "held", "hell"] in 125 ms
+UITEST PASS words for انا ["أنا", "أناس", "آنا"] in 245 ms
+UITEST PASS words for السل ["السلام", "السلطة", "السلطات"] in 0 ms
+UITEST PASS words for hel ["help", "held", "hell"] in 186 ms
 UITEST PASS words for Wor ["Work", "World", "Working"] in 0 ms
 UITEST PASS fast arabic 1 
-UITEST INFO arabic 1: key handling avg 1.19 ms, worst 45.0 ms (char("ا")), longest frame gap 574 ms
+UITEST INFO arabic 1: key handling avg 1.98 ms, worst 30.7 ms (char("م")), longest frame gap 565 ms
 UITEST PASS overlapping fingers 1 
 UITEST PASS space held or smudged 1 'ا ا ا ا ا ا ا '
-UITEST PASS slow app, no key waits 1 0 questions, worst 2 ms
+UITEST PASS slow app, no key waits 1 0 questions, worst 45 ms
 UITEST PASS space is there at once 1 'ا '
 UITEST PASS after كيف 1 ["حالك", "الحال"]
 UITEST PASS after صباح 1 ["الخير", "النور"]
 UITEST PASS after ان 1 ["شاء", "الله"]
 UITEST PASS not always the same words 1 ["على", "مع"] ["في", "اللي"]
-UITEST PASS two words while typing 1 ["السلام", "السلطة"] ["ذنب", "ذنبي"]
-UITEST PASS two words even for nonsense 1 ["نبيل", "نبدأ"]
-UITEST PASS marking text leaves the words 1 ["حالك", "الحال"]
+UITEST PASS two words while typing 1 ["السلام", "السلطة"] ["السلام", "السلطة"]
+UITEST PASS two words even for nonsense 1 ["السلام", "السلطة"]
+UITEST PASS marking text leaves the words 1 ["السلام", "السلطة"]
 UITEST PASS taps iOS takes away 1 ' ا '
 UITEST PASS a swipe away types nothing 1 ''
 UITEST PASS space slides cursor 1 -6
 UITEST PASS english 1 Hello world i am here
-UITEST INFO english 1: key handling avg 2.19 ms, worst 57.1 ms (language), longest frame gap 24647 ms
+UITEST INFO english 1: key handling avg 1.57 ms, worst 36.7 ms (language), longest frame gap 288 ms
 UITEST PASS shift 1 Hello world i am hereK
 UITEST PASS back to arabic 1 
-UITEST PASS delete repeats 1 22 to 14
+UITEST PASS delete repeats 1 22 to 13
 UITEST PASS long press gives the other letters 1 أ
 UITEST PASS busy phone, short tap 1 ا
 UITEST PASS busy phone, two fingers 1 يو
@@ -54,17 +54,17 @@ UITEST PASS words clear of the cat 1.0 1 2 of 2 on his left [137, 137]
 UITEST PASS words clear of the cat 1.0 2 2 of 2 on his left [114, 114]
 UITEST PASS choices open 1 
 UITEST PASS choices close 1 
-UITEST PASS cat 0 rests after 4 s 1 idle5 then sleep1
+UITEST PASS cat 0 rests after 4 s 1 idle15 then sleep1
 UITEST PASS no z when awake 0 1 
 UITEST PASS cat 0 back to typing 1 key16
-UITEST PASS cat 1 rests after 4 s 1 idle2 then knit3
+UITEST PASS cat 1 rests after 4 s 1 idle7 then knit3
 UITEST PASS no z when awake 1 1 
 UITEST PASS cat 1 back to typing 1 key16
 UITEST PASS fast arabic 2 
-UITEST INFO arabic 2: key handling avg 1.36 ms, worst 25.0 ms (char("ل")), longest frame gap 1433 ms
+UITEST INFO arabic 2: key handling avg 0.82 ms, worst 8.6 ms (char("ع")), longest frame gap 411 ms
 UITEST PASS overlapping fingers 2 
 UITEST PASS space held or smudged 2 'ا ا ا ا ا ا ا '
-UITEST PASS slow app, no key waits 2 0 questions, worst 14 ms
+UITEST PASS slow app, no key waits 2 0 questions, worst 48 ms
 UITEST PASS space is there at once 2 'ا '
 UITEST PASS after كيف 2 ["حالك", "الحال"]
 UITEST PASS after صباح 2 ["الخير", "النور"]
@@ -77,10 +77,10 @@ UITEST PASS taps iOS takes away 2 ' ا '
 UITEST PASS a swipe away types nothing 2 ''
 UITEST PASS space slides cursor 2 -6
 UITEST PASS english 2 Hello world i am here
-UITEST INFO english 2: key handling avg 2.71 ms, worst 53.9 ms (language), longest frame gap 333 ms
+UITEST INFO english 2: key handling avg 1.54 ms, worst 27.8 ms (language), longest frame gap 116 ms
 UITEST PASS shift 2 Hello world i am hereK
 UITEST PASS back to arabic 2 
-UITEST PASS delete repeats 2 22 to 14
+UITEST PASS delete repeats 2 22 to 13
 UITEST PASS long press gives the other letters 2 أ
 UITEST PASS busy phone, short tap 2 ا
 UITEST PASS busy phone, two fingers 2 يو
@@ -107,17 +107,17 @@ UITEST PASS words clear of the cat 1.0 1 2 of 2 on his left [137, 137]
 UITEST PASS words clear of the cat 1.0 2 2 of 2 on his left [114, 114]
 UITEST PASS choices open 2 
 UITEST PASS choices close 2 
-UITEST PASS cat 0 rests after 4 s 2 idle13 then sleep1
+UITEST PASS cat 0 rests after 4 s 2 idle14 then sleep1
 UITEST PASS no z when awake 0 2 
 UITEST PASS cat 0 back to typing 2 key16
-UITEST PASS cat 1 rests after 4 s 2 idle11 then knit3
+UITEST PASS cat 1 rests after 4 s 2 idle9 then knit5
 UITEST PASS no z when awake 1 2 
 UITEST PASS cat 1 back to typing 2 key16
 UITEST PASS fast arabic 3 
-UITEST INFO arabic 3: key handling avg 1.01 ms, worst 10.9 ms (space), longest frame gap 469 ms
+UITEST INFO arabic 3: key handling avg 1.04 ms, worst 10.4 ms (char("ي")), longest frame gap 578 ms
 UITEST PASS overlapping fingers 3 
 UITEST PASS space held or smudged 3 'ا ا ا ا ا ا ا '
-UITEST PASS slow app, no key waits 3 0 questions, worst 3 ms
+UITEST PASS slow app, no key waits 3 0 questions, worst 6 ms
 UITEST PASS space is there at once 3 'ا '
 UITEST PASS after كيف 3 ["حالك", "الحال"]
 UITEST PASS after صباح 3 ["الخير", "النور"]
@@ -130,10 +130,10 @@ UITEST PASS taps iOS takes away 3 ' ا '
 UITEST PASS a swipe away types nothing 3 ''
 UITEST PASS space slides cursor 3 -6
 UITEST PASS english 3 Hello world i am here
-UITEST INFO english 3: key handling avg 2.42 ms, worst 50.5 ms (language), longest frame gap 367 ms
+UITEST INFO english 3: key handling avg 1.83 ms, worst 40.9 ms (language), longest frame gap 283 ms
 UITEST PASS shift 3 Hello world i am hereK
 UITEST PASS back to arabic 3 
-UITEST PASS delete repeats 3 22 to 13
+UITEST PASS delete repeats 3 22 to 15
 UITEST PASS long press gives the other letters 3 أ
 UITEST PASS busy phone, short tap 3 ا
 UITEST PASS busy phone, two fingers 3 يو
@@ -160,25 +160,72 @@ UITEST PASS words clear of the cat 1.0 1 2 of 2 on his left [137, 137]
 UITEST PASS words clear of the cat 1.0 2 2 of 2 on his left [114, 114]
 UITEST PASS choices open 3 
 UITEST PASS choices close 3 
-UITEST PASS cat 0 rests after 4 s 3 idle11 then sleep1
+UITEST PASS cat 0 rests after 4 s 3 idle7 then sleep1
 UITEST PASS no z when awake 0 3 
 UITEST PASS cat 0 back to typing 3 key16
-UITEST PASS cat 1 rests after 4 s 3 idle6 then knit4
+UITEST PASS cat 1 rests after 4 s 3 idle3 then knit3
 UITEST PASS no z when awake 1 3 
 UITEST PASS cat 1 back to typing 3 key16
-Test Case '-[UITests.UITests test1Bench]' passed (413.159 seconds).
+Test Case '-[UITests.UITests test1Bench]' passed (247.357 seconds).
 Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' started.
 UITEST no answer from the keyboard at first
 /Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:32: error: -[UITests.UITests test3TypingOnTheRealKeyboard] : XCTAssertTrue failed - choices reach the keyboard
-UITEST arabic 1: 'سلام كيف حالك ' in 27.25790297985077 s
+UITEST arabic 1: 'سلام كيف حالك ' in 21.281574010849 s
 UITEST english 1: 'سلام كيف حالك hello world '
-UITEST arabic 2: 'سلام كيف حالك hello world سلام كيف حالك ' in 21.202639937400818 s
+UITEST arabic 2: 'سلام كيف حالك hello world سلام كيف حالك ' in 18.87054193019867 s
 UITEST english 2: 'سلام كيف حالك hello world سلام كيف حالك hello world '
-UITEST arabic 3: 'سلام كيف حالك hello world سلام كيف حالك hello world سلام كيف حالك ' in 26.608273029327393 s
+UITEST arabic 3: 'سلام كيف حالك hello world سلام كيف حالك hello world سلام كيف حالك ' in 19.49604594707489 s
 UITEST english 3: 'سلام كيف حالك hello world سلام كيف حالك hello world سلام كيف حالك hello world '
 UITEST emoji typed:  🐵
-Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' failed (253.733 seconds).
-	 Executed 2 tests, with 1 failure (0 unexpected) in 666.892 (666.899) seconds
-	 Executed 2 tests, with 1 failure (0 unexpected) in 666.892 (666.901) seconds
-	 Executed 2 tests, with 1 failure (0 unexpected) in 666.892 (666.903) seconds
+Test Case '-[UITests.UITests test3TypingOnTheRealKeyboard]' failed (207.867 seconds).
+Test Case '-[UITests.UITests testRage]' started.
+UITEST DONE 34 failed
+UITEST FAIL murhaf angry first key15
+UITEST PASS murhaf rages the second time 
+UITEST PASS murhaf leaves letters, mine stay 'السلام علالسلام' then 'ذدمىذطهنسثنىبدًى'
+UITEST PASS murhaf stops by himself 
+UITEST PASS murhaf deleting does not anger key34
+UITEST PASS murhaf switched off السلام عليكم كيف حالك اليوم ان
+UITEST FAIL tota angry first key15
+UITEST PASS tota rages the second time 
+UITEST FAIL tota leaves letters, mine stay 'السلام علالسلام' then ''
+UITEST PASS tota stops by himself 
+UITEST PASS tota deleting does not anger key34
+UITEST PASS tota switched off السلام عليكم كيف حالك اليوم ان
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL key char("a") exists 
+UITEST FAIL never in an e-mail field 
+/Users/runner/work/claude-code-project/claude-code-project/cat-keyboard/UITests/UITests.swift:49: error: -[UITests.UITests testRage] : XCTAssertTrue failed - rage
+Test Case '-[UITests.UITests testRage]' failed (95.304 seconds).
+	 Executed 3 tests, with 2 failures (0 unexpected) in 550.527 (550.535) seconds
+	 Executed 3 tests, with 2 failures (0 unexpected) in 550.527 (550.538) seconds
+	 Executed 3 tests, with 2 failures (0 unexpected) in 550.527 (550.541) seconds
 ** TEST FAILED **
